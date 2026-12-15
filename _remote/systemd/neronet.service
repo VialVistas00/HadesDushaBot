@@ -1,0 +1,24 @@
+[Unit]
+Description=NeroNet (OneBot v11 gateway for Linux QQ)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=qqbot
+Group=qqbot
+Environment=DISPLAY=:99
+Environment=HOME=/home/qqbot
+Environment=NERONET_WEBUI_BOOTSTRAP_PASSWORD=REDACTED_PLACEHOLDER
+WorkingDirectory=/home/qqbot/NeroNet
+ExecStart=/home/qqbot/NeroNet/start.sh --wait 120
+ExecStop=/home/qqbot/NeroNet/stop.sh
+Restart=on-failure
+RestartSec=15
+TimeoutStartSec=300
+TimeoutStopSec=60
+# QQ 需要能创建子进程与共享内存
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

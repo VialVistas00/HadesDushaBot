@@ -1,0 +1,47 @@
+﻿=== DSH 拉起的 MCP 进程命令行 ===
+  pid=41596 parent=36324
+
+=== 该进程的实际环境变量（查 HADES_KB_TOKEN）===
+  目标 pid=41596
+  （Windows 无法直接读其他进程 env，改看 profile 配置是否正确加载）
+
+=== profile patch 里 env 段 ===
+  95:     - id: mcp-hades-kb
+  96:       name: '@deepseek-ai/dsh-mcp-client'
+  97:       config:
+  98:         serverName: hades-kb
+  99:         transport: stdio
+  100:         command: 'C:\Users\HPCT\tools\python\python.exe'
+  101:         args:
+  102:           - 'D:\hades-kb\tools\hades_kb_mcp.py'
+  103:         env:
+  104:           HADES_KB_API: 'http://127.0.0.1:8137'
+  105:           HADES_KB_TOKEN: 'vmdev'
+  106:           HADES_KB_DIR: 'D:\hades-kb'
+  107:           PYTHONIOENCODING: 'utf-8'
+  108:         toolCallTimeoutMs: 60000
+  109: # === hades-kb MCP END ===
+
+=== dump-config 确认 env 被合成进去 ===
+mcp-hades-kb
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: hades-kb
+    transport: stdio
+    command: C:\Users\HPCT\tools\python\python.exe
+    args:
+      - D:\hades-kb\tools\hades_kb_mcp.py
+    env:
+      HADES_KB_API: http://127.0.0.1:8137
+      HADES_KB_TOKEN: vmdev
+      HADES_KB_DIR: D:\hades-kb
+      PYTHONIOENCODING: utf-8
+    toolCallTimeoutMs: 60000
+- id: preset-hades-qa
+  name: '@deepseek-ai/dsh-agent-preset'
+  config:
+    id: hades-qa
+    name: Hades 资料问答（专职）
+    description: 专职《Hades》《Hades II》资料查询。任何游戏问题都先查 hades-kb 资料库再回答，答案带出处；查不到就明说，不编造。
+    order: 12
+    plu

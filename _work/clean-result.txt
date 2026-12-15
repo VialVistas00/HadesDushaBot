@@ -1,0 +1,14 @@
+﻿=== 清理后 state ===
+.bak-201021
+bridge.lock
+bridge.log
+console-token
+
+=== 重启日志 ===
+20:10:22 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:10:22 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:10:22 [bridge] 连接 DSH 事件流…
+20:10:22 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:10:22 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:10:22 [bridge] 机器人昵称: 杜莎
+20:10:22 [bridge] DSH 已就绪（模式: chat）

@@ -1,0 +1,62 @@
+=== wake 相关 API 路由 ===
+  L3871:         if (!closedAgentMedia && socialV2.paused && req.headers['x-agent-token'] && (url.pathname.startsWith('/api/socialV2/') || url.pathname.startsWith('/api/
+  L3876:         if (!closedAgentMedia && cfg.socialV2?.enabled === false && req.headers['x-agent-token'] && (url.pathname.startsWith('/api/socialV2/') || url.pathname.s
+  L3881:         if (req.headers['x-agent-token'] && url.pathname.startsWith('/api/socialV2/') && currentMode !== 'reserved2' && !closedAgentMedia) {
+  L3889:         if (req.headers['x-agent-token'] && (adminOnlyV2Paths.includes(url.pathname) || (url.pathname === '/api/socialV2/feedback' && req.method === 'GET') || (
+  L3903:             || url.pathname.startsWith('/api/socialV2/')
+  L3921:             || url.pathname === '/api/socialV2/slang/submit')) ? '黑话库'
+  L3925:               || url.pathname === '/api/socialV2/sticker-note'
+  L3926:               || url.pathname === '/api/socialV2/sticker-remark'
+  L3927:               || url.pathname === '/api/socialV2/collect-sticker')) ? '表情库'
+  L4767:         if (req.method === 'POST' && url.pathname === '/api/social/state') {
+  L4787:         if (req.method === 'GET' && url.pathname === '/api/social') {
+  L4799:         if (req.method === 'POST' && url.pathname === '/api/social') {
+  L4845:         if (req.method === 'POST' && url.pathname === '/api/social/flush') {
+  L4930:         if (req.method === 'GET' && url.pathname === '/api/socialV2/config') {
+  L4934:         if (req.method === 'POST' && url.pathname === '/api/socialV2/config') {
+  L5109:         if (req.method === 'GET' && url.pathname === '/api/socialV2/activity') {
+  L5113:         if (req.method === 'POST' && url.pathname === '/api/socialV2/activity') {
+  L5131:         if (req.method === 'POST' && url.pathname === '/api/socialV2/reset') {
+  L5174:         if (req.method === 'GET' && url.pathname === '/api/socialV2/state') {
+  L5193:         if (req.method === 'GET' && url.pathname === '/api/socialV2/prompt') {
+  L5290:         if (req.method === 'GET' && url.pathname === '/api/socialV2/unread') {
+  L5312:         if (req.method === 'GET' && url.pathname === '/api/socialV2/recent') {
+  L5328:         if (req.method === 'POST' && url.pathname === '/api/socialV2/mark-read') {
+  L5370:         if (req.method === 'POST' && url.pathname === '/api/socialV2/wake-config') {
+  L5528:         if (req.method === 'GET' && url.pathname === '/api/socialV2/states') {
+  L5544:         if (req.method === 'POST' && url.pathname === '/api/socialV2/wake') {
+  L5581:         if (url.pathname === '/api/socialV2/initial-prompt' && (req.method === 'GET' || req.method === 'POST')) {
+  L5635:         if (req.method === 'POST' && url.pathname === '/api/socialV2/send-burst') {
+  L5758:         if (req.method === 'POST' && url.pathname === '/api/socialV2/send-message') {
+  L5907:         if (req.method === 'POST' && url.pathname === '/api/socialV2/send-poke') {
+  L6012:         if (req.method === 'GET' && url.pathname === '/api/socialV2/sticker-image') {
+  L6053:         if (req.method === 'GET' && url.pathname === '/api/socialV2/self-image') {
+  L6070:         if (req.method === 'POST' && url.pathname === '/api/socialV2/sticker-note') {
+  L6088:         if (req.method === 'POST' && url.pathname === '/api/socialV2/sticker-remark') {
+  L6227:         if (req.method === 'POST' && url.pathname === '/api/socialV2/send-voice') {
+  L6296:         if (req.method === 'POST' && url.pathname === '/api/socialV2/send-sticker') {
+  L6402:         if (req.method === 'POST' && url.pathname === '/api/socialV2/collect-sticker') {
+  L6450:         if (req.method === 'GET' && (url.pathname === '/api/socialV2/voices' || url.pathname === '/api/voice/list')) {
+  L6495:         if (req.method === 'GET' && url.pathname === '/api/socialV2/sticker-list') {
+  L6518:         if (req.method === 'POST' && url.pathname === '/api/socialV2/sticker-list') {
+  L6593:         if (req.method === 'POST' && url.pathname === '/api/socialV2/wait') {
+  L6825:         if (req.method === 'POST' && url.pathname === '/api/socialV2/check-send') {
+  L6895:         if (req.method === 'GET' && url.pathname === '/api/socialV2/tool-log') {
+  L6900:         if (req.method === 'POST' && url.pathname === '/api/socialV2/tool-log/clear') {
+  L6908:         if (req.method === 'GET' && url.pathname === '/api/socialV2/feedback') {
+  L6912:         if (req.method === 'POST' && url.pathname === '/api/socialV2/feedback-clear') {
+  L6919:         if (req.method === 'POST' && url.pathname === '/api/socialV2/feedback') {
+  L6950:         if (req.method === 'GET' && url.pathname === '/api/socialV2/my-recent') {
+  L6962:         if (req.method === 'POST' && url.pathname === '/api/socialV2/record-sent') {
+  L6967:         if (req.method === 'GET' && url.pathname === '/api/socialV2/message-detail') {
+  L7018:         if (req.method === 'GET' && url.pathname === '/api/socialV2/forward-message') {
+  L7113:         if (req.method === 'POST' && url.pathname === '/api/socialV2/forward-media') {
+  L7155:         if (req.method === 'GET' && url.pathname === '/api/socialV2/active-members') {
+  L7194:         if (req.method === 'GET' && url.pathname === '/api/socialV2/group-members') {
+  L7238:         if (req.method === 'POST' && url.pathname === '/api/socialV2/memory-append') {
+  L7255:         if (req.method === 'POST' && url.pathname === '/api/socialV2/memory-update') {
+  L7322:         if (req.method === 'GET' && url.pathname === '/api/socialV2/memory') {
+  L7348:         if (req.method === 'POST' && url.pathname === '/api/socialV2/memory-remove') {
+  L7374:         if (req.method === 'POST' && url.pathname === '/api/socialV2/memory-clear') {
+  L7392:         if (req.method === 'GET' && url.pathname === '/api/socialV2/slang/query') {
+  L7415:         if (req.method === 'POST' && url.pathname === '/api/socialV2/slang/submit') {

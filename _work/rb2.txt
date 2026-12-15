@@ -1,0 +1,47 @@
+=== 1) gen_recipes ===
+   "�ɾ�": 49,
+   "����Ʒ": 8,
+   "����/����": 33,
+   "�̵�": 1,
+   "��������": 91
+  }
+ }
+}
+
+=== 2) clean_recipe_junk ===
+[OK] �������
+  hades1: ɾ�� 30 �������� 206 ��
+  hades2: ɾ�� 54 �������� 526 ��
+
+=== 3) fix_weapon_names ===
+[OK] ���� weapon �ֶ� 10 ��
+[!] ���������� ID ����Ŀ 185 ����
+    hades1 HouseContractorTable02 -> title=HouseContractorTable02
+    hades1 ResourceName -> title=ResourceName
+
+=== 4) translate_raw_fields ===
+[OK] ���� flat �� 229 �����漰 115 ����Ŀ
+
+=== 5) translate_batch2 ===
+[OK] �ڶ������� 6 ��
+[OK] ɾ����������Ŀ 3 ��
+  hades1: 203 ��
+  hades2: 526 ��
+
+=== 6) fix_bare_titles ===
+[OK] �� ID �������� 96 ��
+[!] ��δ��� 86 ����
+    hades1 | ���֮������ | HealthMetaUpgrade
+    hades1 | ���֮������ | HighHealthDamageMetaUpgrade
+    hades1 | ���֮������ | HealthEncounterEndRegenMetaUpgrade
+
+=== 7) fix_unnamed ===
+[OK] ���� 86 ������������Ŀ
+  hades1: 203 ��
+  hades2: 526 ��
+
+=== 8) merge_faq ===
+[OK] �ϲ� 6 �������ļ�
+  �������Ŀ 0 ��
+  hades1: +15 ������ 218 ��
+  hades2: +31 ������ 557 ��

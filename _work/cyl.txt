@@ -1,0 +1,9 @@
+=== LootData.lua 里 Yarn / Ariadne / 8172 相关 ===
+  L8326: DionysusAboutYarn01 =
+  L8335: Text = "Why, you've a Yarn of Ariadne, right there, Zag, I know the lass for whom that yarn is named! She was a right attractive one, we had our littl
+
+=== 我这份 LootData.lua 总行数 ===
+   20974
+
+=== CoopNet 出现在哪些行 ===
+  (全文没有 CoopNet)

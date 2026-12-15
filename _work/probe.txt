@@ -1,0 +1,34 @@
+﻿=== qq-activity.log 最近 40 行 ===
+[20:32:33] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛欯浣?鍏崇窘褰㈡€佹€庝箞瑙ｉ攣锛?[20:32:51] group:958971920 [reserved2] AI 鍐呴儴杈撳嚭锛氬叧缇藉舰鎬侊紙姘告亽涔嬬煕绗洓涓舰鎬侊級鐨勮В閿侀摼鏉★細 1. 寰楀惉闃垮杸鐞夋柉鐨勪竴娈典笓灞炲璇濓紙AchillesRevealsGuanYuAspect01锛夛紝鍚繃鍚庣煕鐨勫舰鎬佸垪琛ㄩ噷鈥?[20:34:07] group:958971920 [reserved2] AI 鍐呴儴杈撳嚭锛氬凡绛斿畬鍏崇窘褰㈡€佽В閿侀棶棰橈紝鏀跺熬瀹屾垚锛氫繚鎸佹綔姘达紝琚?@銆佸彨鍚嶅瓧鎴栫洿鎺ユ彁闂椂鍐嶅敜閱掋€?[20:35:10] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛欯浣?鍏崇窘褰㈡€佹€庝箞瑙ｉ攣锛?[20:35:21] group:958971920 [reserved2] 宸ュ叿缁熶竴鍙戦€侊細鎴愬姛 1/1 鏉?[20:36:17] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛欯浣?璺タ娉曞舰鎬佹€庝箞瑙ｉ攣
+[20:36:33] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛歔寮曠敤 缇ゅ睜澶紝鏃朵笉鏃舵潃鏈兢骞寸尓锛氬彲鑳芥紡浜嗭紵]@缇ゅ睜澶紝鏃朵笉鏃舵潃鏈兢骞寸尓 杩樼湡婕忎簡涓€?[20:36:39] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氫富瑕佹垜璺戣繃鍘讳簡浠栭兘娌℃潵骞叉垜
+[20:37:02] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛歔鍥剧墖]
+[20:37:11] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氱涓€绔犳暟鍊兼墦鍙跺笀鍌呯湡璐瑰姴鍟?[20:39:32] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛欯浜屾鍏冨ぇ鐚尓鉂わ笍 鏄笉鏄紡鐨勫▋濞冨ご
+[20:39:45] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氭垜鍦ㄧ涓€绔犲晩
+[20:39:56] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氶偅娌′簨浜?
+
+=== bridge.out 最近 25 行 ===
+20:30:55 [bridge] DSH 已就绪（模式: reserved2）
+20:30:55 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器
+20:32:33 [bridge] [reserved2] 计划唤醒 group:958971920（bootstrap），3s 后发送
+20:32:37 [bridge] [reserved2] 唤醒 group:958971920（bootstrap）
+20:32:38 [bridge] 会话 group:958971920 已挂载 preset hades-qa
+20:32:38 [bridge] 设置会话模型失败 qqb-g-958971920-f9b5564fefaec24ac91e02bf809bbdee（reasoningEffort=off，第 1/2 次）: session.selectModel failed: session/model-unavailable: provider "packyapi" model "deepseek-v4-flash" does not support reasoning effort "off"
+20:32:38 [bridge] 已设置会话模型 qqb-g-958971920-f9b5564fefaec24ac91e02bf809bbdee -> packyapi/deepseek-v4-flash (默认)
+20:32:38 [bridge] 新会话 group:958971920 -> qqb-g-958971920-f9b5564fefaec24ac91e02bf809bbdee（模式 reserved2，preset: hades-qa）
+20:32:51 [bridge] [reserved2] group:958971920 未设置唤醒条件，发送提醒 (1/2)
+20:32:51 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): 关羽形态（永恒之矛第四个形态）的解锁链条： 1. 得听阿喀琉斯的一段专属对话（AchillesRevealsGuanYuAspect01），听过后矛的形态列表里
+20:34:04 [bridge] [reserved2] 更新唤醒配置 group:958971920: mode=diving infinite=true sleepUntil=null
+20:34:07 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): 已答完关羽形态解锁问题，收尾完成：保持潜水，被 @、叫名字或直接提问时再唤醒。
+20:35:10 [bridge] [reserved2] 计划唤醒 group:958971920（atMention），3s 后发送
+20:35:13 [bridge] [reserved2] 唤醒 group:958971920（atMention）
+20:35:21 [bridge] [reserved2] 工具统一发送 group:958971920: 成功 1/1 条
+20:35:21 [bridge] [reserved2] 已安排回复检查唤醒 group:958971920，30s 后检查
+20:36:17 [bridge] [reserved2] 会话繁忙，暂存唤醒原因 group:958971920（atMention@seq3，原因=pendingWakeKey）
+20:39:41 [bridge] [reserved2] group:958971920 未设置唤醒条件，发送提醒 (1/2)
+20:39:41 [bridge] [reserved2] group:958971920 补发繁忙期间积压的唤醒：atMention@seq3
+20:39:41 [bridge] [reserved2] 会话繁忙，暂存唤醒原因 group:958971920（atMention@seq8，原因=pendingWakeKey）
+20:39:41 [bridge] 工具已发送消息，跳过自动转发 (group:958971920)
+20:39:56 [bridge] ⚠️ preset "qq-chat" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+20:39:56 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+20:39:56 [bridge] 黑话学习会话创建失败 (group:958971920): 黑话学习缺少已验证的安全 preset，拒绝创建或复用会话
+20:40:13 [bridge] [reserved2] 更新唤醒配置 group:958971920: mode=diving infinite=true sleepUntil=null

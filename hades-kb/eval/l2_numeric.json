@@ -1,0 +1,2366 @@
+{
+ "count": 100,
+ "cases": [
+  {
+   "id": "L2-001",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "阿里阿德涅的纱线的价格是多少",
+   "aliases_for_query": [
+    "阿里阿德涅的纱线",
+    "TemporaryBoonRarityTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "70.0",
+     "70"
+    ],
+    "answer_note": "Cost = 70",
+    "key_fact": "Cost=70"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:20083"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-002",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "幽灵洋葱效果有多强",
+   "aliases_for_query": [
+    "幽灵洋葱",
+    "DoorHealReserveKeepsake"
+   ],
+   "expected": {
+    "must_contain": [
+     "50.0",
+     "50"
+    ],
+    "answer_note": "BaseValue = 50",
+    "key_fact": "BaseValue=50"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Keepsake.lua:282"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-003",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "雅典娜之援的加成是多少",
+   "aliases_for_query": [
+    "雅典娜之援",
+    "AthenaShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.5"
+    ],
+    "answer_note": "BaseValue = 1.5",
+    "key_fact": "BaseValue=1.5"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:3099"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-004",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "阿瑞斯之援要多少冥币",
+   "aliases_for_query": [
+    "阿瑞斯之援",
+    "AresShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "25",
+     "25.0"
+    ],
+    "answer_note": "Cost = 25",
+    "key_fact": "Cost=25"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:10466"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-005",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "轰鸣之环持续多久",
+   "aliases_for_query": [
+    "轰鸣之环",
+    "HephaestusCastBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.5"
+    ],
+    "answer_note": "Duration = 0.5",
+    "key_fact": "Duration=0.5"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hephaestus.lua:1379"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-006",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "阿喀琉斯形态的加成是多少",
+   "aliases_for_query": [
+    "阿喀琉斯形态",
+    "SpearTeleportTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.5"
+    ],
+    "answer_note": "BaseValue = 0.5",
+    "key_fact": "BaseValue=0.5"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:42030"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-007",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "神圣复仇加多少",
+   "aliases_for_query": [
+    "神圣复仇",
+    "BoltRetaliateBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "2",
+     "2.0"
+    ],
+    "answer_note": "BaseValue = 2",
+    "key_fact": "BaseValue=2"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Zeus.lua:1624"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-008",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "叱咤风云的冷却时间",
+   "aliases_for_query": [
+    "叱咤风云",
+    "ZeusManaBoltBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.25"
+    ],
+    "answer_note": "Cooldown = 0.25",
+    "key_fact": "Cooldown=0.25"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Zeus.lua:1552"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-009",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "阿努比斯形态效果有多强",
+   "aliases_for_query": [
+    "阿努比斯形态",
+    "StaffRaiseDeadAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.1"
+    ],
+    "answer_note": "BaseValue = 1.1",
+    "key_fact": "BaseValue=1.1"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:269"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-010",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "摩莉甘形态造成多少伤害",
+   "aliases_for_query": [
+    "摩莉甘形态",
+    "DaggerTripleAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "20.0",
+     "20"
+    ],
+    "answer_note": "Damage = 20",
+    "key_fact": "Damage=20"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:1156"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-011",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "美狄亚形态效果有多强",
+   "aliases_for_query": [
+    "美狄亚形态",
+    "LobCloseAttackAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.3"
+    ],
+    "answer_note": "BaseValue = 1.3",
+    "key_fact": "BaseValue=1.3"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:1716"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-012",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "海拉形态效果有多强",
+   "aliases_for_query": [
+    "海拉形态",
+    "LobGunAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.5"
+    ],
+    "answer_note": "BaseValue = 0.5",
+    "key_fact": "BaseValue=0.5"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:2097"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-013",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "苏帕伊形态加多少",
+   "aliases_for_query": [
+    "苏帕伊形态",
+    "TorchAutofireAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.9"
+    ],
+    "answer_note": "BaseValue = 0.9",
+    "key_fact": "BaseValue=0.9"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:2907"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-014",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "涅伽尔形态效果有多强",
+   "aliases_for_query": [
+    "涅伽尔形态",
+    "AxeRallyAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "21",
+     "21.0"
+    ],
+    "answer_note": "BaseValue = 21",
+    "key_fact": "BaseValue=21"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:3752"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-015",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "心灵屏障冷却多久",
+   "aliases_for_query": [
+    "心灵屏障",
+    "InvulnerabilityCastBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "3",
+     "3.0"
+    ],
+    "answer_note": "Cooldown = 3",
+    "key_fact": "Cooldown=3"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Athena.lua:343"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-016",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "危险爆破造成多少伤害",
+   "aliases_for_query": [
+    "危险爆破",
+    "CastHazardBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "20.0",
+     "20"
+    ],
+    "answer_note": "Damage = 20",
+    "key_fact": "Damage=20"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Icarus.lua:250"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-017",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "长明蓄力时间",
+   "aliases_for_query": [
+    "长明",
+    "LaserCrystalTalent"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.1"
+    ],
+    "answer_note": "ChargeTime = 0.1",
+    "key_fact": "ChargeTime=0.1"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Talent.lua:995"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-018",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "迪奥尼索司之援要多少冥币",
+   "aliases_for_query": [
+    "迪奥尼索司之援",
+    "DionysusShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "25",
+     "25.0"
+    ],
+    "answer_note": "Cost = 25",
+    "key_fact": "Cost=25"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:13143"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-019",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "充能投枪效果有多强",
+   "aliases_for_query": [
+    "充能投枪",
+    "ShieldThrowEmpowerTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.8"
+    ],
+    "answer_note": "BaseValue = 0.8",
+    "key_fact": "BaseValue=0.8"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:25149"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-020",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "阿弗洛狄忒之援提升多少",
+   "aliases_for_query": [
+    "阿弗洛狄忒之援",
+    "AphroditeShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "5",
+     "5.0"
+    ],
+    "answer_note": "BaseValue = 5",
+    "key_fact": "BaseValue=5"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:9018"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-021",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "极速砍杀持续多久",
+   "aliases_for_query": [
+    "极速砍杀",
+    "SwordTwoComboTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.12"
+    ],
+    "answer_note": "Duration = 0.12",
+    "key_fact": "Duration=0.12"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:21470"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-022",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "护体涂层加多少",
+   "aliases_for_query": [
+    "护体涂层",
+    "BreakInvincibleArmorBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "100.0",
+     "100"
+    ],
+    "answer_note": "BaseValue = 100",
+    "key_fact": "BaseValue=100"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Icarus.lua:395"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-023",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "完美无瑕效果有多强",
+   "aliases_for_query": [
+    "完美无瑕",
+    "PerfectDamageBonusBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.1",
+     "1.10"
+    ],
+    "answer_note": "BaseValue = 1.10",
+    "key_fact": "BaseValue=1.10"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Apollo.lua:2024"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-024",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "热力奔行的冷却时间",
+   "aliases_for_query": [
+    "热力奔行",
+    "HestiaSprintBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.2"
+    ],
+    "answer_note": "Cooldown = 0.2",
+    "key_fact": "Cooldown=0.2"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hestia.lua:1475"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-025",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "匿踪寻仇加多少",
+   "aliases_for_query": [
+    "匿踪寻仇",
+    "HadesInvisibilityRetaliateBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.7"
+    ],
+    "answer_note": "BaseValue = 1.7",
+    "key_fact": "BaseValue=1.7"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hades.lua:377"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-026",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "湿婆形态提升多少",
+   "aliases_for_query": [
+    "湿婆形态",
+    "SuitComboAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "2",
+     "2.0"
+    ],
+    "answer_note": "BaseValue = 2",
+    "key_fact": "BaseValue=2"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:4989"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-027",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "仓促混沌的伤害数值",
+   "aliases_for_query": [
+    "仓促混沌",
+    "ChaosTimeCurse"
+   ],
+   "expected": {
+    "must_contain": [
+     "500.0",
+     "500"
+    ],
+    "answer_note": "Damage = 500",
+    "key_fact": "Damage=500"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Chaos.lua:1139"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-028",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "宙斯之援买要多少钱",
+   "aliases_for_query": [
+    "宙斯之援",
+    "ZeusShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "25",
+     "25.0"
+    ],
+    "answer_note": "Cost = 25",
+    "key_fact": "Cost=25"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:1793"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-029",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "纯净的加成是多少",
+   "aliases_for_query": [
+    "纯净",
+    "PotionManaRestoreTalent"
+   ],
+   "expected": {
+    "must_contain": [
+     "50.0",
+     "50"
+    ],
+    "answer_note": "BaseValue = 50",
+    "key_fact": "BaseValue=50"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Talent.lua:169"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-030",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "冥界碎片效果有多强",
+   "aliases_for_query": [
+    "冥界碎片",
+    "TemporaryImprovedTrapDamageTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "6.0",
+     "6"
+    ],
+    "answer_note": "BaseValue = 6",
+    "key_fact": "BaseValue=6"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19628"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-031",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "伴偶菲迪持续多久",
+   "aliases_for_query": [
+    "伴偶菲迪",
+    "DusaAssistTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "30.0",
+     "30"
+    ],
+    "answer_note": "Duration = 30",
+    "key_fact": "Duration=30"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:17957"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-032",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "塔罗斯形态加多少",
+   "aliases_for_query": [
+    "塔罗斯形态",
+    "FistVacuumTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.10",
+     "0.1"
+    ],
+    "answer_note": "BaseValue = 0.10",
+    "key_fact": "BaseValue=0.10"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:33483"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-033",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "闪避#Echo1闪避#Prev#Echo2闪避提升多少",
+   "aliases_for_query": [
+    "闪避#Echo1闪避#Prev#Echo2闪避",
+    "DiminishingDodgeBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.5"
+    ],
+    "answer_note": "BaseValue = 0.5",
+    "key_fact": "BaseValue=0.5"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Echo.lua:145"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-034",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "破浪奔行冷却多久",
+   "aliases_for_query": [
+    "破浪奔行",
+    "PoseidonSprintBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.05"
+    ],
+    "answer_note": "Cooldown = 0.05",
+    "key_fact": "Cooldown=0.05"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Poseidon.lua:1788"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-035",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "厄里斯的手环的价格是多少",
+   "aliases_for_query": [
+    "厄里斯的手环",
+    "TemporaryAlphaStrikeTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "30.0",
+     "30"
+    ],
+    "answer_note": "Cost = 30",
+    "key_fact": "Cost=30"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19691"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-036",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "洪水汇流加多少",
+   "aliases_for_query": [
+    "洪水汇流",
+    "PoseidonManaBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "4",
+     "4.0"
+    ],
+    "answer_note": "BaseValue = 4",
+    "key_fact": "BaseValue=4"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Poseidon.lua:1888"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-037",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "哈迪斯之援提升多少",
+   "aliases_for_query": [
+    "哈迪斯之援",
+    "HadesShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.5"
+    ],
+    "answer_note": "BaseValue = 1.5",
+    "key_fact": "BaseValue=1.5"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:18216"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-038",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "蓄势待发的持续时间",
+   "aliases_for_query": [
+    "蓄势待发",
+    "ShieldRushProjectileTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.2"
+    ],
+    "answer_note": "Duration = 0.2",
+    "key_fact": "Duration=0.2"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:25333"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-039",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "倪克斯形态效果有多强",
+   "aliases_for_query": [
+    "倪克斯形态",
+    "SuitMarkCritAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.15"
+    ],
+    "answer_note": "BaseValue = 0.15",
+    "key_fact": "BaseValue=0.15"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:4702"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-040",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "关羽形态提升多少",
+   "aliases_for_query": [
+    "关羽形态",
+    "SpearSpinTravel"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.3"
+    ],
+    "answer_note": "BaseValue = 0.3",
+    "key_fact": "BaseValue=0.3"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:27739"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-041",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "杀阵射击的冷却时间",
+   "aliases_for_query": [
+    "杀阵射击",
+    "AthenaProjectileBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "2",
+     "2.0"
+    ],
+    "answer_note": "Cooldown = 2",
+    "key_fact": "Cooldown=2"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Athena.lua:211"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-042",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "涅墨西斯的徽证买要多少钱",
+   "aliases_for_query": [
+    "涅墨西斯的徽证",
+    "TemporaryBackstabTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "60",
+     "60.0"
+    ],
+    "answer_note": "Cost = 60",
+    "key_fact": "Cost=60"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19670"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-043",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "巨象火箭效果有多强",
+   "aliases_for_query": [
+    "巨象火箭",
+    "SuitComboForwardRocketTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "30.0",
+     "30"
+    ],
+    "answer_note": "BaseValue = 30",
+    "key_fact": "BaseValue=30"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Suit.lua:635"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-044",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "神圣冲刺的持续时间",
+   "aliases_for_query": [
+    "神圣冲刺",
+    "InvulnerabilityDashBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.175",
+     "0.17"
+    ],
+    "answer_note": "Duration = 0.175",
+    "key_fact": "Duration=0.175"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Athena.lua:3"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-045",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "防御架势效果有多强",
+   "aliases_for_query": [
+    "防御架势",
+    "RetaliateInvulnerabilityBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "10.0",
+     "10"
+    ],
+    "answer_note": "BaseValue = 10",
+    "key_fact": "BaseValue=10"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Athena.lua:83"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-046",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "有氧汇流加多少",
+   "aliases_for_query": [
+    "有氧汇流",
+    "HestiaManaBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "4",
+     "4.0"
+    ],
+    "answer_note": "BaseValue = 4",
+    "key_fact": "BaseValue=4"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hestia.lua:1575"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-047",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "麻痹混沌的冷却时间",
+   "aliases_for_query": [
+    "麻痹混沌",
+    "ChaosStunCurse"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.5"
+    ],
+    "answer_note": "Cooldown = 1.5",
+    "key_fact": "Cooldown=1.5"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Chaos.lua:1111"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-048",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "伊克西翁之光买要多少钱",
+   "aliases_for_query": [
+    "伊克西翁之光",
+    "TemporaryForcedSecretDoorTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "55",
+     "55.0"
+    ],
+    "answer_note": "Cost = 55",
+    "key_fact": "Cost=55"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19964"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-049",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "燃焰焦炭的加成是多少",
+   "aliases_for_query": [
+    "燃焰焦炭",
+    "CastProjectileBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "60",
+     "60.0"
+    ],
+    "answer_note": "BaseValue = 60",
+    "key_fact": "BaseValue=60"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hestia.lua:1759"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-050",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "冰雪之环持续多久",
+   "aliases_for_query": [
+    "冰雪之环",
+    "DemeterCastBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.5"
+    ],
+    "answer_note": "Duration = 0.5",
+    "key_fact": "Duration=0.5"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Demeter.lua:1377"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-051",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "暗影扑杀加多少",
+   "aliases_for_query": [
+    "暗影扑杀",
+    "DashOmegaBuffBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.10",
+     "0.1"
+    ],
+    "answer_note": "BaseValue = 0.10",
+    "key_fact": "BaseValue=0.10"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Artemis.lua:209"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-052",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "浪潮绝技加多少",
+   "aliases_for_query": [
+    "浪潮绝技",
+    "PoseidonSpecialBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "25",
+     "25.0"
+    ],
+    "answer_note": "BaseValue = 25",
+    "key_fact": "BaseValue=25"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Poseidon.lua:866"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-053",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "火力支援冷却多久",
+   "aliases_for_query": [
+    "火力支援",
+    "SupportingFireBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.167",
+     "0.17"
+    ],
+    "answer_note": "Cooldown = 0.167",
+    "key_fact": "Cooldown=0.167"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Artemis.lua:269"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-054",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "阿尔忒弥斯之援买要多少钱",
+   "aliases_for_query": [
+    "阿尔忒弥斯之援",
+    "ArtemisShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "20.0",
+     "20"
+    ],
+    "answer_note": "Cost = 20",
+    "key_fact": "Cost=20"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:6719"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-055",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "收割神锋效果有多强",
+   "aliases_for_query": [
+    "收割神锋",
+    "DaggerSpecialReturnTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "15.0",
+     "15"
+    ],
+    "answer_note": "BaseValue = 15",
+    "key_fact": "BaseValue=15"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Dagger.lua:633"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-056",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "波塞冬的骄傲的持续时间",
+   "aliases_for_query": [
+    "波塞冬的骄傲",
+    "PotionPoseidonTalent"
+   ],
+   "expected": {
+    "must_contain": [
+     "10.0",
+     "10"
+    ],
+    "answer_note": "Duration = 10",
+    "key_fact": "Duration=10"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Talent.lua:529"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-057",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "十步一人提升多少",
+   "aliases_for_query": [
+    "十步一人",
+    "TimedKillBuffBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.01"
+    ],
+    "answer_note": "BaseValue = 0.01",
+    "key_fact": "BaseValue=0.01"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hermes.lua:420"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-058",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "阿尔忒弥斯形态效果有多强",
+   "aliases_for_query": [
+    "阿尔忒弥斯形态",
+    "DaggerBlockAspect"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.80",
+     "0.8"
+    ],
+    "answer_note": "BaseValue = 0.80",
+    "key_fact": "BaseValue=0.80"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:1020"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-059",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "电掣奔行的冷却时间",
+   "aliases_for_query": [
+    "电掣奔行",
+    "ZeusSprintBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.35"
+    ],
+    "answer_note": "Cooldown = 0.35",
+    "key_fact": "Cooldown=0.35"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Zeus.lua:1413"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-060",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "阿特拉斯穗带要多少冥币",
+   "aliases_for_query": [
+    "阿特拉斯穗带",
+    "TemporaryImprovedRangedTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "20.0",
+     "20"
+    ],
+    "answer_note": "Cost = 20",
+    "key_fact": "Cost=20"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19807"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-061",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "近身透射加多少",
+   "aliases_for_query": [
+    "近身透射",
+    "BowCloseAttackTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "2.5"
+    ],
+    "answer_note": "BaseValue = 2.5",
+    "key_fact": "BaseValue=2.5"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:34065"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-062",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "光芒盛宴的持续时间",
+   "aliases_for_query": [
+    "光芒盛宴",
+    "LightningCloudTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "5",
+     "5.0"
+    ],
+    "answer_note": "Duration = 5",
+    "key_fact": "Duration=5"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:34880"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-063",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "安保系统加多少",
+   "aliases_for_query": [
+    "安保系统",
+    "EncounterStartDefenseBuffBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "75",
+     "75.0"
+    ],
+    "answer_note": "BaseValue = 75",
+    "key_fact": "BaseValue=75"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hephaestus.lua:1823"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-064",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "结缘奔行的冷却时间",
+   "aliases_for_query": [
+    "结缘奔行",
+    "HeraSprintBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.2"
+    ],
+    "answer_note": "Cooldown = 0.2",
+    "key_fact": "Cooldown=0.2"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hera.lua:1589"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-065",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "波塞冬之援的价格是多少",
+   "aliases_for_query": [
+    "波塞冬之援",
+    "PoseidonShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "25",
+     "25.0"
+    ],
+    "answer_note": "Cost = 25",
+    "key_fact": "Cost=25"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:4699"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-066",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "纵情忘忧的加成是多少",
+   "aliases_for_query": [
+    "纵情忘忧",
+    "HiddenMaxHealthBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "50.0",
+     "50"
+    ],
+    "answer_note": "BaseValue = 50",
+    "key_fact": "BaseValue=50"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Dionysus.lua:153"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-067",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "至高无上加多少",
+   "aliases_for_query": [
+    "至高无上",
+    "SwordConsecrationBoostTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "178",
+     "178.0"
+    ],
+    "answer_note": "BaseValue = 178",
+    "key_fact": "BaseValue=178"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:22139"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-068",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "贯力飞矛冷却多久",
+   "aliases_for_query": [
+    "贯力飞矛",
+    "SpearThrowElectiveCharge"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.5"
+    ],
+    "answer_note": "Cooldown = 0.5",
+    "key_fact": "Cooldown=0.5"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:29053"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-069",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "拉米亚之眼买要多少钱",
+   "aliases_for_query": [
+    "拉米亚之眼",
+    "TemporaryWeaponLifeOnKillTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "25",
+     "25.0"
+    ],
+    "answer_note": "Cost = 25",
+    "key_fact": "Cost=25"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19777"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-070",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "凹陷之石提升多少",
+   "aliases_for_query": [
+    "凹陷之石",
+    "UnpickedBoonKeepsake"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.25"
+    ],
+    "answer_note": "BaseValue = 0.25",
+    "key_fact": "BaseValue=0.25"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Keepsake.lua:1810"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-071",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "罗摩形态效果有多强",
+   "aliases_for_query": [
+    "罗摩形态",
+    "BowBondTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.3"
+    ],
+    "answer_note": "BaseValue = 0.3",
+    "key_fact": "BaseValue=0.3"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:40498"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-072",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "翻江倒海的冷却时间",
+   "aliases_for_query": [
+    "翻江倒海",
+    "OmegaPoseidonProjectileBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.75"
+    ],
+    "answer_note": "Cooldown = 0.75",
+    "key_fact": "Cooldown=0.75"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Poseidon.lua:1708"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-073",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "枯骨之诱要多少冥币",
+   "aliases_for_query": [
+    "枯骨之诱",
+    "TemporaryForcedFishingPointTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "60",
+     "60.0"
+    ],
+    "answer_note": "Cost = 60",
+    "key_fact": "Cost=60"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19976"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-074",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "心旷神怡的加成是多少",
+   "aliases_for_query": [
+    "心旷神怡",
+    "HealthRewardBonusBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.15"
+    ],
+    "answer_note": "BaseValue = 1.15",
+    "key_fact": "BaseValue=1.15"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aphrodite.lua:1660"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-075",
+   "layer": "L2-numeric",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "赤诚如火效果有多强",
+   "aliases_for_query": [
+    "赤诚如火",
+    "ElementalRallyBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.3"
+    ],
+    "answer_note": "BaseValue = 0.3",
+    "key_fact": "BaseValue=0.3"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Elementals.lua:349"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-076",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "浪潮打击冷却多久",
+   "aliases_for_query": [
+    "浪潮打击",
+    "PoseidonWeaponBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.12"
+    ],
+    "answer_note": "Cooldown = 0.12",
+    "key_fact": "Cooldown=0.12"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Poseidon.lua:3"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-077",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "冥河之抚要多少冥币",
+   "aliases_for_query": [
+    "冥河之抚",
+    "TemporaryLastStandHealTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "55",
+     "55.0"
+    ],
+    "answer_note": "Cost = 55",
+    "key_fact": "Cost=55"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19830"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-078",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "炫目之光的加成是多少",
+   "aliases_for_query": [
+    "炫目之光",
+    "AthenaBackstabDebuffTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.5"
+    ],
+    "answer_note": "BaseValue = 0.5",
+    "key_fact": "BaseValue=0.5"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:2964"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-079",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "耀眼惩戒冷却多久",
+   "aliases_for_query": [
+    "耀眼惩戒",
+    "ApolloRetaliateBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.15"
+    ],
+    "answer_note": "Cooldown = 0.15",
+    "key_fact": "Cooldown=0.15"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Apollo.lua:1948"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-080",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "奇美拉肉干要多少冥币",
+   "aliases_for_query": [
+    "奇美拉肉干",
+    "TemporaryImprovedSecondaryTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "35",
+     "35.0"
+    ],
+    "answer_note": "Cost = 35",
+    "key_fact": "Cost=35"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19605"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-081",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "反射的加成是多少",
+   "aliases_for_query": [
+    "反射",
+    "TransformCooldownDodgeTalent"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.01"
+    ],
+    "answer_note": "BaseValue = 0.01",
+    "key_fact": "BaseValue=0.01"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Talent.lua:2801"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-082",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "爆裂决意的冷却时间",
+   "aliases_for_query": [
+    "爆裂决意",
+    "OmegaExplodeBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.02"
+    ],
+    "answer_note": "Cooldown = 0.02",
+    "key_fact": "Cooldown=0.02"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Icarus.lua:152"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-083",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "火焰战车卸任买要多少钱",
+   "aliases_for_query": [
+    "火焰战车卸任",
+    "TemporaryBlockExplodingChariotsTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "75",
+     "75.0"
+    ],
+    "answer_note": "Cost = 75",
+    "key_fact": "Cost=75"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:20019"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-084",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "冥府零钱包提升多少",
+   "aliases_for_query": [
+    "冥府零钱包",
+    "BonusMoneyTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "100.0",
+     "100"
+    ],
+    "answer_note": "BaseValue = 100",
+    "key_fact": "BaseValue=100"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19167"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-085",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "宝藏追踪器的价格是多少",
+   "aliases_for_query": [
+    "宝藏追踪器",
+    "TemporaryForcedChallengeSwitchTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "50.0",
+     "50"
+    ],
+    "answer_note": "Cost = 50",
+    "key_fact": "Cost=50"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19952"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-086",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "骤然弹雨加多少",
+   "aliases_for_query": [
+    "骤然弹雨",
+    "SuitSpecialDiscountTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.80",
+     "0.8"
+    ],
+    "answer_note": "BaseValue = 0.80",
+    "key_fact": "BaseValue=0.80"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Suit.lua:527"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-087",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "九头蛇轻饮买要多少钱",
+   "aliases_for_query": [
+    "九头蛇轻饮",
+    "TemporaryDoorHealTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "45",
+     "45.0"
+    ],
+    "answer_note": "Cost = 45",
+    "key_fact": "Cost=45"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19886"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-088",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "魅影烙印的加成是多少",
+   "aliases_for_query": [
+    "魅影烙印",
+    "DaggerTripleBuffTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "2",
+     "2.0"
+    ],
+    "answer_note": "BaseValue = 2",
+    "key_fact": "BaseValue=2"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Dagger.lua:729"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-089",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "塔罗斯的钉子买要多少钱",
+   "aliases_for_query": [
+    "塔罗斯的钉子",
+    "TemporaryArmorDamageTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "65.0",
+     "65"
+    ],
+    "answer_note": "Cost = 65",
+    "key_fact": "Cost=65"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19712"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-090",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "祝祷呢喃加多少",
+   "aliases_for_query": [
+    "祝祷呢喃",
+    "SorceryCritBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.3"
+    ],
+    "answer_note": "BaseValue = 0.3",
+    "key_fact": "BaseValue=0.3"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Artemis.lua:478"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-091",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "得墨忒尔之援的价格是多少",
+   "aliases_for_query": [
+    "得墨忒尔之援",
+    "DemeterShoutTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "25",
+     "25.0"
+    ],
+    "answer_note": "Cost = 25",
+    "key_fact": "Cost=25"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:14507"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-092",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "增幅回旋加多少",
+   "aliases_for_query": [
+    "增幅回旋",
+    "TorchLongevityTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "0.25"
+    ],
+    "answer_note": "BaseValue = 0.25",
+    "key_fact": "BaseValue=0.25"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Torch.lua:386"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-093",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "普罗米修斯之石要多少冥币",
+   "aliases_for_query": [
+    "普罗米修斯之石",
+    "TemporaryMoreAmmoTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "50.0",
+     "50"
+    ],
+    "answer_note": "Cost = 50",
+    "key_fact": "Cost=50"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19921"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-094",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "遥远的记忆的加成是多少",
+   "aliases_for_query": [
+    "遥远的记忆",
+    "DistanceDamageTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "1.1"
+    ],
+    "answer_note": "BaseValue = 1.1",
+    "key_fact": "BaseValue=1.1"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:18991"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-095",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "库克罗普斯肉干买要多少钱",
+   "aliases_for_query": [
+    "库克罗普斯肉干",
+    "TemporaryImprovedWeaponTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "40",
+     "40.0"
+    ],
+    "answer_note": "Cost = 40",
+    "key_fact": "Cost=40"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19583"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-096",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "爆裂装填提升多少",
+   "aliases_for_query": [
+    "爆裂装填",
+    "GunEmptyClipBlastTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "100.0",
+     "100"
+    ],
+    "answer_note": "BaseValue = 100",
+    "key_fact": "BaseValue=100"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:33997"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-097",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "燃烧灵液要多少冥币",
+   "aliases_for_query": [
+    "燃烧灵液",
+    "TemporaryMoveSpeedTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "10.0",
+     "10"
+    ],
+    "answer_note": "Cost = 10",
+    "key_fact": "Cost=10"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:20060"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-098",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades2",
+   "question": "索命追猎加多少",
+   "aliases_for_query": [
+    "索命追猎",
+    "TimedCritVulnerabilityBoon"
+   ],
+   "expected": {
+    "must_contain": [
+     "20.0",
+     "20"
+    ],
+    "answer_note": "BaseValue = 20",
+    "key_fact": "BaseValue=20"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Artemis.lua:336"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-099",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "自动收回的加成是多少",
+   "aliases_for_query": [
+    "自动收回",
+    "MagnetismTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "100.0",
+     "100"
+    ],
+    "answer_note": "BaseValue = 100.0",
+    "key_fact": "BaseValue=100.0"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:15291"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  },
+  {
+   "id": "L2-100",
+   "layer": "L2-numeric",
+   "difficulty": "easy",
+   "game": "hades1",
+   "question": "冰川极寒的加成是多少",
+   "aliases_for_query": [
+    "冰川极寒",
+    "DemeterRangedBonusTrait"
+   ],
+   "expected": {
+    "must_contain": [
+     "2",
+     "2.0"
+    ],
+    "answer_note": "BaseValue = 2",
+    "key_fact": "BaseValue=2"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:14331"
+   ],
+   "verified": true,
+   "verify_method": "lua_field"
+  }
+ ]
+}

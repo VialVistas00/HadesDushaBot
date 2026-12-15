@@ -1,0 +1,13 @@
+=== 新规则确认 ===
+  L102: 【查得不完整时怎么答（重要）】
+  L106: **第 1 类：条件链有，但字段名看不懂**
+  L130: **第 6 类：真的没有**
+  L135: **禁止的答法**
+  persona_bytes=16795
+  yaml_check: Traceback (most recent call last):   File "<string>", line 1, in <module>     import yaml,sys;yaml.safe_load(open(r'C:\qq-bridge\dsh\agent-presets\hades-qa\agent.cordis.yml',encoding='utf-8'));print('YAML_OK')     ^^^^^^^^^^^^^^^ ModuleNotFoundError: No module named 'yaml'
+
+=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running

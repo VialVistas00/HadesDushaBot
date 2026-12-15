@@ -1,0 +1,31 @@
+=== gen_recipes.py L1-30 ===
+  1: #!/usr/bin/env python3
+  2: # -*- coding: utf-8 -*-
+  3: """
+  4: 配方合成器 v4 —— 数据清洗 + 全类型覆盖。
+  5: 
+  6: 从 unlock_graph.json（3648 条原始抽取）清洗出真正"可解锁"的实体：
+  7:   1. 丢掉配音/回调/内部函数类名字（OnSpawnVoiceLines / PlayOnce / HasTraitNameInRoom…）
+  8:   2. 丢掉容器残留（同名多条时，保留条件最丰富的那条）
+  9:   3. 丢掉纯"对话变体"条目（如 ZeusWithAphrodite01 是对话，不是可解锁物）
+  10: 
+  11: 保留的类别分三档：
+  12:   A 级（玩家真会问）：武器形态、商店道具、虚空之镜、奥秘卡、使魔、服装、赏金、成就、赠礼
+  13:   B 级（偶尔问）：预言、遭遇、消耗品、世界升级、图鉴、资源、音乐
+  14:   C 级（内部，不上浮）：其余
+  15: 
+  16: 产物 recipe_lib.json —— 服务器只读，零递归计算。
+  17: """
+  18: import json, os, re, sqlite3, sys
+  19: from pathlib import Path
+  20: 
+  21: KB = Path(os.environ.get("HADES_KB_DIR", r"D:\数据文件\项目\Hades杜莎bot\hades-kb"))
+  22: IDX = KB / "index"
+  23: GRAPH = IDX / "unlock_graph.json"
+  24: DB = IDX / "kb.sqlite"
+  25: OUT = IDX / "recipe_lib.json"
+  26: 
+  27: # ---- 名字黑名单：配音/回调/内部结构 ----
+  28: BAD_NAME_RE = re.compile(
+  29:     r'(VoiceLines?|Sound|Cue|Anim|Presentation|Function|Callback|Thread|'
+  30:     r'PlayOnce|Played|HasTrait|DoesNot|Should|Check|Set|Get|Update|'

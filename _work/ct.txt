@@ -1,0 +1,6 @@
+console-token 存在: True
+  len=48  3e1f***6af1
+
+consolePort = 3100
+
+=== agentTokenOk 校验逻辑 ===

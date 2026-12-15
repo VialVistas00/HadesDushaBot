@@ -1,0 +1,50 @@
+=== GetProcessedValue 定义 ===
+
+--- TraitScripts.lua L345 ---
+  345: function GetProcessedValue( valueToRamp, args )
+  346: 	args = args or {}
+  347: 	local numExisting = args.NumExisting  or 0
+  348: 	local rarityMultiplier = args.RarityMultiplier
+  349: 	local unit = args.Unit
+  350: 
+  351: 	if type( valueToRamp ) ~= "table" then
+  352: 		return valueToRamp
+  353: 	end
+
+
+=== RarityMultiplier 出现处 ===
+
+--- Interactables.lua (2 处) ---
+  L1211: rampedData[key] = GetProcessedValue(value, { NumExisting = 0, RarityMultiplier = rarityMultiplier })
+  L1216: rampedData.AddResources[key] = GetProcessedValue(value, { NumExisting = 0, RarityMultiplier = rarityMultiplier })
+
+--- Powers.lua (4 处) ---
+  L1389: local loadedRushRarityMultiplier = ( GetRarityValue(parentTrait.Rarity) * parentTrait.LoadedRushRarityMultiplier )
+  L1390: SetProjectileProperty({ WeaponName = "ShieldWeaponRush", DestinationId = CurrentRun.Hero.ObjectId, Property = "Scale", Value =  1 + ( loadedRushS
+  L1391: SetProjectileProperty({ WeaponName = "ShieldWeaponRush", DestinationId = CurrentRun.Hero.ObjectId, Property = "ExtentScale", Value = 1 + ( loaded
+
+--- TraitData.lua (2 处) ---
+  L24041: LoadedRushRarityMultiplier = 1,
+  L40033: CustomRarityMultiplier =
+
+--- TraitScripts.lua (18 处) ---
+  L259: local rarityMultiplier = args.RarityMultiplier or 1
+  L260: if rarity ~= nil and traitData.RarityLevels ~= nil and traitData.RarityLevels[rarity] ~= nil and traitData.RarityMultiplier == nil then
+  L268: traitData.RarityMultiplier = rarityMultiplier
+  L277: local propertyRarityMultiplier = rarityMultiplier or 1
+  L278: if traitData[key] and type(traitData[key]) == "table" and traitData[key].CustomRarityMultiplier then
+  L279: local rarityData = traitData[key].CustomRarityMultiplier[traitData.Rarity]
+  L282: propertyRarityMultiplier = rarityData.Multiplier
+  L284: propertyRarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)
+  L288: traitData[key] = GetProcessedValue(value, { NumExisting = numExisting, RarityMultiplier = propertyRarityMultiplier, FakeStackNum = fakeStackNum }
+  L318: local propertyRarityMultiplier = rarityMultiplier or 1
+  L319: if propertyChange.CustomRarityMultiplier then
+  L320: local rarityData = propertyChange.CustomRarityMultiplier[traitData.Rarity]
+  L323: propertyRarityMultiplier = rarityData.Multiplier
+  L325: propertyRarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)
+  L329: local newValue = GetProcessedValue(propertyChange, { Unit = unit, NumExisting = numExisting, RarityMultiplier = propertyRarityMultiplier, FakeSta
+  L348: local rarityMultiplier = args.RarityMultiplier
+
+--- UpgradeChoice.lua (4 处) ---
+  L179: tooltipData =  GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = itemData.ItemName, FakeStackNum = existingNum, RarityMultiplier = upgr
+  L186: tooltipData = GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = itemData.ItemName, FakeStackNum = lootData.StackNum, RarityMultiplier =

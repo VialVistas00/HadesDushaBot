@@ -1,0 +1,15 @@
+changed=4
+
+=== 确认 ===
+  30:       deepseek:
+  31:         displayName: DeepSeek 官方
+  32:         apiKeyEnv: DEEPSEEK_API_KEY
+  33:         api: openai-completions
+  34:         baseURL: https://api.deepseek.com/v1
+  35:         models:
+  36:           - id: deepseek-flash
+  37:             name: deepseek-flash
+  38:           - id: deepseek-v4-pro
+  39:             name: deepseek-v4-pro
+  40:       packyapi:
+  41:         displayName: PackyAPI

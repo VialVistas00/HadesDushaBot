@@ -1,0 +1,7 @@
+=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== bridge 日志（看模型设置结果）===

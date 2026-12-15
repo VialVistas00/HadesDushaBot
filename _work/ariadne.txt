@@ -1,0 +1,7 @@
+=== 中文文本里的阿里阿德涅 ===
+
+=== 脚本里的 Ariadne ===
+  ConditionalItemData.lua: 1 处
+  EncounterData.lua: 1 处
+  EnemyData.lua: 8 处
+  LootData.lua: 1 处

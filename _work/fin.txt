@@ -1,0 +1,12 @@
+=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 库规模 ===
+  hades1= 221  hades2= 543
+
+=== MCP ===
+  hades-kb
+  onebot

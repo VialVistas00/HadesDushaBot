@@ -1,0 +1,62 @@
+=== config.json 关键字段 ===
+  mode = reserved2
+  agentPreset = hades-qa
+
+=== socialV2 ===
+{
+    "enabled":  true,
+    "wake":  {
+                 "defaultMode":  "diving",
+                 "preSleepWaitEnabled":  false,
+                 "recommendedDefaultInfinite":  true,
+                 "recommendedAtMention":  true,
+                 "recommendedNameMention":  false,
+                 "recommendedQuestion":  false,
+                 "recommendedPoke":  false,
+                 "recommendedProbability":  0,
+                 "recommendedKeywords":  [
+
+                                         ],
+                 "batchWindowMs":  3000,
+                 "maxWakePerMinute":  2,
+                 "maxWakePerHour":  30,
+                 "noActionLimit":  2
+             },
+    "send":  {
+                 "burstEnabled":  false,
+                 "maxSendPerMinute":  3,
+                 "maxSendPerHour":  60,
+                 "maxMessageChars":  900,
+                 "maxGapMs":  5000,
+                 "gapBaseMs":  300,
+                 "gapPerCharMs":  5
+             },
+    "proactive":  {
+                      "enabled":  false
+                  },
+    "sticker":  {
+                    "enabled":  false
+                },
+    "media":  {
+                  "enabled":  false
+              },
+    "voice":  {
+                  "enabled":  false
+              },
+    "agentPreset":  "hades-qa"
+}
+
+=== state 目录 ===
+  bridge.lock  0KB
+  bridge.log  132.3KB
+  console-token  0KB
+  delivery-cursors.json  0.5KB
+  mode.json  0KB
+  qq-activity.log  1.9KB
+  qq-activity.log.1  43.8KB
+  sessions.json  0.5KB
+  social-v2.json  177.5KB
+  token-usage.bak  25KB
+  token-usage.jsonl  120.5KB
+  tool-calls.bak  131.6KB
+  tool-calls.jsonl  87.8KB

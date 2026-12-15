@@ -1,0 +1,25 @@
+{
+  "_readme": "03:00 巡检补录：女巫之杖普通攻击四段伤害。带行号。",
+  "entries": [
+    {
+      "id": "h2_staff_attack",
+      "title": "女巫之杖（杖1）普通攻击：四段连击伤害数值",
+      "kind": "数值数据",
+      "game": "hades2",
+      "aliases": [
+        "杖1攻击",
+        "杖1攻击数值",
+        "女巫之杖攻击",
+        "杖普攻伤害",
+        "杖攻击伤害",
+        "杖1普攻",
+        "ProjectileStaffSwing1",
+        "杖平A伤害",
+        "杖三段",
+        "杖攻击EX"
+      ],
+      "answer": "【女巫之杖（杖1）普通攻击：四段连击伤害】\n\n【四段伤害表】\n| 段 | 武器条目（PlayerWeapons.sjson） | 行号 | 弹体（PlayerProjectiles.sjson） | 伤害 |\n|---|---|---|---|---|\n| 第 1 段 | `WeaponStaffSwing` | :742 | `ProjectileStaffSwing1` | **20** |\n| 第 2 段 | `WeaponStaffSwing2` | :824 | `ProjectileStaffSwing2` | **25** |\n| 第 3 段 | `WeaponStaffSwing3` | :911 | `ProjectileStaffSwing3` | **60**（范围 240）|\n| 第 4 段（攻击 EX）| `WeaponStaffSwing5` | :998 | `ProjectileSwing5` | **160 × 2 发** |\n\n【弹体细节】Game/Projectiles/PlayerProjectiles.sjson\n· `ProjectileStaffSwing1`（:1048）`Type = STRAIGHT`、`Range 430`、**`Damage = 20`**\n· `ProjectileStaffSwing2`（:1112）`InheritFrom = ProjectileStaffSwing1`、**`Damage = 25`**\n· `ProjectileStaffSwing3`（:1168）`InheritFrom = ProjectileStaffSwing1`、**`Damage = 60`**、\n  `DamageRadius = 240`（ScaleX 1.0 / ScaleY 0.5）、`Range 100`\n· `ProjectileSwing5`（:1269）`Type = STRAIGHT`、`Range 1080`、**`Damage = 160`**\n\n【关于第 4 段的两发】\n`WeaponStaffSwing5` 在 PlayerWeapons.sjson:1022 声明了 `NumProjectiles = 2`\n（间隔 `ProjectileIntervalStart = 0.01`），即一次放出 2 个各 160 伤害的弹体。\n\n【说明】\n以上是**地面四段连击**的伤害。冲刺攻击另有 `WeaponStaffDash`\n（Scripts/WeaponData_Staff.lua:315），不在本条目范围内。\n\n这些数字都在 sjson 的弹体定义里，不在 `WeaponData_Staff.lua` ——\n后者（:4 `WeaponStaffSwing`）只挂 `InheritFrom = { \"BaseUnlockableWeapon\" }` 和动画，\n没有 Damage 字段。找数值要去 `Game/Weapons/PlayerWeapons.sjson` 拿到 Projectile 名，\n再去 `Game/Projectiles/PlayerProjectiles.sjson` 查那个弹体的 `Damage`。",
+      "source": "Game/Weapons/PlayerWeapons.sjson:742（WeaponStaffSwing→ProjectileStaffSwing1）、:824（Swing2）、:911（Swing3）、:998（Swing5，NumProjectiles=2，:1022）；Game/Projectiles/PlayerProjectiles.sjson:1048（Damage=20）、:1112（Damage=25）、:1168（Damage=60，DamageRadius=240）、:1269（Damage=160，Range=1080）；Scripts/WeaponData_Staff.lua:4（WeaponStaffSwing 无 Damage 字段）"
+    }
+  ]
+}

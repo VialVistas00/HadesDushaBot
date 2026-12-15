@@ -1,0 +1,88 @@
+patched
+  L14: """
+  L15: import json
+  L16: import os, os, sys, re, urllib.request, urllib.parse, urllib.error
+  L17: 
+  L18: API = os.environ.get("HADES_KB_API", "http://127.0.0.1:8137")
+  compile_exit=0
+
+== TraitData.lua:7452  AphroditeSecondaryTrait ==
+
+
+	AphroditeSecondaryTrait =
+	{
+		InheritFrom = { "ShopTier1Trait" },
+		God = "Aphrodite",
+		Slot = "Secondary",
+		Icon = "Boon_Aphrodite_00",
+		AddOutgoingDamageModifiers =
+		{
+			ValidWeaponMultiplier =
+			{
+				BaseValue = 1.8,
+				SourceIsMultiplier = true,
+				IdenticalMultiplier =
+				{
+					Value = DuplicateMultiplier,
+				},
+			},
+			ValidWeapons = WeaponSets.HeroSecondaryWeapons,
+			ExtractValues =
+			{
+				{
+					Key = "ValidWeaponMultiplier",
+					ExtractAs = "TooltipDamage",
+					Format = "PercentDelta",
+				},
+			}
+		},
+		PropertyChanges =
+		{
+			{
+				WeaponNames = WeaponSets.HeroSecondaryWeapons,
+				EffectName = "ReduceDamageOutput",
+				EffectProperty = "Active",
+				ChangeValue = true,
+			},
+
+			{
+				WeaponName = "SwordParry",
+				ProjectileProperty = "DetonateGraphic",
+				ChangeValue = "RadialNovaSwordParry-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "SpearWeaponThrow",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "SpearThrowProjectile-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "SpearWeaponThrowReturn",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "SpearThrowProjectile-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponName = "SpearWeaponThrow",
+				ProjectileProperty = "StartFx",
+				ChangeValue = "AphroditeSpearThrowStartFx",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponName = "BowSplitShot",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "BowWeaponArrow-Aphrodite-SplitShot",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "BowSplitShot",
+				WeaponProperty = "MinCharg

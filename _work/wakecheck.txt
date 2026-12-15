@@ -1,0 +1,56 @@
+﻿=== config.json 里 socialV2 实际内容 ===
+{
+    "enabled":  true,
+    "wake":  {
+                 "defaultMode":  "diving",
+                 "preSleepWaitEnabled":  false,
+                 "recommendedDefaultInfinite":  true,
+                 "recommendedAtMention":  true,
+                 "recommendedNameMention":  false,
+                 "recommendedQuestion":  false,
+                 "recommendedPoke":  false,
+                 "recommendedProbability":  0,
+                 "recommendedKeywords":  [
+
+                                         ],
+                 "batchWindowMs":  3000,
+                 "maxWakePerMinute":  2,
+                 "maxWakePerHour":  30,
+                 "noActionLimit":  2
+             },
+    "send":  {
+                 "burstEnabled":  false,
+                 "maxSendPerMinute":  3,
+                 "maxSendPerHour":  60,
+                 "maxMessageChars":  900,
+                 "maxGapMs":  5000,
+                 "gapBaseMs":  300,
+                 "gapPerCharMs":  5
+             },
+    "proactive":  {
+                      "enabled":  false
+                  },
+    "sticker":  {
+                    "enabled":  false
+                },
+    "media":  {
+                  "enabled":  false
+              },
+    "voice":  {
+                  "enabled":  false
+              }
+}
+
+=== bridge 代码里唤醒判断逻辑 ===
+  L9030: function pickWakeTriggersV2(source, fallback = {}) {
+  L10926: function evaluateWakeTriggerV2(key, st, event, kind, textContent, plainContent, quoteTargetIsSelf) {
+
+=== 模式判断：当前是否走了 chat 直通 ===
+  L88: * `chat` / `reserved` / `reserved2` 是历史拼写 —— 必须继续被**接受**（线上桥接持久化的全局值
+  L89: * 就是 `reserved2`），但进程内部一律用历史拼写存储与比较：`currentMode === 'reserved2'` 这类
+  L92: * 旧写法是 `VALID_MODES = ['chat','closed-agent','reserved','reserved2']`，控制台那处还抄了
+  L101: reserved2: 'reserved2',
+  L102: simulation: 'reserved2',
+  L499: label: name === PRESET_NAMES.v1 ? '一代仿真（reserved）' : '二代仿真（reserved2）',
+  L2549: const v2TurnStartAt = new Map(); // sessionId -> timestamp：reserved2 turn 开始时间，用于判断是否“无行动”
+  L2552: // reserved2 防“忘记设置唤醒条件”：key -> 当前是否等待 AI 处理唤醒回合 / 本回合已更新唤醒配置 / 连续未设置次数

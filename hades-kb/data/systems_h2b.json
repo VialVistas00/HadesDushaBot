@@ -1,0 +1,129 @@
+{
+    "_readme":  "Hades II 难度系统（敌手之誓）与锤子掉落。全部来自 MetaUpgradeData.lua / WorldUpgradeData.lua / RequirementsData.lua，行号可回溯。",
+    "entries":  [
+                    {
+                        "id":  "sys_boss_difficulty_pact",
+                        "title":  "《Hades II》敌手之誓（Boss 难度）怎么解锁与升级",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "敌手之誓",
+                                        "敌手",
+                                        "Boss难度",
+                                        "Boss加强",
+                                        "难度怎么调",
+                                        "怎么让boss变强",
+                                        "BossDifficulty",
+                                        "敌手怎么解锁",
+                                        "BossDifficultyShrineUpgrade",
+                                        "打更强的boss",
+                                        "热力系统",
+                                        "敌手之誓怎么开",
+                                        "难度怎么变高",
+                                        "boss太弱",
+                                        "想让boss强点",
+                                        "敌手祭坛",
+                                        "敌手效果"
+                                    ],
+                        "answer":  "「敌手之誓」是《Hades II》的 Boss 强化系统，在**祭坛（Shrine）**里用阿卡纳点数购买，共 4 级。\n\n**【机制核心】**（ShrineLogic.lua:939-948）\n判定函数 IsBossDifficultyShrineUpgradeActive 的逻辑是：\n`ShrineUpgrades.BossDifficultyShrineUpgrade` 的等级 **≥ 已进入的区域数**\n才认为「Boss 难度已生效」。\n\n也就是说，1 级只强化第 1 个区域的 Boss，2 级强化前 2 个区域的 Boss，依此类推。\n\n**【4 个等级】**（MetaUpgradeData.lua:1990-2044）\n\n| 等级 | 阿卡纳点数 | 效果（ChangeValue）| 解锁条件 |\n|---|---|---|---|\n| 1 | 2 | 前 1 个区域的 Boss 强化 | 听过 HecateBossGrantsShrineUpgrade01 或 HecateGrantsShrineUpgrade01 |\n| 2 | 3 | 前 2 个区域 | 已买坩埚咒语「海与渊之敌手」（WorldUpgradeBossDifficultyT2）|\n| 3 | 3 | 前 3 个区域 | 已买「山与原之敌手」（WorldUpgradeBossDifficultyT3）|\n| 4 | 4 | 前 4 个区域 | 已买「朽与亡之敌手」（WorldUpgradeBossDifficultyT4）|\n\n**【注意】**\n这个升级带 `IneligibleForCirceRemoval = true`，即**不会被喀耳刻的祝福移除**。\n\n**【为什么要开】**\n强化后的 Boss 会给额外奖励（更多战利品），也是打真结局线的一部分。",
+                        "source":  "raw/hades2/Scripts/MetaUpgradeData.lua:1990-2044（BossDifficultyShrineUpgrade 四级定义，含 Points/ChangeValue/GameStateRequirements）；ShrineLogic.lua:939-948（IsBossDifficultyShrineUpgradeActive 判定）；TraitText.zh-CN.sjson:1411（中文名「敌手之誓」）"
+                    },
+                    {
+                        "id":  "sys_boss_difficulty_t2",
+                        "title":  "「海与渊之敌手」怎么解锁（敌手之誓 2 级）",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "海与渊之敌手",
+                                        "敌手之誓2级",
+                                        "敌手2",
+                                        "BossDifficultyT2",
+                                        "WorldUpgradeBossDifficultyT2",
+                                        "敌手第二层"
+                                    ],
+                        "answer":  "「海与渊之敌手」在**赫卡忒的坩埚**购买，买完后敌手之誓才能升到 2 级。\n\n**【材料】**（WorldUpgradeData.lua:833 起）\n· 珍珠（MixerGBoss）× 2\n· 金苹果（MixerOBoss）× 2\n\n**【解锁前置条件】**（四条都要满足）\n1. 已完成遭遇：BossHecate02（赫卡忒第二阶段）\n2. 已完成遭遇：BossPolyphemus02（波吕斐摩斯第二阶段）\n3. 已出现过遭遇：MiniBossCharybdis（卡律布狄斯小 Boss）\n4. 击杀斯库拉（Scylla）≥ 3 次\n5. 击杀厄里斯（Eris）≥ 3 次\n\n**【说明】**\n注意第 1、2 条要求的是**第二阶段**（01 是第一次，02 是第二次强化战），\n所以要先打赢过强化版的赫卡忒和波吕斐摩斯。",
+                        "source":  "raw/hades2/Scripts/WorldUpgradeData.lua:833-870（WorldUpgradeBossDifficultyT2 的 Cost 与 GameStateRequirements）；HelpText.zh-CN.sjson:6674-6676（中文名）"
+                    },
+                    {
+                        "id":  "sys_boss_difficulty_t3_t4",
+                        "title":  "「山与原之敌手」「朽与亡之敌手」怎么解锁（敌手之誓 3/4 级）",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "山与原之敌手",
+                                        "朽与亡之敌手",
+                                        "敌手之誓3级",
+                                        "敌手之誓4级",
+                                        "敌手3",
+                                        "敌手4",
+                                        "BossDifficultyT3",
+                                        "BossDifficultyT4"
+                                    ],
+                        "answer":  "这两个是敌手之誓的 3 级和 4 级解锁咒语，都在赫卡忒的坩埚购买。\n\n**【山与原之敌手】（3 级）** WorldUpgradeBossDifficultyT3，L872\n材料：泪珠（MixerHBoss）× 2 + 羽毛（MixerPBoss）× 2\n\n**【朽与亡之敌手】（4 级）** WorldUpgradeBossDifficultyT4\n材料与前置条件见 WorldUpgradeData.lua 对应条目\n\n**【说明】**\n每一级都要先完成上一级的挑战才能解锁下一级 —— 这是递进关系，不能跳级。\n具体前置在源码里是一组 EncountersCompletedCache / EnemyKills 的组合判定，\n本质上要求你把对应区域的强化 Boss 都打过。",
+                        "source":  "raw/hades2/Scripts/WorldUpgradeData.lua:872-900（WorldUpgradeBossDifficultyT3/T4）；HelpText.zh-CN.sjson:6684-6696（中文名与描述）"
+                    },
+                    {
+                        "id":  "sys_hammer_loot",
+                        "title":  "《Hades II》锤子（Daedalus Hammer / 升级）为什么不出",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "锤子怎么不出",
+                                        "锤子掉落条件",
+                                        "Daedalus Hammer",
+                                        "武器升级在哪",
+                                        "HammerLoot",
+                                        "怎么拿到锤子",
+                                        "升级奖励",
+                                        "WeaponUpgrade掉落",
+                                        "锤子不出了",
+                                        "怎么没有锤子",
+                                        "Daedalus",
+                                        "锤子强化",
+                                        "武器改造"
+                                    ],
+                        "answer":  "锤子（Daedalus Hammer / 武器升级）的掉落条件分「解锁条件」和「本局条件」两层。\n\n**【解锁条件】**（RequirementsData.lua:1233-1249）\n必须在以下 6 位神的「FirstPickUp」对话里**至少解锁 4 条**：\n· PoseidonFirstPickUp（波塞冬）\n· DemeterFirstPickUp（得墨忒尔）\n· HestiaFirstPickUp（赫斯提亚）\n· AphroditeFirstPickUp（阿佛洛狄忒）\n· ZeusFirstPickUp（宙斯）\n· HephaestusFirstPickUp（赫菲斯托斯）\n\n也就是**第一次拿到某位神的祝福后**会解锁对应的 FirstPickUp 记录。\n拿到 4 位神的，锤子才会开始出现在奖励池里。\n\n**【本局条件】**\n· 本局还没拿过 WeaponUpgradeDrop（不在待选奖励里）\n· 本局还没拿过任何 WeaponUpgrade（LootTypeHistory 里没有）\n\n**【后期锤子】**（LateHammerLootRequirements，L1261-1293）\n除了上面同样的解锁条件，额外要求：\n· 本局已进入超过 2 个区域（EnteredBiomes \u003e 2）\n· 本局已拿过恰好 1 个 WeaponUpgrade（== 1）\n\n**【为什么前期拿不到】**\n最常见原因是**第一次拿到的神不够 4 位**。多跑几局，把不同神的祝福都摸一遍就行。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:1233-1259（HammerLootRequirements）、L1261-1293（LateHammerLootRequirements，注意 CountOf + \u003e= 4 的写法）"
+                    },
+                    {
+                        "id":  "sys_talent_drop",
+                        "title":  "《Hades II》天赋（TalentDrop）怎么解锁",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "天赋怎么解锁",
+                                        "TalentDrop",
+                                        "TalentLegal",
+                                        "天赋掉落",
+                                        "技能点怎么来",
+                                        "天赋在哪",
+                                        "天赋不出",
+                                        "怎么拿天赋",
+                                        "Talent"
+                                    ],
+                        "answer":  "天赋（Talent）的解锁与掉落条件（RequirementsData.lua:1355-1374）：\n\n**【解锁条件】**\n`GameState.UseRecord.SpellDrop \u003e= 4`\n也就是**累计使用过 4 次法术掉落（SpellDrop）**。\n\n**【本局条件】**\n1. 本局待选奖励里没有 TalentDrop\n2. 本局**已经拿到过至少 1 个 SpellDrop**（PathTrue = CurrentRun.UseRecord.SpellDrop）\n3. 本局的所有法术都还没投满（PathFalse = AllSpellInvestedCache）\n\n**【实际含义】**\n必须先拿到法术（SpellDrop，来自塞勒涅），把它投出去，才能解锁天赋掉落。\n累计投过 4 次之后，天赋才会进入奖励池。\n\n**【注意】**\n如果本局所有法术都投满了（AllSpellInvested），天赋就不再出现 —— 说明这一局的法术路线已经走完。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:1355-1374（TalentLegal 定义，Path=UseRecord.SpellDrop，Comparison=\u003e=，Value=4）"
+                    },
+                    {
+                        "id":  "sys_spell_drop",
+                        "title":  "《Hades II》法术（SpellDrop / 塞勒涅祝福）怎么解锁",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "法术怎么解锁",
+                                        "SpellDrop",
+                                        "塞勒涅祝福",
+                                        "月相怎么拿",
+                                        "法术在哪",
+                                        "Selene",
+                                        "月相祝福",
+                                        "法术不出",
+                                        "塞勒涅不出来",
+                                        "月亮祝福",
+                                        "月相"
+                                    ],
+                        "answer":  "法术（SpellDrop，塞勒涅的月相祝福）的解锁条件（RequirementsData.lua:1328-1353）：\n\n**【解锁条件】**\n必须同时听过：\n· ArtemisFirstMeeting（第一次遇见阿尔忒弥斯）\n· SeleneFirstPickUp（第一次拿到塞勒涅的祝福）\n\n**【本局条件】**\n1. 本局待选奖励里没有 SpellDrop\n2. 当前房间的奖励类型不是 SpellDrop\n3. 本局还没用过 SpellDrop\n4. 本局没有待处理的 SpellDrop\n5. **NamedRequirementsFalse = { SurfaceRouteLockedByTyphonKill }**\n   —— 也就是地表路线没被「堤丰后二次上锁」的状态卡住\n\n**【注意最后这条】**\n如果你正处于「打赢堤丰但还没通关真结局」的窗口期，\n塞勒涅会离队，法术不再出现。这是剧情设计。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:1328-1353（SpellDropRequirements，含 NamedRequirementsFalse = SurfaceRouteLockedByTyphonKill）"
+                    }
+                ]
+}

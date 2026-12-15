@@ -1,0 +1,18 @@
+=== BuffFutureRarity 全库搜索 ===
+
+--- Interactables.lua (1 处) ---
+  L657: if args.BuffFutureRarity ~= nil then
+
+--- NPCData.lua (1 处) ---
+  L958: { PostLineThreadedFunctionName = "EurydiceBuff", PostLineFunctionArgs = { BuffFutureRarity = true } },
+
+
+=== EurydiceBuff 的调用方 / 参数来源 ===
+
+--- Interactables.lua (1 处) ---
+  L649: function EurydiceBuff( source, args )
+
+--- NPCData.lua (3 处) ---
+  L950: { PostLineThreadedFunctionName = "EurydiceBuff", PostLineFunctionArgs = { BoonRarity = true } },
+  L954: { PostLineThreadedFunctionName = "EurydiceBuff", PostLineFunctionArgs = { StackTraits = true } },
+  L958: { PostLineThreadedFunctionName = "EurydiceBuff", PostLineFunctionArgs = { BuffFutureRarity = true } },

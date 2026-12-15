@@ -1,0 +1,464 @@
+{
+ "count": 22,
+ "cases": [
+  {
+   "id": "L3-001",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "巨象火箭是啥数值",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-043",
+   "expected": {
+    "must_contain_any": [
+     "30.0",
+     "30"
+    ],
+    "answer_note": "BaseValue = 30"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Suit.lua:634"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-002",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "问下麻痹混沌多少",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-047",
+   "expected": {
+    "must_contain_any": [
+     "1.5"
+    ],
+    "answer_note": "Cooldown = 1.5"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Chaos.lua:1110"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-003",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "自动收回到底加多少啊",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-099",
+   "expected": {
+    "must_contain_any": [
+     "100.0",
+     "100"
+    ],
+    "answer_note": "BaseValue = 100.0"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:15290"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-004",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "波塞冬之援到底加多少啊",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-065",
+   "expected": {
+    "must_contain_any": [
+     "25",
+     "25.0"
+    ],
+    "answer_note": "Cost = 25"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:4698"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-005",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "心灵屏障到底加多少啊",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-015",
+   "expected": {
+    "must_contain_any": [
+     "3.0",
+     "3"
+    ],
+    "answer_note": "Cooldown = 3"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Athena.lua:343"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-006",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "防御架势提升多少来着",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-045",
+   "expected": {
+    "must_contain_any": [
+     "10.0",
+     "10"
+    ],
+    "answer_note": "BaseValue = 10"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Athena.lua:83"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-007",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "关羽形态提升多少来着",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-040",
+   "expected": {
+    "must_contain_any": [
+     "0.3"
+    ],
+    "answer_note": "BaseValue = 0.3"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:27738"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-008",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "破浪奔行到底加多少啊",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-034",
+   "expected": {
+    "must_contain_any": [
+     "0.05"
+    ],
+    "answer_note": "Cooldown = 0.05"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Poseidon.lua:1787"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-009",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "普罗米修斯之石是啥数值",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-093",
+   "expected": {
+    "must_contain_any": [
+     "50.0",
+     "50"
+    ],
+    "answer_note": "Cost = 50"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:19920"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-010",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "安保系统是啥数值",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-063",
+   "expected": {
+    "must_contain_any": [
+     "75",
+     "75.0"
+    ],
+    "answer_note": "BaseValue = 75"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Hephaestus.lua:1823"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-011",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "问下完美无瑕多少",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-023",
+   "expected": {
+    "must_contain_any": [
+     "1.10",
+     "1.1"
+    ],
+    "answer_note": "BaseValue = 1.10"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Apollo.lua:2024"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-012",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "充能投枪提升多少来着",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-019",
+   "expected": {
+    "must_contain_any": [
+     "0.8"
+    ],
+    "answer_note": "BaseValue = 0.8"
+   },
+   "sources": [
+    "hades1 Scripts/TraitData.lua:25147"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-013",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "问下摩莉甘形态多少",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L2-010",
+   "expected": {
+    "must_contain_any": [
+     "20.0",
+     "20"
+    ],
+    "answer_note": "Damage = 20"
+   },
+   "sources": [
+    "hades2 Scripts/TraitData_Aspect.lua:1156"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-014",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "死亡风格座椅怎么才能搞到",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-036",
+   "expected": {
+    "must_contain_any": [
+     "Ending01",
+     "ThanatosGift04",
+     "ThanatosGift03",
+     "HadesAboutOlympianReunionQuest01A",
+     "ThanatosGift05"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「ThanatosGift05」    · 「ThanatosGift05」本身的前置条件     ▸ 下列对话听过任意一条即可        · 「ThanatosGift04」        · 「ThanatosGift04_B」        · 「ThanatosGift04」本身的前置条件         ▸ 必须听过这些对话            · 「ThanatosGift03」         ▸ 以下对话必须【还没看过】，否则不会出现            · Ending01            · ThanatosGift04_B ▸"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 3109-3146 行",
+    "Scripts/NPCData.lua: 第 22921 行（ThanatosGift05）"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-015",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "想拿扎格列欧斯形态要怎么弄",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-011",
+   "expected": {
+    "must_contain_any": [
+     "扎格列欧斯形态"
+    ],
+    "answer_note": "▸ 需要在武器形态界面先投入升级「扎格列欧斯形态」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 156-160 行"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-016",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "暗夜形态怎么才能搞到",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-018",
+   "expected": {
+    "must_contain_any": [
+     "HecateBossGrantsWeaponUpgradeSystem01",
+     "HecateGrantsWeaponUpgradeSystem01"
+    ],
+    "answer_note": "▸ 需要TextLinesRecord    · 满足其中任意：HecateBossGrantsWeaponUpgradeSystem01 / HecateGrantsWeaponUpgradeSystem01"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 1100-1135 行"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-017",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "蒙福有方怎么才能搞到",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-038",
+   "expected": {
+    "must_contain_any": [],
+    "answer_note": "▸ 需要WorldUpgradesAdded    · 勿忘我 / 祝福洞悉"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 660-686 行"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-018",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "贝奥武夫形态解锁条件是什么",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-023",
+   "expected": {
+    "must_contain_any": [
+     "ChaosRevealsBeowulfAspect01"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「ChaosRevealsBeowulfAspect01」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 228-242 行"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-019",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "赫尔墨斯怎么才能搞到",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-013",
+   "expected": {
+    "must_contain_any": [
+     "HermesGift08B",
+     "HermesGift08",
+     "HermesAboutPlume02"
+    ],
+    "answer_note": "▸ 下列对话听过任意一条即可    · 「HermesGift08」    · 「HermesGift08B」 ▸ 必须听过这些对话    · 「HermesAboutPlume02」"
+   },
+   "sources": [
+    "Scripts/GiftData.lua: 第 446-458 行"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-020",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "扎格列欧斯形态怎么才能搞到",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-027",
+   "expected": {
+    "must_contain_any": [
+     "扎格列欧斯形态"
+    ],
+    "answer_note": "▸ 需要在武器形态界面先投入升级「扎格列欧斯形态」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 109-113 行"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-021",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "月之结界怎么才能搞到",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-030",
+   "expected": {
+    "must_contain_any": [],
+    "answer_note": "▸ 需要WorldUpgrades    · 结界护体"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 2137-2175 行"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  },
+  {
+   "id": "L3-022",
+   "layer": "L3-real",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "亚瑟形态怎么才能搞到",
+   "question_source": "已验题的口语变体",
+   "derived_from": "L5-019",
+   "expected": {
+    "must_contain_any": [
+     "ZagreusHome_2027",
+     "AchillesAboutAchillesAspect01",
+     "AchillesRevealsGuanYuAspect01",
+     "NyxRevealsArthurAspect01",
+     "PersephoneMeeting09",
+     "AchillesAboutChironAspect01"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「NyxRevealsArthurAspect01」    · 「NyxRevealsArthurAspect01」本身的前置条件     ▸ 剧情标记必须【未触发】        · 处于回忆场景     ▸ 必须听过这些对话        · 「AchillesRevealsGuanYuAspect01」        · 「AchillesRevealsGuanYuAspect01」本身的前置条件         ▸ 必须已在承包商处购买            · 委托日志（承包商 · Fated List of Minor Prophecies）    "
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 38-51 行",
+    "Scripts/NPCData.lua: 第 13066 行（NyxRevealsArthurAspect01）"
+   ],
+   "verified": true,
+   "verify_method": "verbal_variant_of_verified"
+  }
+ ]
+}

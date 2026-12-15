@@ -1,0 +1,74 @@
+=== RoomManager.lua L2740-2790 ===
+  2740: 	local metaupgradeEpicBoost = GetNumMetaUpgrades( "EpicBoonDropMetaUpgrade" ) * ( MetaUpgradeData.EpicBoonDropMetaUpgrade.ChangeValue - 1 ) 
+  2741: 	local metaupgradeLegendaryBoost = GetNumMetaUpgrades( "DuoRarityBoonDropMetaUpgrade" ) * ( MetaUpgradeData.EpicBoonDropMetaUpgrade.ChangeVa
+  2742: 	local metaupgradeHeroicBoost = GetNumMetaUpgrades( "EpicHeroicBoonMetaUpgrade" ) * ( MetaUpgradeData.EpicBoonDropMetaUpgrade.ChangeValue - 
+  2743: 	legendaryRoll = legendaryRoll + metaupgradeLegendaryBoost
+  2744: 	heroicRoll = heroicRoll + metaupgradeHeroicBoost
+  2745: 	rareRoll = rareRoll + metaupgradeRareBoost
+  2746: 	epicRoll = epicRoll + metaupgradeEpicBoost
+  2747: 
+  2748: 	local rarityTraits = GetHeroTraitValues("RarityBonus", { UnlimitedOnly = ignoreTempRarityBonus })
+  2749: 	for i, rarityTraitData in pairs(rarityTraits) do
+  2750: 		if rarityTraitData.RequiredGod == nil or rarityTraitData.RequiredGod == name then
+  2751: 			if rarityTraitData.RareBonus then
+  2752: 				rareRoll = rareRoll + rarityTraitData.RareBonus
+  2753: 			end
+  2754: 			if rarityTraitData.EpicBonus then
+  2755: 				epicRoll = epicRoll + rarityTraitData.EpicBonus
+  2756: 			end
+  2757: 			if rarityTraitData.HeroicBonus then
+  2758: 				heroicRoll = heroicRoll + rarityTraitData.HeroicBonus
+  2759: 			end
+  2760: 			if rarityTraitData.LegendaryBonus then
+  2761: 				legendaryRoll = legendaryRoll + rarityTraitData.LegendaryBonus
+  2762: 			end
+  2763: 		end
+  2764: 	end
+  2765: 	return
+  2766: 	{
+  2767: 		Rare = rareRoll,
+  2768: 		Epic = epicRoll,
+  2769: 		Heroic = heroicRoll,
+  2770: 		Legendary = legendaryRoll,
+  2771: 	}
+  2772: end
+  2773: 
+  2774: function AllAtLeastRarity( loot, baseRarity )
+  2775: 	if IsEmpty(loot.UpgradeOptions) then
+  2776: 		return false
+  2777: 	end
+  2778: 	for i, traitData in pairs( loot.UpgradeOptions ) do
+  2779: 		if GetRarityValue( traitData.Rarity ) < GetRarityValue( baseRarity ) then
+  2780: 			return false
+  2781: 		end
+  2782: 	end
+  2783: 	return true
+  2784: end
+  2785: 
+  2786: function HasAtLeastRarity( loot, baseRarity )
+  2787: 	if IsEmpty(loot.UpgradeOptions) then
+  2788: 		return false
+  2789: 	end
+  2790: 	for i, traitData in pairs( loot.UpgradeOptions ) do
+  2791: 		if GetRarityValue( traitData.Rarity ) >= GetRarityValue( baseRarity ) then
+
+=== 稀有度档位（TraitRarity / Rarity 枚举）===
+  [TraitScripts.lua] Rarity = {}
+  [TraitScripts.lua] Rarity = {}
+
+=== Common/Rare/Epic/Heroic 定义 ===
+  含 RarityLevels: BoonInfoScreenScripts.lua
+   acking.Id })
+   			local rarity = "Common"
+   			if TraitData[traitName] then
+   				if TraitData[traitName].RarityLevels and TraitData[traitName].RarityLevels.Legendary then
+   					rarity = "Legendary"
+   				end
+   				local newTraitData =  GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = traitName, Rarity = rarity, ForBoonInfo = true })
+   				newTraitData.ForBoonInfo = true
+   				SetTraitTextData( newTraitData )
+   				newTraitData.Rarity = rarity
+   				traitInfo.TraitName = traitName
+   			
+   				SetAlpha({ Id = traitInfo.DetailsBacking.Id, Fraction = 1, Duration = 0 })
+   				SetAlpha({ Id = traitInfo.Frame.Id,

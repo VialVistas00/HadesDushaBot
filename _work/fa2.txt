@@ -1,0 +1,7 @@
+BACKUP bridge.js.bak-atonly-2026-11-26T10-45-01
+OK fix1 triggers-override removed
+OK fix2 active-anyMessage removed
+OK fix3 final gate inserted
+WROTE 3 changes
+=== syntax ===
+SYNTAX_EXIT=0

@@ -1,0 +1,36 @@
+{
+  "_readme": "稀有度倍率的完整算法。所有代码位置经实读确认。回答『这个值怎么算』时用这份。",
+  "entries": [
+    {
+      "id": "sys_how_multiplier_computed",
+      "title": "稀有度加成的值到底怎么算（三步算法）",
+      "kind": "系统机制",
+      "game": "hades1",
+      "aliases": ["这个值怎么算", "倍率怎么算", "稀有度怎么计算", "数值怎么来的",
+                  "提一档怎么算", "算法", "计算公式", "稀有度倍率算法",
+                  "ProcessTraitData", "GetProcessedValue"],
+      "answer": "【三步就能算出来，而且每个人都能自己算】\n\n**第 1 步：找到这个祝福的基数**\n在 TraitData.lua 里搜祝福名，看它的 PropertyChanges：\n```lua\nPropertyChanges =\n{\n    {\n        ProjectileProperty = \"DamageLow\",\n        BaseMin = 10,\n        BaseMax = 10,\n        -- ...\n    },\n}\n```\n这里的 BaseMin / BaseMax 就是**普通档的数值**。\n\n**第 2 步：找到这个祝福的倍率表**\n同一个定义块里的 RarityLevels：\n```lua\nRarityLevels =\n{\n    Common = { MinMultiplier = 1.00, MaxMultiplier = 1.00 },\n    Rare   = { MinMultiplier = 1.5,  MaxMultiplier = 1.5  },\n    Epic   = { MinMultiplier = 2.0,  MaxMultiplier = 2.0  },\n    Heroic = { MinMultiplier = 2.5,  MaxMultiplier = 2.5  },\n}\n```\n\n**第 3 步：乘起来**\n代码在 TraitScripts.lua:259-266：\n```lua\nlocal rarityMultiplier = args.RarityMultiplier or 1\nif rarity ~= nil and traitData.RarityLevels[rarity] ~= nil then\n    local rarityData = traitData.RarityLevels[rarity]\n    if rarityData.Multiplier ~= nil then\n        rarityMultiplier = rarityData.Multiplier\n    else\n        rarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)\n    end\nend\n```\n然后 TraitScripts.lua:329 把基数和倍率相乘（通过 GetProcessedValue）。\n\n【实例：宙斯冲刺 ZeusRushTrait】\n基数：BaseMin = 10\n\n| 档位 | 倍率 | 实际伤害 |\n|---|---|---|\n| 普通 Common | x1.00 | 10 |\n| 稀有 Rare | x1.50 | 15 |\n| 史诗 Epic | x2.00 | 20 |\n| 英雄 Heroic | x2.50 | 25 |\n\n所以「宙斯冲刺从普通提到稀有」= 10 → 15，多了 50%。\n\n【注意两点】\n\n1. **Min 和 Max 可能不同**\n   像 ShopTier1Trait 是 Rare 1.3~1.5 这种区间，\n   实际倍率用 RandomFloat(Min, Max) 随机取，所以同一档每次都可能不同。\n   上表那种 Min=Max 的祝福才是确定值。\n\n2. **可能被 CustomRarityMultiplier 覆盖**\n   TraitScripts.lua:278-287 还有一层：\n   如果某个属性自己带 CustomRarityMultiplier，就用它自己的倍率，\n   不用祝福级别的 RarityLevels。\n\n【为什么不能给「统一数字」】\n因为第 1 步的基数每个祝福都不同（有 10 的，有 50 的，有百分比的），\n第 2 步的倍率每个祝福也不同。\n两个变量都在变，自然没有统一答案。\n\n但**算法是统一的**：结果 = 基数 × 该祝福该档位的倍率。",
+      "source": "Scripts/TraitScripts.lua:236-290（ProcessTraitData 主流程）、L259-269（取倍率）、L278-288（CustomRarityMultiplier 覆盖）、L329（相乘）、L345+（GetProcessedValue）；Scripts/TraitData.lua:1718-1791（ZeusRushTrait 完整实例，基数 10 + 四档倍率）"
+    },
+    {
+      "id": "val_zeus_rush_example",
+      "title": "实例：宙斯冲刺（ZeusRushTrait）各档实际伤害",
+      "kind": "数值数据",
+      "game": "hades1",
+      "aliases": ["宙斯冲刺数值", "ZeusRushTrait", "宙斯冲刺伤害",
+                  "雷霆冲刺", "宙斯冲刺各档"],
+      "answer": "【宙斯冲刺 ZeusRushTrait · 完整算例】\n\n【基数】TraitData.lua:1754-1770\n```lua\nPropertyChanges =\n{\n    {\n        WeaponName = \"LightningDash\",\n        ProjectileProperty = \"DamageLow\",\n        BaseMin = 10,\n        BaseMax = 10,\n        DepthMult = DepthDamageMultiplier,\n    },\n    {\n        WeaponName = \"LightningDash\",\n        ProjectileProperty = \"DamageHigh\",\n        DeriveValueFrom = \"DamageLow\",\n    },\n}\n```\n基础伤害 = 10\n\n【倍率】TraitData.lua:1731-1753\n| 档位 | MinMultiplier | MaxMultiplier |\n|---|---|---|\n| 普通 Common | 1.00 | 1.00 |\n| 稀有 Rare | 1.5 | 1.5 |\n| 史诗 Epic | 2.0 | 2.0 |\n| 英雄 Heroic | 2.5 | 2.5 |\n\n这个祝福 Min = Max，所以是**确定值**，不随机。\n\n【实际伤害】\n| 档位 | 计算 | 伤害 |\n|---|---|---|\n| 普通 | 10 × 1.00 | **10** |\n| 稀有 | 10 × 1.50 | **15** |\n| 史诗 | 10 × 2.00 | **20** |\n| 英雄 | 10 × 2.50 | **25** |\n\n【所以「提一档」的增幅】\n· 普通 → 稀有：+50%（10→15）\n· 稀有 → 史诗：+33%（15→20）\n· 史诗 → 英雄：+25%（20→25）\n\n注意增幅百分比是**递减**的，因为分母在变大。\n\n【还有一个隐藏倍率】\n代码里还有 DepthMult = DepthDamageMultiplier，\n这是按区域深度加的伤害系数，会让实际数字比上表更高。\n上表只算稀有度这一层。",
+      "source": "Scripts/TraitData.lua:1718-1791（ZeusRushTrait 完整定义）；Scripts/TraitScripts.lua:259-266,329（倍率应用）"
+    },
+    {
+      "id": "sys_multiplier_random_range",
+      "title": "为什么同一档每次数值可能不同（Min/Max 浮动）",
+      "kind": "系统机制",
+      "game": "hades1",
+      "aliases": ["为什么数值不一样", "同样的祝福伤害不同", "倍率浮动",
+                  "MinMultiplier", "MaxMultiplier", "随机区间", "RandomFloat"],
+      "answer": "因为很多祝福的倍率给的是**区间**，不是定值。\n\n【代码】TraitScripts.lua:262-266\n```lua\nif rarityData.Multiplier ~= nil then\n    rarityMultiplier = rarityData.Multiplier          -- 有定值就用定值\nelse\n    rarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)  -- 否则区间随机\nend\n```\n\n【两种祝福的区别】\n\n**A 类：Min = Max（定值）**\n```lua\nRare = { MinMultiplier = 1.5, MaxMultiplier = 1.5 }\n```\n每次都是 1.5 倍，不会变。\n例：ZeusRushTrait、FistBaseUpgradeTrait 这批（9 个）\n\n**B 类：Min ≠ Max（区间）**\n```lua\nRare = { MinMultiplier = 1.3, MaxMultiplier = 1.5 }\n```\n每次在这个区间随机取，可能是 1.31，也可能 1.49。\n例：ShopTier1Trait、ShopTier2Trait\n\n【实际影响】\nB 类祝福你刷两次，同样稀有度可能伤害不一样。\n这不是 bug，是设计上允许的浮动。\n\n【还有一个特例】\n如果某个祝福带 Multiplier 字段（不是 Min/Max），\n那就直接用那个值，不随机：\n```lua\nRare = { Multiplier = 1.5 }\n```",
+      "source": "Scripts/TraitScripts.lua:259-269（ProcessTraitData 取倍率逻辑）；L278-288（属性级 CustomRarityMultiplier 同样规则）；L319-328（PropertyChanges 级同样规则）"
+    }
+  ]
+}

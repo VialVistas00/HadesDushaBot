@@ -1,0 +1,207 @@
+==========================================================
+ZeusRushTrait  L1718-1791
+  1718: 	ZeusRushTrait =
+  1719: 	{
+  1720: 		Icon = "Boon_Zeus_06",
+  1721: 		InheritFrom = { "ShopTier1Trait" },
+  1722: 		God = "Zeus",
+  1723: 		Slot = "Rush",
+  1724: 		PreEquipWeapons = { "LightningDash" },
+  1725: 
+  1726: 		AddRush =
+  1727: 		{
+  1728: 			FunctionName = "ZeusDash",
+  1729: 			RunOnce = true,
+  1730: 		},
+  1731: 		RarityLevels =
+  1732: 		{
+  1733: 			Common =
+  1734: 			{
+  1735: 				MinMultiplier = 1.00,
+  1736: 				MaxMultiplier = 1.00,
+  1737: 			},
+  1738: 			Rare =
+  1739: 			{
+  1740: 				MinMultiplier = 1.5,
+  1741: 				MaxMultiplier = 1.5,
+  1742: 			},
+  1743: 			Epic =
+  1744: 			{
+  1745: 				MinMultiplier = 2.0,
+  1746: 				MaxMultiplier = 2.0,
+  1747: 			},
+  1748: 			Heroic =
+  1749: 			{
+  1750: 				MinMultiplier = 2.5,
+  1751: 				MaxMultiplier = 2.5,
+  1752: 			},
+  1753: 		},
+  1754: 		PropertyChanges =
+  1755: 		{
+  1756: 			{
+  1757: 				WeaponName = "LightningDash",
+  1758: 				ProjectileProperty = "DamageLow",
+  1759: 				BaseMin = 10,
+  1760: 				BaseMax = 10,
+  1761: 				DepthMult = DepthDamageMultiplier,
+  1762: 				IdenticalMultiplier =
+  1763: 				{
+  1764: 					Value = DuplicateVeryStrongMultiplier,
+  1765: 				},
+  1766: 				ExtractValue =
+  1767: 				{
+  1768: 					ExtractAs = "TooltipDamage",
+  1769: 				}
+  1770: 			},
+  1771: 			{
+  1772: 				WeaponName = "LightningDash",
+  1773: 				ProjectileProperty = "DamageHigh",
+  1774: 				DeriveValueFrom = "DamageLow"
+  1775: 			},
+  1776: 			{
+  1777: 				WeaponNames = WeaponSets.HeroRushWeapons,
+  1778: 				WeaponProperty = "FireGraphic",
+  1779: 				ChangeValue = "ZagreusDashNoCollide_Zeus",
+  1780: 				ChangeType = "Absolute",
+  1781: 			},
+  1782: 			{
+  1783: 				WeaponNames = WeaponSets.HeroRushWeapons,
+  1784: 				WeaponProperty = "FireFx",
+  1785: 				ChangeValue = "BlinkTrailVerticalB-Zeus",
+  1786: 				ChangeType = "Absolute",
+  1787: 			},
+  1788: 
+  1789: 
+  1790: 		},
+  1791: 	},
+
+==========================================================
+PerfectDashBoltTrait  L1614-1680
+  1614: 	PerfectDashBoltTrait =
+  1615: 	{
+  1616: 		Icon = "Boon_Zeus_15",
+  1617: 		InheritFrom = { "ShopTier1Trait" },
+  1618: 		God = "Zeus",
+  1619: 		PreEquipWeapons = { "LightningPerfectDash" },
+  1620: 
+  1621: 		AddRush =
+  1622: 		{
+  1623: 			FunctionName = "ZeusPerfectDash",
+  1624: 			RunOnce = true,
+  1625: 			FunctionArgs =
+  1626: 			{
+  1627: 				Range = 700,
+  1628: 				-- Text = "PerfectDashBoltTraitActivated"
+  1629: 			},
+  1630: 		},
+  1631: 		RarityLevels =
+  1632: 		{
+  1633: 			Common =
+  1634: 			{
+  1635: 				MinMultiplier = 1.00,
+  1636: 				MaxMultiplier = 1.00,
+  1637: 			},
+  1638: 			Rare =
+  1639: 			{
+  1640: 				MinMultiplier = 1.5,
+  1641: 				MaxMultiplier = 1.5,
+  1642: 			},
+  1643: 			Epic =
+  1644: 			{
+  1645: 				MinMultiplier = 2.0,
+  1646: 				MaxMultiplier = 2.0,
+  1647: 			},
+  1648: 			Heroic =
+  1649: 			{
+  1650: 				MinMultiplier = 2.5,
+  1651: 				MaxMultiplier = 2.5,
+  1652: 			},
+  1653: 		},
+  1654: 		PropertyChanges =
+  1655: 		{
+  1656: 			{
+  1657: 				WeaponName = "LightningPerfectDash",
+  1658: 				ProjectileProperty = "DamageLow",
+  1659: 				BaseMin = 20,
+  1660: 				BaseMax = 20,
+  1661: 				DepthMult = DepthDamageMultiplier,
+  1662: 				MinMultiplier = 0.30,
+  1663: 				IdenticalMultiplier =
+  1664: 				{
+  1665: 					Value = -0.5,
+  1666: 				},
+  1667: 				ExtractValue =
+  1668: 				{
+  1669: 					ExtractAs = "TooltipDamage",
+  1670: 				}
+  1671: 			},
+  1672: 			{
+  1673: 				WeaponName = "LightningPerfectDash",
+  1674: 				ProjectileProperty = "DamageHigh",
+  1675: 				DeriveValueFrom = "DamageLow"
+  1676: 			},
+  1677: 
+  1678: 
+  1679: 		},
+  1680: 	},
+
+==========================================================
+FistBaseUpgradeTrait  L36694-36750
+  36694: 	FistBaseUpgradeTrait =
+  36695: 	{
+  36696: 		Icon = "WeaponEnchantment_Fist01",
+  36697: 		InheritFrom = { "WeaponEnchantmentTrait" },
+  36698: 		CustomTrayText = "FistBaseUpgradeTrait_Tray",
+  36699: 		RarityLevels =
+  36700: 		{
+  36701: 			Common =
+  36702: 			{
+  36703: 				MinMultiplier = 1.000,
+  36704: 				MaxMultiplier = 1.000,
+  36705: 			},
+  36706: 			Rare =
+  36707: 			{
+  36708: 				MinMultiplier = 1.50,
+  36709: 				MaxMultiplier = 1.50,
+  36710: 			},
+  36711: 			Epic =
+  36712: 			{
+  36713: 				MinMultiplier = 2.0,
+  36714: 				MaxMultiplier = 2.0,
+  36715: 			},
+  36716: 			Heroic =
+  36717: 			{
+  36718: 				MinMultiplier = 2.5,
+  36719: 				MaxMultiplier = 2.5,
+  36720: 			},
+  36721: 			Legendary =
+  36722: 			{
+  36723: 				MinMultiplier = 3.0,
+  36724: 				MaxMultiplier = 3.0,
+  36725: 			},
+  36726: 		},
+  36727: 		PropertyChanges =
+  36728: 		{
+  36729: 			--[[
+  36730: 			{
+  36731: 				WeaponNames = { "FistWeapon", "FistWeaponSpecial" },
+  36732: 				WeaponProperty = "ChargeTime",
+  36733: 				BaseValue = 0.95,
+  36734: 				SourceIsMultiplier = true,
+  36735: 				ChangeType = "Multiply",
+  36736: 			},
+  36737: 			]]
+  36738: 			{
+  36739: 				LifeProperty = "DodgeChance",
+  36740: 				BaseValue = 0.05,
+  36741: 				ChangeType = "Add",
+  36742: 				DataValue = false,
+  36743: 				ExtractValue =
+  36744: 				{
+  36745: 					ExtractAs = "TooltipChance",
+  36746: 					Format = "Percent"
+  36747: 				},
+  36748: 			},
+  36749: 		}
+  36750: 	},
+

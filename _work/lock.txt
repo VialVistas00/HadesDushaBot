@@ -1,0 +1,62 @@
+=== pickWakeTriggersV2 附近 ===
+  L5415:               ...pickWakeTriggersV2(inputTriggers, current.triggers),
+  L5416:               atMention: normalizeTriggerBool('atMention', current.triggers.atMention === true),
+  L5417:               nameMention: normalizeTriggerBool('nameMention', current.triggers.nameMention === true),
+  L5418:               question: normalizeTriggerBool('question', current.triggers.question === true),
+  L5419:               anyMessage: normalizeTriggerBool('anyMessage', current.triggers.anyMessage === true),
+  L5420:               poke: normalizeTriggerBool('poke', current.triggers.poke === true),
+  L5421:               keywords: nextKeywords
+  L5422:             },
+  L5423:             // 全局 wake.batchWindowMs 是唯一权威值：AI 不显式传该字段时跟随全局，
+  L5424:             // 不再沿用会话里的旧值（否则旧值会被永久钉死，改全局配置也不生效）。
+  L5425:             batchWindowMs: Number.isFinite(Number(input.batchWindowMs)) && Number(input.batchWindowMs) >= 1000
+  L5426:               ? Math.min(3600000, Math.round(Number(input.batchWindowMs)))
+  L5427:               : (Number(cfg.socialV2?.wake?.batchWindowMs) >= 1000
+  L5428:                 ? Math.min(3600000, Math.round(Number(cfg.socialV2.wake.batchWindowMs)))
+  L5429:                 : current.batchWindowMs)
+  L5430:           };
+  L5431:           // 从 active 切回 diving 时，若 AI 没显式保留 anyMessage，则清除，避免“潜水=每条都唤醒”的语义矛盾。
+  L5432:           if (next.mode === 'diving' && !('anyMessage' in inputTriggers)) {
+  L5433:             next.triggers.anyMessage = false;
+  L5434:           }
+  L5435:           if (next.mode === 'active') {
+  L5436:             next.infinite = true;
+  L5437:             next.sleepUntil = null;
+  L5438:             next.triggers.anyMessage = true;
+  L5439:           }
+  L5440:           if (typeof input.infinite === 'boolean' && next.mode !== 'active') next.infinite = input.infinite;
+  L5441:           if (next.infinite) {
+  L5442:             next.sleepUntil = null;
+  L5443:           } else if (input.sleepUntil) {
+  L5444:             const d = new Date(String(input.sleepUntil));
+  L5445:             if (!Number.isNaN(d.getTime())) next.sleepUntil = d.toISOString();
+  L5446:           } else if (Number.isFinite(Number(input.sleepMs))) {
+  L5447:             let ms = Math.max(0, Math.round(Number(input.sleepMs)));
+  L5448:             const minMs = Math.max(0, Number(cfg.socialV2?.wake?.sleepMinMs) || 0);
+  L5449:             const maxMs = Number(cfg.socialV2?.wake?.sleepMaxMs) || 0;
+  L5450:             if (ms < minMs) ms = minMs;
+  L5451:             if (maxMs > 0 && ms > maxMs) ms = maxMs;
+  L5452:             next.sleepUntil = new Date(Date.now() + ms).toISOString();
+  L5453:           } else if (!next.sleepUntil && !next.infinite) {
+  L5454:             // 既没有无限也没有时间：使用推荐默认有限时长
+  L5455:             const recMin = Number(cfg.socialV2?.wake?.recommendedSleepMinMs) || 300000;
+  L5456:             const recMax = Number(cfg.socialV2?.wake?.recommendedSleepMaxMs) || 7200000;
+  L5457:             const ms = recMin + Math.random() * Math.max(0, recMax - recMin);
+  L5458:             next.sleepUntil = new Date(Date.now() + Math.round(ms)).toISOString();
+  L5459:           }
+  L5460:           // 对有限 sleepUntil 也做 min/max clamp，防止绕过 sleepMaxMs
+  L5461:           if (!next.infinite && next.sleepUntil) {
+  L5462:             const maxMs = Number(cfg.socialV2?.wake?.sleepMaxMs) || 0;
+  L5463:             const minMs = Math.max(0, Number(cfg.socialV2?.wake?.sleepMinMs) || 0);
+  L5464:             let until = Date.parse(next.sleepUntil);
+  L5465:             if (Number.isFinite(until)) {
+  L5466:               if (minMs > 0 && until < Date.now() + minMs) until = Date.now() + minMs;
+  L5467:               if (maxMs > 0 && until > Date.now() + maxMs) until = Date.now() + maxMs;
+  L5468:               next.sleepUntil = new Date(until).toISOString();
+  L5469:             }
+  L5470:           }
+  L5471:           // 归一化概率
+  L5472:           if (next.triggers.probability !== undefined) {
+  L5473:             next.triggers.probability = Math.min(1, Math.max(0, Number(next.triggers.probability) || 0));
+  L5474:           }
+  L5475:           // 归一化拍一拍触发（只接受布尔，防脏字符串被当成 true）

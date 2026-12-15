@@ -1,0 +1,27 @@
+﻿=== bridge 日志 ===
+21:02:21 [bridge] [reserved2] 计划唤醒 group:433850751（bootstrap），3s 后发送
+21:02:24 [bridge] [reserved2] 唤醒 group:433850751（bootstrap）
+21:02:25 [bridge] 会话 group:433850751 已挂载 preset hades-qa
+21:02:25 [bridge] 设置会话模型失败 qqb-g-433850751-d8b104b9b4fbe297c9df6498c2d8b907（reasoningEffort=off，第 1/2 次）: session.selectModel failed: session/model-unavailable: provider "packyapi" model "deepseek-v4-flash" does not support reasoning effort "off"
+21:02:25 [bridge] 已设置会话模型 qqb-g-433850751-d8b104b9b4fbe297c9df6498c2d8b907 -> packyapi/deepseek-v4-flash (默认)
+21:02:25 [bridge] 新会话 group:433850751 -> qqb-g-433850751-d8b104b9b4fbe297c9df6498c2d8b907（模式 reserved2，preset: hades-qa）
+21:02:59 [bridge] [reserved2] 计划唤醒 group:958971920（bootstrap），3s 后发送
+21:03:02 [bridge] [reserved2] 唤醒 group:958971920（bootstrap）
+21:03:02 [bridge] 会话 group:958971920 已挂载 preset hades-qa
+21:03:02 [bridge] 设置会话模型失败 qqb-g-958971920-9baea23e70e7a3e0d125f6ac34aa5b00（reasoningEffort=off，第 1/2 次）: session.selectModel failed: session/model-unavailable: provider "packyapi" model "deepseek-v4-flash" does not support reasoning effort "off"
+21:03:02 [bridge] 已设置会话模型 qqb-g-958971920-9baea23e70e7a3e0d125f6ac34aa5b00 -> packyapi/deepseek-v4-flash (默认)
+21:03:02 [bridge] 新会话 group:958971920 -> qqb-g-958971920-9baea23e70e7a3e0d125f6ac34aa5b00（模式 reserved2，preset: hades-qa）
+21:03:19 [bridge] [reserved2] 控制台/工具标记 group:958971920 未读已读：1 条，已确认下一次唤醒配置
+21:03:22 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): 这条消息 @ 的是袭当，问他是不是被虚空秒杀干死了，不是找我。话题也不涉及向我提问，按规则不插话，直接收尾。 已处理完，无需回复。这条消息 @ 的是袭当，不是
+21:03:33 [bridge] [reserved2] 控制台/工具标记 group:433850751 未读已读：1 条，已确认下一次唤醒配置
+
+=== 最近工具调用（含是否发送）===
+  13:00:40  group:433850751  mcp__onebot__qq_get_unread_messages
+  13:00:48  group:433850751  mcp__onebot__qq_set_wake_config
+  13:02:49  group:433850751  mcp__hades-kb__hades_search
+  13:03:01  group:433850751  mcp__hades-kb__hades_entry
+  13:03:01  group:433850751  mcp__hades-kb__hades_code
+  13:03:19  group:958971920  mcp__onebot__qq_mark_read
+  13:03:33  group:433850751  mcp__onebot__qq_get_prompt
+  13:03:33  group:433850751  mcp__onebot__qq_mark_read
+  13:03:43  group:433850751  mcp__onebot__qq_get_unread_messages

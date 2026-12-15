@@ -1,0 +1,93 @@
+=== TemporaryBoonRarityTrait 在哪些脚本 ===
+  ConsumableData.lua: 1 处
+  EnemyData.lua: 5 处
+  LootData.lua: 1 处
+  QuestData.lua: 2 处
+  StoreData.lua: 1 处
+  TraitData.lua: 2 处
+  TraitScripts.lua: 1 处
+
+=== TraitData 定义 ===
+  [TraitData.lua] 定义在 L20083
+    20083: 	TemporaryBoonRarityTrait =
+    20084: 	{
+    20085: 		InheritFrom = { "ShopTrait" },
+    20086: 		Icon = "Shop_Yarn",
+    20087: 		OnPurchaseSound = "/Leftovers/Menu Sounds/WellPurchase_Fabric",
+    20088: 		Cost = 70,
+    20089: 		RarityBonus =
+    20090: 		{
+    20091: 			RareBonus = 1,
+    20092: 			EpicBonus = 0.25,
+    20093: 			LegendaryBonus = 0.1,
+    20094: 		},
+    20095: 		RemainingUses = 1,
+    20096: 	},
+    20097: 
+    20098: 	SuperTemporaryBoonRarityTrait =
+    20099: 	{
+    20100: 		InheritFrom = { "ShopTrait" },
+    20101: 		Icon = "Shop_Nectar",
+    20102: 		Cost = 70,
+    20103: 		RarityBonus =
+    20104: 		{
+    20105: 			RareBonus = 1,
+    20106: 			EpicBonus = 0.25,
+    20107: 			LegendaryBonus = 0.1,
+    20108: 		},
+    20109: 		RemainingUses = 3,
+    20110: 	},
+    20111: 	-- Weapon Traits --
+    20112: 	TempSwordUpgrade =
+    20113: 	{
+    20114: 		Icon = "Weapon_Sword_09",
+
+=== 中文文本里的纱线描述 ===
+  [HelpText.zh-CN.sjson] 命中 TemporaryBoonRarityTrait @244374
+  ormat}。 \n {!Icons.Bullet}{#PropertyFormat}持续时间：\Column 380 {#BoldFormat}{$TooltipData.RemainingUses} 次{$Keywords.Encounter}"
+      }
+      {
+        Id = "TemporaryBoonRarityTrait"
+        DisplayName = "阿里阿德涅的纱线"
+        Description = "{$Keywords.PassiveItem}：你见到的下一个{$Keywords.GodBoon}会提升{$Keywords.Rarity}。"
+      }
+      {
+        Id = "RandomStoreItem"
+        DisplayName = "命运的作弄"
+        Description = "{$Keywords.InstantItem}：随机获得一件{#BoldFormat}卡戎之井{#PreviousFormat}中的物品。"
+      }
+      {
+        Id = "TemporaryImprovedSecondaryTrait"
+        DisplayName = "奇美拉肉干"
+        Description = "{$Keywords.PassiveItem}：{$Keywords.Special}造成的伤害 {#UpgradeFormat}{$TooltipData.To
+
+  [_EnemyData.zh-CN.sjson] 命中 Ariadne @498959
+      }
+      {
+        /*
+          Event: TheseusYarnReaction01
+          Theseus: What's this? Our enemy has come to mock us, Asterius! He holds the Yarn of Ariadne, and would flaunt it in our faces!
+          Zagreus: What, this? I just picked it out of a Well. Was supposed to help me get here. No offense intended, more than usual. What's it to you?
+          Theseus: As if you wouldn't know! That Yarn is a token of days long gone. When Asterius and I battled in the Labyrinth, to the death! Together, we now face a greater threat. Attack us if you dare!
+        */
+        Id = "Theseus_0025"
+        Speaker = "Theseus"
+        DisplayName = "不是吧？我们的敌人竟然嘲笑我们，阿斯忒
+
+  [_LootData.zh-CN.sjson] 命中 Ariadne @288542
+  我一直就不喜欢他，你可别说出去。以前有个可爱的姑娘帮过他一次，但他翻脸不认人。我不喜欢这样的人，小伙子！"
+      }
+      {
+        /*
+          Event: DionysusAboutYarn01
+          Dionysus: Why, you've a Yarn of Ariadne, right there, Zag, I know the lass for whom that yarn is named! She was a right attractive one, we had our little time, long story, though, will save it till you get here!
+        */
+        Id = "Dionysus_0119"
+        Speaker = "Dionysus"
+        DisplayName = "为什么你有阿里阿德涅的纱线，扎格，我认识这个叫阿里阿德涅的小姑娘！她很有魅力，我们两人还有一段小故事，不过说来话长，等你来到这里再和你细说吧！"
+      }
+      {
+        /*
+          Event: DionysusLowHealth01
+          Dionysus: Whoaa Zag, man, you look positively knackered, you be sure and take it easy if you can ou
+

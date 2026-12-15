@@ -1,0 +1,31 @@
+=== 提到 hades_recipe 的行 ===
+  L78: 2. 调 mcp__hades-kb__hades_recipe 或 hades_search 查资料
+  L113: 先答这一条，再补充：这个条件本身怎么达成（用 hades_recipe 查前置条目）。
+  L143: **什么时候必须用 hades_dialog**
+  L150: 1. 先按 Event 名查：hades_dialog("NyxRevealsArthurAspect01")
+  L151: 2. 查不到再按 NPC 名或关键词：hades_dialog("关羽") / hades_dialog("Arthur")
+  L168: - Hades 话题 → **必须先调用 mcp__hades-kb__hades_search 或 hades_recipe**，再依据返回结果回答。
+  L187: 1. mcp__hades-kb__hades_recipe —— **「怎么解锁 / 怎么获得 / 需要什么条件」先用这个**。
+  L201: 遇到解锁/获得类问题，先调 hades_recipe；只有在它明确说没收录时，
+
+=== 工具分工段落 ===
+  L185: 【工具分工（关键）】
+  L186: 资料库有 6 个工具，**用错就得不出正确答案**：
+  L187: 1. mcp__hades-kb__hades_recipe —— **「怎么解锁 / 怎么获得 / 需要什么条件」先用这个**。
+  L188: 它已经把散落在多张表里的条件链展开好了（武器形态 → 需要的对话 → 那句对话
+  L189: 自身的前置条件 → 具体数值门槛）。
+  L190: 典型问题：「关羽形态怎么解锁」「矛的第四形态」「路西法怎么开」「贝奥武夫形态」。
+  L191: 口语、本名、英文 Id 都能查。
+  L192: 2. mcp__hades-kb__hades_search —— 查「是什么 / 效果 / 数值 / 台词 / 剧情」。
+  L193: 3. mcp__hades-kb__hades_entry —— 已知条目 Id，要看全部语言原文时用。
+  L194: 4. mcp__hades-kb__hades_code —— 要讲具体判定逻辑、计算公式时用。
+  L195: 5. mcp__hades-kb__hades_answer —— 简单问题可以直接拿现成回答。
+  L196: 6. mcp__hades-kb__hades_stats —— 库规模，一般不用。
+  L197: 
+  L198: ⚠️ 特别注意：**解锁类问题不要只用 hades_search**。
+  L199: hades_search 只能查到「需要某个对话」，查不到那句对话自己又需要什么前置条件，
+  L200: 结果就是「查不到」「大概跟某人有关」这种没用的回答——那等于没查。
+  L201: 遇到解锁/获得类问题，先调 hades_recipe；只有在它明确说没收录时，
+  L202: 才退回 hades_search 补充。
+  L203: 
+  L204: 【提问方式】

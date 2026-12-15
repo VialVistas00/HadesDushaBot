@@ -1,0 +1,31 @@
+﻿=== bridge 日志 ===
+20:16:04 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:16:04 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:16:04 [bridge] 连接 DSH 事件流…
+20:16:04 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:16:04 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:16:04 [bridge] 机器人昵称: 杜莎
+20:16:04 [bridge] DSH 已就绪（模式: reserved2）
+20:16:04 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器
+20:18:42 [bridge] [reserved2] 计划唤醒 group:958971920（bootstrap），3s 后发送
+20:18:45 [bridge] [reserved2] 唤醒 group:958971920（bootstrap）
+20:18:45 [bridge] 会话 group:958971920 已挂载 preset hades-qa
+20:18:45 [bridge] 设置会话模型失败 qqb-g-958971920-202d39907abbe82ce97d2b548b25917b（reasoningEffort=off，第 1/2 次）: session.selectModel failed: session/model-unavailable: provider "packyapi" model "deepseek-v4-flash" does not support reasoning effort "off"
+20:18:45 [bridge] 已设置会话模型 qqb-g-958971920-202d39907abbe82ce97d2b548b25917b -> packyapi/deepseek-v4-flash (默认)
+20:18:45 [bridge] 新会话 group:958971920 -> qqb-g-958971920-202d39907abbe82ce97d2b548b25917b（模式 reserved2，preset: hades-qa）
+20:18:59 [bridge] [reserved2] 会话繁忙，暂存唤醒原因 group:958971920（atMention@seq3，原因=pendingWakeKey）
+20:19:00 [bridge] [reserved2] group:958971920 未设置唤醒条件，发送提醒 (1/2)
+20:19:00 [bridge] [reserved2] group:958971920 补发繁忙期间积压的唤醒：atMention@seq3
+20:19:00 [bridge] [reserved2] 会话繁忙，暂存唤醒原因 group:958971920（atMention@seq3，原因=pendingWakeKey）
+20:19:00 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): 这条「群主牛子很大」是群友之间的玩笑话，没人 @ 我、也不是关于 Hades 的问题，不需要我接话。按规矩直接收尾，保持潜水状态，不参与这种闲聊。
+20:19:07 [bridge] [reserved2] group:958971920 连续 2 次唤醒无行动，重置唤醒配置
+20:19:07 [bridge] [reserved2] group:958971920 连续未设置唤醒条件，已重置为默认唤醒配置
+20:19:07 [bridge] [reserved2] group:958971920 补发繁忙期间积压的唤醒：atMention@seq3
+20:19:07 [bridge] [reserved2] 计划唤醒 group:958971920（atMention），3s 后发送
+20:19:07 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): 这条消息是群友闲聊玩笑，没有 @ 我、也不是 Hades 相关提问，我不参与。收尾：保持潜水状态，唤醒条件维持「@ 触发」，不接这条。
+20:19:10 [bridge] [reserved2] 唤醒 group:958971920（atMention）
+20:19:29 [bridge] [reserved2] group:958971920 连续未设置唤醒条件，已重置为默认唤醒配置
+20:19:29 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): @太鼓之达人 抱歉，资料库现在连不上（返回 401 未授权），阿卡那牌这条我暂时查不到，没法给你准确的用法。等资料库恢复了我再帮你查，或者你过会儿再 @ 我一次
+
+=== 知识库访问日志 ===
+(无)

@@ -1,0 +1,75 @@
+============================================================
+每个形态的解锁对话（RequiredTextLines）
+============================================================
+
+剑1 扎格列欧斯形态 (SwordBaseUpgradeTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+剑2 涅墨西斯形态 (SwordCriticalParryTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+剑3 波塞冬形态 (DislodgeAmmoTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+剑4 亚瑟形态 (SwordConsecrationTrait)
+   → NyxRevealsArthurAspect01  [对话 5 条]
+
+矛1 扎格列欧斯形态 (SpearBaseUpgradeTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+矛2 阿喀琉斯形态 (SpearTeleportTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+矛3 哈迪斯形态 (SpearWeaveTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+矛4 关羽形态 (SpearSpinTravel)
+   → AchillesRevealsGuanYuAspect01  [对话 5 条]
+
+盾1 扎格列欧斯形态 (ShieldBaseUpgradeTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+盾2 卡俄斯形态 (ShieldRushBonusProjectileTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+盾3 宙斯形态 (ShieldTwoShieldTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+盾4 贝奥武夫形态 (ShieldLoadAmmoTrait)
+   → ChaosRevealsBeowulfAspect01  [对话 3 条]
+
+弓1 扎格列欧斯形态 (BowBaseUpgradeTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+弓2 喀戎形态 (BowMarkHomingTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+弓3 赫拉形态 (BowLoadAmmoTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+弓4 罗摩形态 (BowBondTrait)
+   → ArtemisRevealsRamaAspect01  [对话 1 条]
+
+拳1 扎格列欧斯形态 (FistBaseUpgradeTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+拳2 塔罗斯形态 (FistVacuumTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+拳3 得墨忒尔形态 (FistWeaveTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+拳4 吉尔伽美什形态 (FistDetonateTrait)
+   → MinotaurRevealsGilgameshAspect01  [对话 5 条]
+
+炮1 扎格列欧斯形态 (GunBaseUpgradeTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+炮2 厄里斯形态 (GunGrenadeSelfEmpowerTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+炮3 赫斯提亚形态 (GunManualReloadTrait)
+   → 无 RequiredTextLines（默认解锁或纯商店购买）
+
+炮4 路西法形态 (GunLoadedGrenadeTrait)
+   → ZeusRevealsLuciferAspect01  [对话 1 条]

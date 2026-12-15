@@ -1,0 +1,43 @@
+{
+  "_readme": "阿里阿德涅的纱线真实数值。2026-11-27 用 hades_mine 深挖得出（TraitData.lua:20083 + UpgradeChoice.lua:610）。同时纠正两个历史错误：(1) 此前一直答『资料库里没写数值、给不出』；(2) 曾把效果误挂到 AddSuperRarityBoost（那是 Eurydice 的恩赐，Interactables.lua:649-661）。",
+  "entries": [
+    {
+      "id": "sys_yarn_rarity_boost",
+      "title": "阿里阿德涅的纱线：真实效果（稀有度掷骰加值，不是提一档）",
+      "kind": "数值数据",
+      "game": "hades1",
+      "aliases": [
+        "纱线",
+        "阿里阿德涅的纱线",
+        "阿里阿德涅",
+        "线团",
+        "纱线提升多少",
+        "纱线提多少",
+        "纱线概率",
+        "纱线数值",
+        "稀有度提升多少",
+        "提升稀有度多少",
+        "纱线效果",
+        "纱线机制",
+        "纱线怎么用",
+        "纱线加多少",
+        "纱线具体数值",
+        "纱线有什么用",
+        "TemporaryBoonRarityTrait",
+        "RarityBonus",
+        "Ariadne",
+        "yarn"
+      ],
+      "answer": "【阿里阿德涅的纱线 = TemporaryBoonRarityTrait（TraitData.lua:20083）】\n\n它是卡戎之井卖的辅助道具：Cost = 70 冥币、RemainingUses = 1（用一次就没了）。\n效果是**给下一个神赐祝福的稀有度掷骰加值**，不是「档位 +1」：\n\nRarityBonus = { RareBonus = 1, EpicBonus = 0.25, LegendaryBonus = 0.1 }\n\n这三个数在 GetRarityChances（RoomManager.lua:2748-2764）里被直接累加到对应档位的掷骰值：\n  rareRoll      += 1        → 稀有档 +100 个百分点\n  epicRoll      += 0.25     → 史诗档 +25 个百分点\n  legendaryRoll += 0.1      → 传说档 +10 个百分点\n\n然后按 传说 → 英雄 → 史诗 → 稀有 的顺序依次 RandomChance（TraitScripts.lua:1680-1692），\nRandomChance 是 rng:Random() <= chance（Random.lua:143-146），所以稀有档 chance ≥ 1 必中。\n全部落空才降到普通。\n\n【所以实际效果】\n· 下一个祝福**至少稀有**（稀有档 10% + 100% → 必中）\n· 同时传说 +10 个百分点、史诗 +25 个百分点\n· 基础概率（未计虚空之镜加成）：稀有 10%、史诗 5%、传说 12%、英雄 0（HeroData.lua:147-158，需已通关 2 次才启用这组值）\n· 按这组基础值折算：传说约 22%、史诗约 23%、稀有约 55%\n\n【勘误：之前两种说法都是错的】\n1. 把 RarityBonus 读成「当前档位→下一档的概率」（普通→稀有 100%、稀有→史诗 25%、史诗→英雄 10%）——\n   错。它是「该祝福出场时落在这个档位的掷骰值」，和祝福当前的档位无关；\n   而且 LegendaryBonus 对应的是传说档，不是英雄档。\n2. 说「纱线走 AddSuperRarityBoost → GetUpgradedRarity，是提一档」—— 也错。\n   AddSuperRarityBoost 的唯一调用点是欧律狄刻的 EurydiceBuff（BuffFutureRarity，Interactables.lua:651-659），\n   它挂的是 SuperTemporaryBoonRarityTrait（RemainingUses = 3），那个 trait 同样是 RarityBonus 型，\n   根本不经过 GetUpgradedRarity。GetUpgradedRarity（Common→Rare→Epic→Heroic，Heroic/Legendary 返回 nil）\n   是「把已拥有的祝福升一档」用的，属于欧律狄刻第一个选项那条路（AddRarityToTraits）。",
+      "sources": [
+        "Scripts/TraitData.lua: 20083-20096（TemporaryBoonRarityTrait：Cost 70、RarityBonus = {1, 0.25, 0.1}、RemainingUses 1）",
+        "Scripts/RoomManager.lua: 2710-2772（GetRarityChances：RarityBonus 累加到 Rare/Epic/Heroic/Legendary）",
+        "Scripts/TraitScripts.lua: 1680-1692（Legendary → Heroic → Epic → Rare 依次 RandomChance）",
+        "Scripts/Random.lua: 143-146（RandomChance = rng:Random() <= chance）",
+        "Scripts/HeroData.lua: 147-158（BoonData 基础概率 0.10 / 0.05 / 0.12，RequiredMinCompletedRuns 2）",
+        "Scripts/Interactables.lua: 649-661（EurydiceBuff / BuffFutureRarity → AddSuperRarityBoost）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 6056-6060（显示名「阿里阿德涅的纱线」）"
+      ]
+    }
+  ]
+}

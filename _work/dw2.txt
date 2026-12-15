@@ -1,0 +1,82 @@
+=== HeroData.lua L130-180（稀有度基础值）===
+  130: 		HeroSurfaceDeathRumbleParameters =
+  131: 		{
+  132: 			{ ScreenPreWait = 0.02, RightFraction = 0.4, Duration = 0.8 },
+  133: 			{ ScreenPreWait = 0.70, LeftFraction = 0.3, Duration = 0.4 },
+  134: 			{ ScreenPreWait = 6.05, LeftFraction = 0.6, Duration = 0.5 },
+  135: 			{ ScreenPreWait = 3.50, RightFraction = 0.12, Duration = 2.4 },
+  136: 			--{ ScreenPreWait = 2.45, LeftFraction = 0.12, Duration = 3 },
+  137: 		},
+  138: 
+  139: 		EnemyMoneyDropBaseValue = 1.0,
+  140: 
+  141: 		Weapons =
+  142: 		{
+  143: 			RushWeapon = true,
+  144: 			RangedWeapon = true,
+  145: 		},
+  146: 
+  147: 		BoonData =
+  148: 		{
+  149: 			GameStateRequirements =
+  150: 			{
+  151: 				RequiredMinCompletedRuns = 2
+  152: 			},
+  153: 			ForceCommon = false,
+  154: 			RareChance = 0.10,
+  155: 			EpicChance = 0.05,
+  156: 			LegendaryChance = 0.12,
+  157: 			ReplaceChance = 0.1,
+  158: 		},
+  159: 		HermesData =
+  160: 		{
+  161: 			ForceCommon = false,
+  162: 			RareChance = 0.06,
+  163: 			EpicChance = 0.03,
+  164: 			LegendaryChance = 0.01,
+  165: 		},
+  166: 		StackData =
+  167: 		{
+  168: 			ForceCommon = true,
+  169: 			AllowRarityOverride = false,
+  170: 		},
+  171: 		WeaponData =
+  172: 		{
+  173: 			ForceCommon = true,
+  174: 		},
+  175: 		RushWeaponMaxRange = 400,
+  176: 		HeroAlliedUnits =
+  177: 		{
+  178: 			NPC_Thanatos_Field_01 = true,
+  179: 			DusaSummon = true,
+  180: 			TrainingMeleeSummon = true,
+  181: 		},
+
+=== RoomData.lua L310-335（房间覆盖段）===
+  310: 		RichPresence = "#RichPresence_Erebus",
+  311: 		BiomeName = "Challenge",
+  312: 		Ambience = "/Leftovers/Ambience/MountainAmbience",
+  313: 		BlockRandomStems = true,
+  314: 		SkipLeavePrevRoomSFX = true,
+  315: 		UsePreviousRoomSet = true,
+  316: 		ResetBinksOnEnter = true,
+  317: 		ResetBinksOnExit = true,
+  318: 		ForcedRewardStore = "RunProgress",
+  319: 		IgnoreForceLootName = true,
+  320: 		-- SkipMinBiomeDepthRequirements = true,
+  321: 		BoonRaritiesOverride =
+  322: 		{
+  323: 			LegendaryChance = 0.1,
+  324: 			EpicChance = 0.25,
+  325: 			RareChance = 0.90
+  326: 		},
+  327: 		StackNumOverride = 2,
+  328: 		RewardConsumableOverrides =
+  329: 		{
+  330: 			AddMaxHealth = 50,
+  331: 			DropMoney = 200,
+  332: 		},
+  333: 		LegalEncounters = { "ShrineChallengeTartarus", "ShrineChallengeAsphodel", "ShrineChallengeElysium", },
+  334: 		ZoomFraction = 0.75,
+  335: 		SoftClamp = 0.75,
+  336: 

@@ -1,0 +1,25 @@
+﻿=== 四个任务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 端口 ===
+  8137 = LISTEN
+  3080 = LISTEN
+  3000 = LISTEN
+  3001 = LISTEN
+
+=== 知识库健康 ===
+  {"ok": true, "service": "hades-kb", "version": "1.0.0", "ts": 1795609427}
+
+=== 运行模式与预设 ===
+  mode = reserved2
+  socialV2.agentPreset = hades-qa
+  atMention = True
+  nameMention = False
+  question = False
+  proactive = False
+
+=== MCP 进程 ===
+  mcp_running = yes pid=41596

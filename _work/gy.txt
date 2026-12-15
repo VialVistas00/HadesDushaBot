@@ -1,0 +1,15 @@
+=== AchillesRevealsGuanYuAspect01 ===
+条数: 5
+  [Achilles] 小伙子，你可能也知道，我和你使用的武器还有点关系，曾经一度也有一把。当然，我当时不知道它的厉害，好像有点离题了。它有时候……还保持着和我的关系。我就看到过一些幻象。
+  [Zagreus] 什么，您是说永恒之矛瓦拉塔？ 这……异乎寻常，而且有点令人担忧。 那么，您看到了什么？
+  [Achilles] 是这样……我看到了一个伟大的，有胡子的战士。 比我高大，一头黑发。他的瓦拉塔的姿态与我所熟悉的任何姿态都有所不同。然后他走了。但是，这些词仍然挥之不去：我透过绯红凤凰的眼睛看着你。
+  [Zagreus] 我透过绯红凤凰的眼睛看着你…… 我不明白。 那会是什么意思？
+  [Achilles] 还有，这也不是我第一次看到这些幻象。很久以前……我还看到过瓦拉塔的另一位主人，那就是你。你的冥府兵器……肯定出自命运女神之手，它们早就知道挥舞自己的主人是谁。现在，它们要请你帮个忙。找到瓦拉塔，说出唤醒它的咒语，去吧。
+
+=== 库里所有 GuanYu 相关 Event ===
+  AchillesRevealsGuanYuAspect01: 5 条
+  AchillesRevealsGuanYuAspect02: 2 条
+  AresAboutGuanYuAspect: 1 条
+  LordHadesHasGuanYuAspect01: 3 条
+  PoseidonAboutGuanYuAspect01: 1 条
+  SkellyAboutGuanYuAspect01: 5 条

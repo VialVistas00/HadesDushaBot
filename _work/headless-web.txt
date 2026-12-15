@@ -1,0 +1,3 @@
+error: too many arguments. Expected 0 arguments but got 2: headless, 列出你当前可用的所有工具名称的前缀，特别是是否包含 mcp__hades-kb__。只回答工具名，不要做别的。.
+(node:40072) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `DeepSeek Harness --trace-deprecation ...` to show where the warning was created)

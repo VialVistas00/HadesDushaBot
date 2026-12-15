@@ -1,0 +1,229 @@
+=== 共找到 162 个 RarityLevels 块 ===
+
+=== 倍率组合分布（按出现次数）===
+
+80 个祝福用这组:
+   Common   Min=None Max=None
+   Rare     Min=None Max=None
+   Epic     Min=None Max=None
+   Heroic   Min=None Max=None
+   示例: AssistTrait, SuperGenerationTrait, DefensiveSuperGenerationTrait, None, None
+
+23 个祝福用这组:
+   Common   Min=None Max=None
+   Rare     Min=None Max=None
+   Epic     Min=None Max=None
+   示例: GiftTrait, HarvestBoonTrait, RapidRushTrait, ShopDurationTrait, ReincarnationTrait
+
+13 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=2.0 Max=2.0
+   Epic     Min=3.0 Max=3.0
+   Heroic   Min=4.0 Max=4.0
+   示例: WeaponEnchantmentTrait, HermesSecondaryTrait, TempSwordUpgrade, TempSwordUpgrade2, ShieldLoadAmmoTrait
+
+8 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.5 Max=1.5
+   Epic     Min=2.0 Max=2.0
+   Heroic   Min=2.5 Max=2.5
+   示例: PerfectDashBoltTrait, ZeusRushTrait, DionysusRushTrait, SpeedDamageTrait, FistBaseUpgradeTrait
+
+4 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.25 Max=1.25
+   Epic     Min=1.5 Max=1.5
+   Heroic   Min=1.75 Max=1.75
+   示例: SwordCriticalParryTrait, SwordConsecrationTrait, GunLoadedGrenadeTrait, BowBondTrait
+
+3 个祝福用这组:
+   示例: ShopTier3Trait, SynergyTrait, ChaosBlessingExtraChanceTrait
+
+2 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.5 Max=1.5
+   Epic     Min=2.0 Max=2.0
+   Heroic   Min=None Max=None
+   示例: MarkedDropGoldTrait, CritBonusTrait
+
+2 个祝福用这组:
+   Common   Min=None Max=None
+   Rare     Min=1.25 Max=1.25
+   Epic     Min=1.5 Max=1.5
+   Heroic   Min=None Max=None
+   示例: GiftHealthTrait, DionysusWeaponTrait
+
+2 个祝福用这组:
+   Common   Min=0.7 Max=0.7
+   Rare     Min=0.6 Max=0.6
+   Epic     Min=0.5 Max=0.5
+   示例: HermesPlannedRushTrait, HermesPlannedRushTrait2
+
+2 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.75 Max=1.75
+   Epic     Min=2.5 Max=2.5
+   Heroic   Min=3.25 Max=3.25
+   示例: ShieldTwoShieldTrait, FistDetonateTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.3 Max=1.5
+   Epic     Min=1.8 Max=2.0
+   Heroic   Min=2.3 Max=2.5
+   示例: ShopTier1Trait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.3 Max=1.5
+   Epic     Min=2.0 Max=2.5
+   Heroic   Min=2.5 Max=2.7
+   示例: ShopTier2Trait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.5 Max=1.5
+   Epic     Min=2.0 Max=2.0
+   示例: ChaosBlessingTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.2 Max=1.2
+   Epic     Min=1.4 Max=1.4
+   Heroic   Min=None Max=None
+   示例: None
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=2.0 Max=2.0
+   Epic     Min=3.0 Max=3.0
+   Heroic   Min=None Max=None
+   示例: MoreAmmoTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=2.75 Max=2.75
+   Epic     Min=2.75 Max=2.75
+   Heroic   Min=None Max=None
+   示例: AmmoReloadTrait
+
+1 个祝福用这组:
+   Common   Min=2.0 Max=2.0
+   Rare     Min=3.0 Max=3.0
+   Epic     Min=4.0 Max=4.0
+   Heroic   Min=None Max=None
+   示例: AmmoReclaimTrait
+
+1 个祝福用这组:
+   Common   Min=None Max=None
+   Rare     Min=1.3 Max=1.5
+   Epic     Min=2.0 Max=2.2
+   Heroic   Min=2.5 Max=2.5
+   示例: DionysusSlowTrait
+
+1 个祝福用这组:
+   Common   Min=None Max=None
+   Rare     Min=1.2 Max=1.2
+   Epic     Min=1.4 Max=1.4
+   Heroic   Min=None Max=None
+   示例: DionysusSecondaryTrait
+
+1 个祝福用这组:
+   Common   Min=None Max=None
+   Rare     Min=1.34 Max=1.34
+   Epic     Min=1.67 Max=1.67
+   Heroic   Min=None Max=None
+   示例: DoorHealTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=0.75 Max=0.75
+   Epic     Min=0.5 Max=0.5
+   Heroic   Min=0.25 Max=0.25
+   示例: RapidCastTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.08 Max=1.08
+   Epic     Min=1.17 Max=1.17
+   Heroic   Min=1.25 Max=1.25
+   示例: MoveSpeedTrait
+
+1 个祝福用这组:
+   Common   Min=0.3 Max=0.3
+   Rare     Min=0.4 Max=0.4
+   Epic     Min=0.5 Max=0.5
+   Heroic   Min=0.6 Max=0.6
+   示例: RushRallyTrait
+
+1 个祝福用这组:
+   Common   Min=1.28 Max=1.28
+   Rare     Min=1.14 Max=1.14
+   Epic     Min=1.0 Max=1.0
+   Heroic   Min=0.86 Max=0.86
+   示例: HermesWeaponTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=3.0 Max=3.0
+   Epic     Min=2.0 Max=2.0
+   Heroic   Min=1.0 Max=1.0
+   示例: RegeneratingSuperTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.3 Max=1.3
+   Epic     Min=1.6 Max=1.6
+   Heroic   Min=1.9 Max=1.9
+   示例: ChamberGoldTrait
+
+1 个祝福用这组:
+   Common   Min=None Max=None
+   Rare     Min=1.5 Max=1.5
+   Epic     Min=2.0 Max=2.0
+   Heroic   Min=2.5 Max=2.5
+   示例: LowHealthDefenseTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=0.65 Max=0.65
+   Epic     Min=0.6 Max=0.6
+   Heroic   Min=0.55 Max=0.55
+   示例: SpearSpinTravel
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=2.0 Max=2.0
+   Epic     Min=3.0 Max=3.0
+   示例: ChainCurseTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.2 Max=1.2
+   Epic     Min=1.4 Max=1.4
+   Heroic   Min=1.6 Max=1.6
+   示例: SwordAmmoWaveTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=4.0 Max=4.0
+   Epic     Min=3.0 Max=3.0
+   Heroic   Min=2.0 Max=2.0
+   示例: BowMarkHomingTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.66 Max=1.66
+   Epic     Min=2.33 Max=2.33
+   Heroic   Min=2.66 Max=2.66
+   示例: BowLoadAmmoTrait
+
+1 个祝福用这组:
+   Common   Min=1.0 Max=1.0
+   Rare     Min=1.0 Max=1.0
+   Epic     Min=1.0 Max=1.0
+   示例: ChaosBlessingAmmoTrait
+
+
+=== 是否存在一个「通用」倍率？===
+  与首块 (1.0/1.3-1.5/1.8-2.0/2.3-2.5) 完全一致的: 1 / 162

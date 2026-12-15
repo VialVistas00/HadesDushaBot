@@ -1,0 +1,96 @@
+=======================================================
+SwordWeapon （武器 { 在 L8，缩进 1）
+  形态1 L9   -16   SwordBaseUpgradeTrait                  costs=1, 1, 1, 1, 1,     req=无
+  形态2 L17  -27   SwordCriticalParryTrait                costs=1, 2, 3, 4, 5      req=无
+  形态3 L28  -37   DislodgeAmmoTrait                      costs=2, 2, 3, 4, 5      req=无
+  形态4 L38  -51   SwordConsecrationTrait                 costs=3, 3, 3, 3, 3      req="NyxRevealsArthurAspect01"
+  形态5 L55  -63   SpearBaseUpgradeTrait                  costs=1, 1, 1, 1, 1      req=无
+  形态6 L64  -74   SpearTeleportTrait                     costs=1, 2, 3, 4, 5      req=无
+  形态7 L75  -85   SpearWeaveTrait                        costs=2, 2, 3, 4, 5      req=无
+  形态8 L86  -101  SpearSpinTravel                        costs=3, 3, 3, 3, 3      req="AchillesRevealsGuanYuAspect01"
+  形态9 L106 -113  GunBaseUpgradeTrait                    costs=1, 1, 1, 1, 1      req=无
+  形态10 L114 -123  GunGrenadeSelfEmpowerTrait             costs=1, 2, 3, 4, 5      req=无
+  形态11 L124 -134  GunManualReloadTrait                   costs=2, 2, 3, 4, 5      req=无
+  形态12 L135 -148  GunLoadedGrenadeTrait                  costs=3, 3, 3, 3, 3      req="ZeusRevealsLuciferAspect01"
+  形态13 L153 -160  BowBaseUpgradeTrait                    costs=1, 1, 1, 1, 1      req=无
+  形态14 L161 -171  BowMarkHomingTrait                     costs=1, 2, 3, 4, 5      req=无
+  形态15 L172 -182  BowLoadAmmoTrait                       costs=2, 2, 3, 4, 5      req=无
+  形态16 L183 -196  BowBondTrait                           costs=3, 3, 3, 3, 3      req="ArtemisRevealsRamaAspect01"
+  形态17 L200 -207  ShieldBaseUpgradeTrait                 costs=1, 1, 1, 1, 1      req=无
+  形态18 L208 -217  ShieldRushBonusProjectileTrait         costs=1, 2, 3, 4, 5      req=无
+  形态19 L218 -227  ShieldTwoShieldTrait                   costs=2, 2, 3, 4, 5      req=无
+  形态20 L228 -242  ShieldLoadAmmoTrait                    costs=3, 3, 3, 3, 3      req="ChaosRevealsBeowulfAspect01"
+  形态21 L248 -255  FistBaseUpgradeTrait                   costs=1, 1, 1, 1, 1,     req=无
+  形态22 L256 -266  FistVacuumTrait                        costs=1, 2, 3, 4, 5      req=无
+  形态23 L267 -278  FistWeaveTrait                         costs=2, 2, 3, 4, 5      req=无
+  形态24 L279 -293  FistDetonateTrait                      costs=3, 3, 3, 3, 3      req="MinotaurRevealsGilgameshAspect01"
+=======================================================
+SpearWeapon （武器 { 在 L54，缩进 1）
+  形态1 L55  -63   SpearBaseUpgradeTrait                  costs=1, 1, 1, 1, 1      req=无
+  形态2 L64  -74   SpearTeleportTrait                     costs=1, 2, 3, 4, 5      req=无
+  形态3 L75  -85   SpearWeaveTrait                        costs=2, 2, 3, 4, 5      req=无
+  形态4 L86  -101  SpearSpinTravel                        costs=3, 3, 3, 3, 3      req="AchillesRevealsGuanYuAspect01"
+  形态5 L106 -113  GunBaseUpgradeTrait                    costs=1, 1, 1, 1, 1      req=无
+  形态6 L114 -123  GunGrenadeSelfEmpowerTrait             costs=1, 2, 3, 4, 5      req=无
+  形态7 L124 -134  GunManualReloadTrait                   costs=2, 2, 3, 4, 5      req=无
+  形态8 L135 -148  GunLoadedGrenadeTrait                  costs=3, 3, 3, 3, 3      req="ZeusRevealsLuciferAspect01"
+  形态9 L153 -160  BowBaseUpgradeTrait                    costs=1, 1, 1, 1, 1      req=无
+  形态10 L161 -171  BowMarkHomingTrait                     costs=1, 2, 3, 4, 5      req=无
+  形态11 L172 -182  BowLoadAmmoTrait                       costs=2, 2, 3, 4, 5      req=无
+  形态12 L183 -196  BowBondTrait                           costs=3, 3, 3, 3, 3      req="ArtemisRevealsRamaAspect01"
+  形态13 L200 -207  ShieldBaseUpgradeTrait                 costs=1, 1, 1, 1, 1      req=无
+  形态14 L208 -217  ShieldRushBonusProjectileTrait         costs=1, 2, 3, 4, 5      req=无
+  形态15 L218 -227  ShieldTwoShieldTrait                   costs=2, 2, 3, 4, 5      req=无
+  形态16 L228 -242  ShieldLoadAmmoTrait                    costs=3, 3, 3, 3, 3      req="ChaosRevealsBeowulfAspect01"
+  形态17 L248 -255  FistBaseUpgradeTrait                   costs=1, 1, 1, 1, 1,     req=无
+  形态18 L256 -266  FistVacuumTrait                        costs=1, 2, 3, 4, 5      req=无
+  形态19 L267 -278  FistWeaveTrait                         costs=2, 2, 3, 4, 5      req=无
+  形态20 L279 -293  FistDetonateTrait                      costs=3, 3, 3, 3, 3      req="MinotaurRevealsGilgameshAspect01"
+=======================================================
+ShieldWeapon （武器 { 在 L199，缩进 1）
+  形态1 L200 -207  ShieldBaseUpgradeTrait                 costs=1, 1, 1, 1, 1      req=无
+  形态2 L208 -217  ShieldRushBonusProjectileTrait         costs=1, 2, 3, 4, 5      req=无
+  形态3 L218 -227  ShieldTwoShieldTrait                   costs=2, 2, 3, 4, 5      req=无
+  形态4 L228 -242  ShieldLoadAmmoTrait                    costs=3, 3, 3, 3, 3      req="ChaosRevealsBeowulfAspect01"
+  形态5 L248 -255  FistBaseUpgradeTrait                   costs=1, 1, 1, 1, 1,     req=无
+  形态6 L256 -266  FistVacuumTrait                        costs=1, 2, 3, 4, 5      req=无
+  形态7 L267 -278  FistWeaveTrait                         costs=2, 2, 3, 4, 5      req=无
+  形态8 L279 -293  FistDetonateTrait                      costs=3, 3, 3, 3, 3      req="MinotaurRevealsGilgameshAspect01"
+=======================================================
+BowWeapon （武器 { 在 L152，缩进 1）
+  形态1 L153 -160  BowBaseUpgradeTrait                    costs=1, 1, 1, 1, 1      req=无
+  形态2 L161 -171  BowMarkHomingTrait                     costs=1, 2, 3, 4, 5      req=无
+  形态3 L172 -182  BowLoadAmmoTrait                       costs=2, 2, 3, 4, 5      req=无
+  形态4 L183 -196  BowBondTrait                           costs=3, 3, 3, 3, 3      req="ArtemisRevealsRamaAspect01"
+  形态5 L200 -207  ShieldBaseUpgradeTrait                 costs=1, 1, 1, 1, 1      req=无
+  形态6 L208 -217  ShieldRushBonusProjectileTrait         costs=1, 2, 3, 4, 5      req=无
+  形态7 L218 -227  ShieldTwoShieldTrait                   costs=2, 2, 3, 4, 5      req=无
+  形态8 L228 -242  ShieldLoadAmmoTrait                    costs=3, 3, 3, 3, 3      req="ChaosRevealsBeowulfAspect01"
+  形态9 L248 -255  FistBaseUpgradeTrait                   costs=1, 1, 1, 1, 1,     req=无
+  形态10 L256 -266  FistVacuumTrait                        costs=1, 2, 3, 4, 5      req=无
+  形态11 L267 -278  FistWeaveTrait                         costs=2, 2, 3, 4, 5      req=无
+  形态12 L279 -293  FistDetonateTrait                      costs=3, 3, 3, 3, 3      req="MinotaurRevealsGilgameshAspect01"
+=======================================================
+FistWeapon （武器 { 在 L247，缩进 1）
+  形态1 L248 -255  FistBaseUpgradeTrait                   costs=1, 1, 1, 1, 1,     req=无
+  形态2 L256 -266  FistVacuumTrait                        costs=1, 2, 3, 4, 5      req=无
+  形态3 L267 -278  FistWeaveTrait                         costs=2, 2, 3, 4, 5      req=无
+  形态4 L279 -293  FistDetonateTrait                      costs=3, 3, 3, 3, 3      req="MinotaurRevealsGilgameshAspect01"
+=======================================================
+GunWeapon （武器 { 在 L105，缩进 1）
+  形态1 L106 -113  GunBaseUpgradeTrait                    costs=1, 1, 1, 1, 1      req=无
+  形态2 L114 -123  GunGrenadeSelfEmpowerTrait             costs=1, 2, 3, 4, 5      req=无
+  形态3 L124 -134  GunManualReloadTrait                   costs=2, 2, 3, 4, 5      req=无
+  形态4 L135 -148  GunLoadedGrenadeTrait                  costs=3, 3, 3, 3, 3      req="ZeusRevealsLuciferAspect01"
+  形态5 L153 -160  BowBaseUpgradeTrait                    costs=1, 1, 1, 1, 1      req=无
+  形态6 L161 -171  BowMarkHomingTrait                     costs=1, 2, 3, 4, 5      req=无
+  形态7 L172 -182  BowLoadAmmoTrait                       costs=2, 2, 3, 4, 5      req=无
+  形态8 L183 -196  BowBondTrait                           costs=3, 3, 3, 3, 3      req="ArtemisRevealsRamaAspect01"
+  形态9 L200 -207  ShieldBaseUpgradeTrait                 costs=1, 1, 1, 1, 1      req=无
+  形态10 L208 -217  ShieldRushBonusProjectileTrait         costs=1, 2, 3, 4, 5      req=无
+  形态11 L218 -227  ShieldTwoShieldTrait                   costs=2, 2, 3, 4, 5      req=无
+  形态12 L228 -242  ShieldLoadAmmoTrait                    costs=3, 3, 3, 3, 3      req="ChaosRevealsBeowulfAspect01"
+  形态13 L248 -255  FistBaseUpgradeTrait                   costs=1, 1, 1, 1, 1,     req=无
+  形态14 L256 -266  FistVacuumTrait                        costs=1, 2, 3, 4, 5      req=无
+  形态15 L267 -278  FistWeaveTrait                         costs=2, 2, 3, 4, 5      req=无
+  形态16 L279 -293  FistDetonateTrait                      costs=3, 3, 3, 3, 3      req="MinotaurRevealsGilgameshAspect01"

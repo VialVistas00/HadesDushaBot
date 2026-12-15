@@ -1,0 +1,3 @@
+﻿node_exists = True
+mcp_exists = True
+解析失败: {"result":{"tools":[{"name":"qq_status","description":"鏌ヨ QQ 鏈哄櫒浜虹櫥褰曠姸鎬佷笌璐﹀彿淇℃伅锛堝彧璇伙級銆?,"inputSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{},"additionalP

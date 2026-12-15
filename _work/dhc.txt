@@ -1,0 +1,49 @@
+=======================================================
+SwordConsecrationTrait L42-44
+  42: 			{
+  43: 				RequiredTextLines = { "NyxRevealsArthurAspect01" },
+  44: 			},
+
+=======================================================
+SpearSpinTravel L86-101
+  86: 		{
+  87: 			Costs = { 3, 3, 3, 3, 3 },
+  88: 			TraitName = "SpearSpinTravel",
+  89: 			MaxUpgradeLevel = 5,
+  90: 			GameStateRequirements =
+  91: 			{
+  92: 				RequiredTextLines = { "AchillesRevealsGuanYuAspect01" },
+  93: 			},
+  94: 			UnequipFunctionName = "RemoveSpearGuanYu",
+  95: 			-- To be replaced
+  96: 			EquippedKitAnimation = "WeaponSpearAlt03FloatingIdleOff",
+  97: 			UnequippedKitAnimation = "WeaponSpearAlt03FloatingIdle",
+  98: 			BonusUnequippedKitAnimation = "WeaponSpearAlt03FloatingIdleBonus",
+  99: 			BonusEquippedKitAnimation = "WeaponSpearAlt03FloatingIdleOffBonus",
+  100: 			Image = "Codex_Portrait_SpearAlt03"
+  101: 		},
+
+=======================================================
+ShieldLoadAmmoTrait L232-234
+  232: 			{
+  233: 				RequiredTextLines = { "ChaosRevealsBeowulfAspect01" },
+  234: 			},
+
+=======================================================
+BowBondTrait L187-189
+  187: 			{
+  188: 				RequiredTextLines = { "ArtemisRevealsRamaAspect01" },
+  189: 			},
+
+=======================================================
+FistDetonateTrait L283-285
+  283: 			{
+  284: 				RequiredTextLines = { "MinotaurRevealsGilgameshAspect01" },
+  285: 			},
+
+=======================================================
+GunLoadedGrenadeTrait L139-141
+  139: 			{
+  140: 				RequiredTextLines = { "ZeusRevealsLuciferAspect01" },
+  141: 			},
+

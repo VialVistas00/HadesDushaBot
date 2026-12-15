@@ -1,0 +1,73 @@
+=== llm 配置段 L25-95 ===
+  25:     defaultPreset: danger-full-access
+  26: - id: llm-pi-ai
+  27:   name: "@deepseek-ai/dsh-llm-pi-ai"
+  28:   config:
+  29:     providers:
+  30:       packyapi:
+  31:         displayName: PackyAPI
+  32:         apiKeyEnv: PACKYAPI_API_KEY
+  33:         api: openai-responses
+  34:         baseURL: https://cf.api.fan/v1
+  35:         models:
+  36:           - id: claude-fable-5-1
+  37:             name: claude-fable-5-1
+  38:           - id: claude-opus-4-6
+  39:             name: claude-opus-4-6
+  40:           - id: claude-opus-4-7
+  41:             name: claude-opus-4-7
+  42:           - id: claude-opus-4-8
+  43:             name: claude-opus-4-8
+  44:           - id: claude-opus-5-5
+  45:             name: claude-opus-5-5
+  46:           - id: claude-sonnet-4-6
+  47:             name: claude-sonnet-4-6
+  48:           - id: claude-sonnet-5
+  49:             name: claude-sonnet-5
+  50:           - id: gpt-5.6-sol
+  51:             name: gpt-5.6-sol
+  52:           - id: gpt-6-astra
+  53:             name: gpt-6-astra
+  54:           - id: gpt-6-sol
+  55:             name: gpt-6-sol
+  56:           - id: deepseek-flash
+  57:             name: deepseek-flash
+  58:           - id: deepseek-v4-flash
+  59:             name: deepseek-v4-flash
+  60:           - id: deepseek-v4-pro
+  61:             name: deepseek-v4-pro
+  62:           - id: grok-4.5
+  63:             name: grok-4.5
+  64:           - id: grok-4.6
+  65:             name: grok-4.6
+  66:           - id: grok-4.7
+  67:             name: grok-4.7
+  68:           - id: kimi-k2.5
+  69:             name: kimi-k2.5
+  70:           - id: qwen3.7-max
+  71:             name: qwen3.7-max
+  72:           - id: qwen3.7-plus
+  73:             name: qwen3.7-plus
+  74:           - id: qwen3.8-flash
+  75:             name: qwen3.8-flash
+  76:           - id: qwen3.8-max
+  77:             name: qwen3.8-max
+  78:           - id: qwen3-coder-next
+  79:             name: qwen3-coder-next
+  80:           - id: qwen3-max
+  81:             name: qwen3-max
+  82:           - id: qwen3-vl-flash
+  83:             name: qwen3-vl-flash
+  84: - id: ui-chat
+  85:   name: "@deepseek-ai/dsh-client-ui-chat"
+  86:   config:
+  87:     transcriptView: verbose
+  88: - id: ui-conversation
+  89:   name: "@deepseek-ai/dsh-client-ui-conversation"
+  90:   config:
+  91:     busyEnter: steer
+  92: 
+  93: # === mcp-onebot BEGIN ===
+  94: - insert:
+  95:     - id: mcp-onebot
+  96:       name: '@deepseek-ai/dsh-mcp-client'

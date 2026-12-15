@@ -1,0 +1,15 @@
+=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 库规模 ===
+  hades1= 221 hades2= 549
+
+=== MCP ===
+  hades-kb
+  onebot
+
+=== 桥接模型（确认走 DeepSeek 官方）===
+  provider = deepseek  model = deepseek-flash

@@ -1,0 +1,20 @@
+﻿=== 重启后日志 ===
+[bridge] 检测到过期锁文件（PID 不存在或为空），删除后重试…
+20:14:25 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:14:25 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:14:25 [bridge] 连接 DSH 事件流…
+20:14:25 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:14:25 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:14:25 [bridge] 机器人昵称: 杜莎
+20:14:25 [bridge] ⚠️ preset "qq-chat-v2" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+20:14:25 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat-v2"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+20:14:25 [bridge] 会话权限已变化，停用旧映射 group:958971920 -> qqb-g-958971920-8d67d9bc9b67ce2dfdbe3a56798ccdc8
+20:14:25 [bridge] DSH 已就绪（模式: reserved2）
+20:14:25 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器
+20:14:43 [bridge] [reserved2] 计划唤醒 group:958971920（bootstrap），3s 后发送
+20:14:46 [bridge] [reserved2] 唤醒 group:958971920（bootstrap）
+20:14:46 [bridge] ⚠️ preset "qq-chat-v2" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+20:14:46 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat-v2"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+20:14:46 [bridge] ⚠️ preset "qq-chat-v2" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+20:14:46 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat-v2"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+20:14:46 [bridge] [reserved2] 唤醒投递失败 group:958971920: 拒绝为 group:958971920 创建会话：模式 reserved2 需要 preset "qq-chat-v2"，但它不在 DSH 可用清单中（standard, ptc, minimal, cordis, hades-qa）。回退到 DSH 默认 preset 会把本地工具暴露给 QQ 群；请先运行 node scripts/setup-dsh.mjs 并重启 DSH。

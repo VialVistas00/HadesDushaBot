@@ -1,0 +1,112 @@
+=== TraitScripts.lua L236-345（ProcessTraitData 全文）===
+  236: function ProcessTraitData( args )
+  237: 	if args == nil then
+  238: 		return
+  239: 	elseif ( args.TraitName == nil and args.TraitData == nil ) or args.Unit == nil then
+  240: 		return
+  241: 	end
+  242: 	local traitName = args.TraitName
+  243: 	local unit = args.Unit
+  244: 	local rarity = args.Rarity
+  245: 	local fakeStackNum = args.FakeStackNum
+  246: 
+  247: 	local traitData = args.TraitData or DeepCopyTable(TraitData[traitName])
+  248: 	if traitName == nil then
+  249: 		traitName = args.TraitData.Name
+  250: 	end
+  251: 	traitData.Title = traitData.Name
+  252: 
+  253: 	local numExisting = GetTraitCount( unit, traitData )
+  254: 
+  255: 	if args.ForBoonInfo then
+  256: 		numExisting = 0
+  257: 	end
+  258: 
+  259: 	local rarityMultiplier = args.RarityMultiplier or 1
+  260: 	if rarity ~= nil and traitData.RarityLevels ~= nil and traitData.RarityLevels[rarity] ~= nil and traitData.RarityMultiplier == nil then
+  261: 		local rarityData = traitData.RarityLevels[rarity]
+  262: 		if rarityData.Multiplier ~= nil then
+  263: 			rarityMultiplier = rarityData.Multiplier
+  264: 		else
+  265: 			rarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)
+  266: 		end
+  267: 		traitData.Rarity = rarity
+  268: 		traitData.RarityMultiplier = rarityMultiplier
+  269: 	end
+  270: 
+  271: 	-- NOTE(Dexter) GetProcessedValue makes calls to the RNG. For determinism, we must iterate in sorted order.
+  272: 	local traitDataKVPs = CollapseTableAsOrderedKeyValuePairs(traitData)
+  273: 	for i, kvp in ipairs( traitDataKVPs ) do
+  274: 		local key = kvp.Key
+  275: 		local value = kvp.Value
+  276: 		if key ~= "PropertyChanges" and key ~= "EnemyPropertyChanges" and key ~= "WeaponDataOverride" then
+  277: 			local propertyRarityMultiplier = rarityMultiplier or 1
+  278: 			if traitData[key] and type(traitData[key]) == "table" and traitData[key].CustomRarityMultiplier then
+  279: 				local rarityData = traitData[key].CustomRarityMultiplier[traitData.Rarity]
+  280: 				if rarityData then
+  281: 					if rarityData.Multiplier ~= nil then
+  282: 						propertyRarityMultiplier = rarityData.Multiplier
+  283: 					else
+  284: 						propertyRarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)
+  285: 					end
+  286: 				end
+  287: 			end
+  288: 			traitData[key] = GetProcessedValue(value, { NumExisting = numExisting, RarityMultiplier = propertyRarityMultiplier, FakeStackNum = fakeStackNum })
+  289: 		end
+  290: 	end
+  291: 
+  292: 	if not IsEmpty( unit.Traits ) and traitData.RemainingUses ~= nil then
+  293: 		for i, data in pairs( GetHeroTraitValues( "TraitDurationIncrease", { Unit = unit })) do
+  294: 			if data.ValidTraits == nil or Contains( data.ValidTraits, traitName ) then
+  295: 				if traitData.RemainingUses ~= nil then
+  296: 					traitData.RemainingUses = traitData.RemainingUses + data.Amount
+  297: 				end
+  298: 			end
+  299: 		end
+  300: 	end
+  301: 
+  302: 	if traitData.PropertyChanges == nil and traitData.EnemyPropertyChanges == nil then
+  303: 		return traitData
+  304: 	end
+  305: 
+  306: 	local changes = {}
+  307: 	if traitData.PropertyChanges ~= nil then
+  308: 		table.insert( changes, "PropertyChanges" )
+  309: 	end
+  310: 	if traitData.EnemyPropertyChanges ~= nil then
+  311: 		table.insert( changes, "EnemyPropertyChanges" )
+  312: 	end
+  313: 
+  314: 	for i, changeKey in ipairs(changes) do
+  315: 		local sortedTraitDataAtChangeKey = CollapseTableOrdered(traitData[changeKey])
+  316: 		for s, propertyChange in ipairs(sortedTraitDataAtChangeKey) do
+  317: 			if propertyChange.BaseMin ~= nil or propertyChange.BaseValue ~= nil then
+  318: 				local propertyRarityMultiplier = rarityMultiplier or 1
+  319: 				if propertyChange.CustomRarityMultiplier then
+  320: 					local rarityData = propertyChange.CustomRarityMultiplier[traitData.Rarity]
+  321: 					if rarityData then
+  322: 						if rarityData.Multiplier ~= nil then
+  323: 							propertyRarityMultiplier = rarityData.Multiplier
+  324: 						else
+  325: 							propertyRarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)
+  326: 						end
+  327: 					end
+  328: 				end
+  329: 				local newValue = GetProcessedValue(propertyChange, { Unit = unit, NumExisting = numExisting, RarityMultiplier = propertyRarityMultiplier, FakeStackNum 
+  330: 				propertyChange.ChangeValue = newValue
+  331: 				propertyChange.BaseValue = newValue
+  332: 				if propertyChange.ChangeType == nil then
+  333: 					if numExisting > 0 then
+  334: 						propertyChange.ChangeType = "Add"
+  335: 					else
+  336: 						propertyChange.ChangeType = "Absolute"
+  337: 					end
+  338: 				end
+  339: 			end
+  340: 		end
+  341: 	end
+  342: 	return traitData
+  343: end
+  344: 
+  345: function GetProcessedValue( valueToRamp, args )
+  346: 	args = args or {}

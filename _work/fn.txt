@@ -1,0 +1,12 @@
+alias_fixed
+[OK] �ϲ� 6 �������ļ�
+  �������Ŀ 46 ��
+  hades1: +15 ������ 218 ��
+  hades2: +31 ������ 557 ��
+
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+  旧武器名残留: 0 ��

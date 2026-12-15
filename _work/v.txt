@@ -1,0 +1,16 @@
+﻿=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== MCP 进程（应有 2 个）===
+  C:\Users\HPCT\tools\python\python.exe D:\hades-kb\tools\hades_kb_mcp.py
+  "C:\Program Files\nodejs\node.exe" C:\qq-bridge\src\mcp-onebot-safe.js
+  合计 = 2
+
+=== 行为配置 ===
+  mode = reserved2
+  atMention = True
+  nameMention = False
+  proactive = False

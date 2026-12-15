@@ -1,0 +1,42 @@
+=== 稀有度基础概率定义（BoonData 里的 Chance）===
+
+--- HeroData.lua ---
+  L154: RareChance = 0.10,
+  L155: EpicChance = 0.05,
+  L156: LegendaryChance = 0.12,
+  L162: RareChance = 0.06,
+  L163: EpicChance = 0.03,
+  L164: LegendaryChance = 0.01,
+
+--- RoomData.lua ---
+  L323: LegendaryChance = 0.1,
+  L324: EpicChance = 0.25,
+  L325: RareChance = 0.90
+
+--- RoomDataAsphodel.lua ---
+  L643: BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 0.90 },
+  L782: BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 0.90 },
+  L855: BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 0.90 },
+
+--- RoomDataElysium.lua ---
+  L848: BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 0.90 },
+  L1015: BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 0.90 },
+  L1081: BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 0.90 },
+
+--- RoomDataStyx.lua ---
+  L73: LegendaryChance = 0.1,
+  L74: EpicChance = 0.25,
+  L75: RareChance = 0.90
+
+--- RoomDataTartarus.lua ---
+  L826: BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 1.0 },
+
+--- RoomManager.lua ---
+
+--- StoreScripts.lua ---
+  L173: upgradeData.Args.BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 1.0 }
+  L200: upgradeData.Args.BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 1.0 }
+  L214: upgradeData.BoonRaritiesOverride = { LegendaryChance = 0.1, EpicChance = 0.25, RareChance = 1.0 }
+
+
+=== BoonData 里稀有度概率段 ===

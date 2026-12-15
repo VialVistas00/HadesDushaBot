@@ -1,0 +1,153 @@
+{
+    "_readme":  "Hades II 遭遇与出场规则。全部来自 RequirementsData.lua，行号可回溯。",
+    "entries":  [
+                    {
+                        "id":  "sys_olympian_spawn",
+                        "title":  "《Hades II》奥林匹斯神什么时候出现（入场条件）",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "奥林匹斯神什么时候出现",
+                                        "神怎么不来",
+                                        "祝福怎么少了",
+                                        "奥林匹斯神入场",
+                                        "OlympianOnSpawn",
+                                        "神不出现了",
+                                        "为什么没有神给祝福",
+                                        "神出场条件",
+                                        "神为什么不刷新",
+                                        "祝福池少了",
+                                        "怎么让神出现"
+                                    ],
+                        "answer":  "奥林匹斯神（宙斯、波塞冬、赫拉、阿波罗等）出现在房间里，要过 **5 道排除条件**（RequirementsData.lua:11-34）。\n\n**【必须全部满足才会出现】**\n\n1. **不在特定遭遇里**\n当前房间的 Encounter 不能是：\nDevotionTestF/G/H/I/N/O/P（献身测试系列）、Shop（商店）\n\n2. **不在特定房间**\n当前房间名不能是这些「boss 前厅 / 喘息房」：\nF_PreBoss01、F_Reprieve01、G_PreBoss01、G_Reprieve01、\nI_Reprieve01、O_PreBoss01、O_Reprieve01、P_PreBoss01、P_Reprieve01\n\n3. **不在 H 房间组**\nRoomSetName 不能是 \"H\"\n\n4. **这 5 个 NPC 必须都不在场**（RequiredAlive = false）\n· 阿尔忒弥斯（NPC_Artemis_Field_01）\n· 涅墨西斯（NPC_Nemesis_01）\n· 赫拉克勒斯（NPC_Heracles_01）\n· 伊卡洛斯（NPC_Icarus_01）\n· 雅典娜（NPC_Athena_01）\n\n也就是说：**同一房间已经有这几位在，就不会再刷奥林匹斯神。**\n\n5. **生命值必须 ≥ 20%**（RequiredHealthFraction \u003e= 0.2）\n血太少的时候不出场。\n\n6. **不是第一次去地表**（NamedRequirementsFalse = FirstSurfaceVisit）\n初访地表的那次不触发。\n\n**【实践结论】**\n如果一直不遇神，重点查两条：血是不是低于 20%，或者房间里已经有阿尔忒弥斯/涅墨西斯那几位。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:11-34（OlympianOnSpawnVoiceLinesAllowed 完整定义，含 IsNone 列表、RequiredAlive、RequiredHealthFraction、FirstSurfaceVisit）"
+                    },
+                    {
+                        "id":  "sys_field_npc_cooldown",
+                        "title":  "《Hades II》野外 NPC 遭遇的冷却机制（为什么刚见过又不见）",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "野外NPC冷却",
+                                        "遇到过一次就不出了",
+                                        "NoRecentFieldNPCEncounter",
+                                        "阿尔忒弥斯不出",
+                                        "涅墨西斯不出",
+                                        "赫拉克勒斯不出",
+                                        "伊卡洛斯不出",
+                                        "comba NPC",
+                                        "野外遭遇几率",
+                                        "野外NPC不出",
+                                        "NPC遭遇冷却"
+                                    ],
+                        "answer":  "野外 NPC（阿尔忒弥斯、涅墨西斯、赫拉克勒斯、伊卡洛斯）的遭遇有**近 6 房间冷却**（RequirementsData.lua:1495-1529+）。\n\n**【机制】**\n`SumPrevRooms = 6` + `EncountersOccurredCache` + `TableValuesToCount`\n\n意思是：**统计前面 6 个房间里**，有没有出现过下列任意一种野外 NPC 战斗遭遇。\n只要有一个，这个冷却条件就不满足，本房间不会再刷野外 NPC。\n\n**【计入冷却的遭遇清单】**\n\n**阿尔忒弥斯**\nArtemisCombatIntro、ArtemisCombatF、ArtemisCombatF2、\nArtemisCombatG、ArtemisCombatG2、ArtemisCombatN、ArtemisCombatN2\n\n**涅墨西斯**\nNemesisCombatIntro、NemesisCombatF、NemesisCombatG、NemesisCombatH、\nNemesisCombatI、NemesisRandomEvent、BridgeNemesisRandomEvent\n\n**赫拉克勒斯**\nHeraclesCombatIntro、HeraclesCombatN、HeraclesCombatN2、\nHeraclesCombatO、HeraclesCombatO2、HeraclesCombatP、HeraclesCombatP2\n\n**伊卡洛斯**\nIcarusCombatIntro、IcarusCombatO、IcarusCombatO2、IcarusCombatP 等\n\n**【实践结论】**\n刚遇到过一次野外 NPC，接下来 6 个房间内不会再遇到任何野外 NPC。\n这不是 bug，是防止连续刷的设计。\n\n注意 `BridgeNemesisRandomEvent` —— 涅墨西斯在**桥梁房间**也可能触发独立事件，同样计入冷却。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:1495-1553（NoRecentFieldNPCEncounter，SumPrevRooms = 6 + TableValuesToCount 完整清单）"
+                    },
+                    {
+                        "id":  "sys_stack_upgrade",
+                        "title":  "《Hades II》堆叠升级（StackUpgrade）什么条件才能选",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "堆叠升级",
+                                        "StackUpgrade",
+                                        "StackUpgradeLegal",
+                                        "升级同一个祝福",
+                                        "祝福能叠加吗",
+                                        "重复强化",
+                                        "叠加祝福"
+                                    ],
+                        "answer":  "堆叠升级（Stack Upgrade）的条件只有一条（RequirementsData.lua:1295-1301）：\n\n**当前持有的可升级祝福数量 ≥ 1**\n\n```lua\nPath = { \"CurrentRun\", \"Hero\", \"UpgradableTraitCount\" }\nComparison = \"\u003e=\"\nValue = 1\n```\n\n**【通俗解释】**\n你身上至少要有**一个还能继续升级的祝福**，堆叠升级才会出现在奖励池里。\n\n如果某个祝福已经升到最高级（比如从普通→稀有→史诗→传说都满了），它就不算「可升级」，\n这一项就要靠别的祝福来凑。\n\n**【为什么有时看不到】**\n所有祝福都升满了 → UpgradableTraitCount 变成 0 → 堆叠升级消失。\n这是一局里后期的正常现象。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:1295-1301（StackUpgradeLegal 定义，Path = CurrentRun.Hero.UpgradableTraitCount \u003e= 1）"
+                    },
+                    {
+                        "id":  "sys_odysseus_wandering",
+                        "title":  "《Hades II》奥德修斯为什么不在（OdysseusWandering）",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "奥德修斯不见了",
+                                        "Odysseus去哪了",
+                                        "OdysseusWandering",
+                                        "奥德修斯不在",
+                                        "奥德修斯流浪",
+                                        "奥德修斯为什么消失"
+                                    ],
+                        "answer":  "奥德修斯「在外流浪」状态的条件（RequirementsData.lua:283-292）：\n\n**【同时满足两条才成立】**\n\n1. 已完成对话 **OdysseusLooseEndsQuestComplete01**\n   这是他「了结未完之事」任务的最后一句。\n\n2. 从这句对话之后，**已经过去 4 局以内**\n   `RequireRunsSinceTextLines { TextLines = {...}, Max = 4 }`\n\n**【含义】**\n完成那条任务对话后，接下来最多 4 局里他处于「流浪」状态（不在固定位置）。\n超过 4 局后这个状态自动解除，他回到正常位置。\n\n**【如果一直找不到他】**\n先确认是不是刚做完「了结未完之事」那个任务线 —— 那之后他会消失一阵。\n等 4 局左右就会回来。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:283-292（OdysseusWandering 定义，PathTrue = OdysseusLooseEndsQuestComplete01 + RequireRunsSinceTextLines Max=4）"
+                    },
+                    {
+                        "id":  "sys_becoming_closer_cooldown",
+                        "title":  "《Hades II》好感事件（BecomingCloser）的冷却规则",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "好感事件冷却",
+                                        "BecomingCloser",
+                                        "NoRecentBecomingCloserEvent",
+                                        "摩罗斯好感",
+                                        "涅墨西斯好感",
+                                        "伊卡洛斯好感",
+                                        "厄里斯好感",
+                                        "为什么好感事件不出",
+                                        "好感事件间隔"
+                                    ],
+                        "answer":  "「更近一步」（Becoming Closer）事件的冷却机制（RequirementsData.lua:1555-1578+）：\n\n**【两层冷却】**\n\n**第一层：距上次好感事件至少 3 局**\n```lua\nRequireRunsSinceTextLines {\n    TextLines = { MorosBecomingCloser01, MorosBecomingCloser01_B,\n                  NemesisPostCombatBecomingCloser01,\n                  IcarusBecomingCloser01, ErisBecomingCloser01 },\n    Min = 3\n}\n```\n\n**第二层：距上次好感后续对话也有独立冷却**\n```lua\nRequireRunsSinceTextLines {\n    TextLines = { MorosBecomingCloserChatFollowUp01 ~ 06, ... },\n}\n```\n\n**【涉及的角色】**\n· 摩罗斯（Moros）—— BecomingCloser01 / _B + FollowUp01~06\n· 涅墨西斯（Nemesis）—— NemesisPostCombatBecomingCloser01\n· 伊卡洛斯（Icarus）—— IcarusBecomingCloser01\n· 厄里斯（Eris）—— ErisBecomingCloser01\n\n**【实践结论】**\n触发过一次好感事件后，**要等至少 3 局**才可能再触发下一个。\n所以短期内刷不出好感事件是正常的，别以为是 bug。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:1555-1578（NoRecentBecomingCloserEvent，两层 RequireRunsSinceTextLines，Min = 3）"
+                    },
+                    {
+                        "id":  "sys_inspect_point_cooldown",
+                        "title":  "《Hades II》调查点（Inspect Point）的刷新规则",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "调查点",
+                                        "Inspect Point",
+                                        "NoRecentInspectPointUsed",
+                                        "查看点",
+                                        "为什么没有调查点",
+                                        "观察点刷新"
+                                    ],
+                        "answer":  "调查点（可查看的场景物件，会触发叙述者台词）有近房间冷却（RequirementsData.lua 里 NoRecentInspectPointUsed，共 12 处引用）。\n\n**【机制类型】**\n和野外 NPC 冷却同一套思路：用 `SumPrevRooms` + `Path = { \"EncountersOccurredCache\" }` 统计前面几个房间，\n如果有用过调查点，这个房间就不再刷。\n\n**【实践结论】**\n调查点是**跨房间节流**的 —— 这个房间用过一个，接下来若干房间内不会再出现。\n想收集全部叙述者台词，需要多跑几局、每次只挑不同区域的调查点看。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua 中 NoRecentInspectPointUsed（12 处引用，与 NoRecentFieldNPCEncounter 同一套 SumPrevRooms 机制）"
+                    },
+                    {
+                        "id":  "sys_nemesis_encounter",
+                        "title":  "《Hades II》涅墨西斯的遭遇类型与冷却",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "涅墨西斯遭遇",
+                                        "NemesisRandomEvent",
+                                        "涅墨西斯什么时候来",
+                                        "涅墨西斯战斗",
+                                        "Nemesis战斗"
+                                    ],
+                        "answer":  "涅墨西斯（Nemesis）在野外有多套遭遇，全部计入冷却池（RequirementsData.lua:1510-1516）：\n\n**【战斗遭遇】**\n· NemesisCombatIntro（首次）\n· NemesisCombatF / G / H / I（按区域 F/G/H/I）\n\n**【随机事件】**\n· NemesisRandomEvent —— 普通房间的随机遭遇\n· **BridgeNemesisRandomEvent** —— 桥梁房间的独立事件\n\n**【冷却规则】**\n和所有野外 NPC 共用同一冷却：`SumPrevRooms = 6`\n即前面 6 个房间里出现过任意一种涅墨西斯遭遇，本房间不会再刷。\n\n**【注意】**\n桥梁事件（BridgeNemesisRandomEvent）是单独的触发点，不占用野外 NPC 的刷位，\n但**会占用冷却** —— 之后 6 个房间内不会再有野外 NPC。",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:1510-1516（NoRecentFieldNPCEncounter 里涅墨西斯相关清单）"
+                    },
+                    {
+                        "id":  "sys_chaos_encounter",
+                        "title":  "《Hades II》混沌遭遇（Chaos Encounter）的冷却",
+                        "kind":  "系统机制",
+                        "game":  "hades2",
+                        "aliases":  [
+                                        "混沌遭遇",
+                                        "ChaosEncounter",
+                                        "NoRecentChaosEncounter",
+                                        "卡俄斯什么时候来",
+                                        "混沌之门冷却",
+                                        "为什么没有混沌门",
+                                        "混沌门冷却",
+                                        "混沌门",
+                                        "混沌怎么进",
+                                        "卡俄斯怎么去",
+                                        "混沌祝福怎么拿",
+                                        "混沌门不出现",
+                                        "Chaos门"
+                                    ],
+                        "answer":  "混沌遭遇有独立冷却（RequirementsData.lua 里 NoRecentChaosEncounter，4 处引用）。\n\n**【前置：需要先解锁】**（L1400-1404）\nChaosUnlocked 需要 **GameState.UseRecord.HermesUpgrade**\n—— 也就是**拿过一次赫尔墨斯的祝福**，混沌之门才开始出现。\n\n**【冷却】**\nNoRecentChaosEncounter 用的也是跨房间节流机制，\n刚进过一次混沌之门后，接下来若干房间内不会再刷。\n\n**【实践结论】**\n· 混沌门不是必定出现，是概率 + 冷却的组合\n· 想多进混沌，多跑几局\n· 如果从来没出现过，先确认是否拿过赫尔墨斯祝福",
+                        "source":  "raw/hades2/Scripts/RequirementsData.lua:1400-1404（ChaosUnlocked）+ 全库 4 处 NoRecentChaosEncounter 引用"
+                    }
+                ]
+}

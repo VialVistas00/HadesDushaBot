@@ -1,0 +1,88 @@
+=== IsWeaponUpgradeUnlocked (L441 起) ===
+  441: function IsWeaponUpgradeUnlocked( weaponName, index )
+  442: 	if WeaponUpgradeData[weaponName][index].StartsUnlocked then
+  443: 		return true
+  444: 	end
+  445: 
+  446: 	if not GameState.WeaponUnlocks[weaponName] then
+  447: 		return false
+  448: 	end
+  449: 	return GameState.WeaponUnlocks[weaponName][index] ~= nil and GameState.WeaponUnlocks[weaponName][index] ~= 0
+  450: end
+  451: 
+  452: function IsWeaponUpgradeMaxed( weaponName, index )
+  453: 
+  454: 	if IsBuyWeaponUpgradeDisabled( weaponName, index ) then
+  455: 		return false
+  456: 	end
+  457: 	if not GameState.WeaponUnlocks then
+  458: 		return false
+  459: 	end
+  460: 	if not GameState.WeaponUnlocks[weaponName] then
+  461: 		return false
+  462: 	end
+  463: 	if GameState.WeaponUnlocks[weaponName][index] ~= 5 then
+  464: 		return false
+  465: 	end
+  466: 
+  467: 	return true
+  468: end
+  469: 
+  470: function IsBuyWeaponUpgradeDisabled( weaponName, index )
+  471: 	if WeaponUpgradeData[weaponName][index].DisableBuy then
+  472: 		return true
+  473: 	end
+  474: 	if WeaponUpgradeData[weaponName][index].GameStateRequirements and not IsGameStateEligible( CurrentRun, WeaponUpgradeData[weaponName][index].Game
+  475: 		return true
+  476: 	end
+  477: 	return false
+  478: end
+  479: 
+  480: function IsUpgradeWeaponUpgradeDisabled( weaponName, index )
+  481: 	if WeaponUpgradeData[weaponName][index].DisableUpgrade then
+  482: 		return true
+  483: 	end
+  484: 	if WeaponUpgradeData[weaponName][index].GameStateRequirements and not IsGameStateEligible(CurrentRun, WeaponUpgradeData[weaponName][index].GameS
+  485: 		return true
+  486: 	end
+  487: 	return false
+  488: end
+  489: 
+  490: function GetNumUnlockedWeaponUpgrades()
+  491: 	local numUpgrades = 0
+  492: 	for weaponName, weaponUpgradeData in pairs( WeaponUpgradeData ) do
+  493: 		for index in pairs( weaponUpgradeData ) do
+  494: 			if IsWeaponUpgradeUnlocked( weaponName, index ) and not WeaponUpgradeData[weaponName][index].StartsUnlocked then
+  495: 				numUpgrades = numUpgrades + 1
+  496: 			end
+  497: 		end
+  498: 	end
+  499: 	return numUpgrades
+  500: end
+
+=== GetNextWeaponUpgradeKeyCost ===
+  422: function GetNextWeaponUpgradeKeyCost( weaponName, itemIndex )
+  423: 	local nextIndex = GetWeaponUpgradeLevel( weaponName, itemIndex ) + 1
+  424: 	if WeaponUpgradeData[weaponName][itemIndex].Costs and WeaponUpgradeData[weaponName][itemIndex].Costs[nextIndex] then
+  425: 		return WeaponUpgradeData[weaponName][itemIndex].Costs[nextIndex]
+  426: 	else
+  427: 		return nextIndex
+  428: 	end
+  429: end
+  430: 
+  431: function IsWeaponUpgradeEquipped( weaponName, itemIndex )
+  432: 	if IsBuyWeaponUpgradeDisabled( weaponName, itemIndex ) then
+  433: 		return false
+  434: 	end
+  435: 	if not GameState.LastWeaponUpgradeData[weaponName] then
+  436: 		return itemIndex == 1
+  437: 	end
+  438: 	return GameState.LastWeaponUpgradeData[weaponName].Index == itemIndex
+  439: end
+  440: 
+  441: function IsWeaponUpgradeUnlocked( weaponName, index )
+  442: 	if WeaponUpgradeData[weaponName][index].StartsUnlocked then
+  443: 		return true
+  444: 	end
+  445: 
+  446: 	if not GameState.WeaponUnlocks[weaponName] then

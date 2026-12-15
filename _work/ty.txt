@@ -1,0 +1,24 @@
+==================================================
+查询: 阿里阿德涅的纱线
+【阿里阿德涅的纱线】  ·  数值数据  ·  HADES1
+
+阿里阿德涅的纱线：
+· 稀有度加成：RareBonus = 1，EpicBonus = 0.25，LegendaryBonus = 0.1
+· 可用次数：1
+
+【依据】Scripts/TraitData.lua: TemporaryBoonRarityTrait
+
+==================================================
+查询: 纱线稀有度加成
+  [MISS]
+
+==================================================
+查询: TemporaryBoonRarityTrait
+【阿里阿德涅的纱线】  ·  数值数据  ·  HADES1
+
+阿里阿德涅的纱线：
+· 稀有度加成：RareBonus = 1，EpicBonus = 0.25，LegendaryBonus = 0.1
+· 可用次数：1
+
+【依据】Scripts/TraitData.lua: TemporaryBoonRarityTrait
+

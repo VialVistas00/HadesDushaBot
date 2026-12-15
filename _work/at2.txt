@@ -1,0 +1,28 @@
+agentToken: 2be0***cca8
+consoleToken: 3e1f***6af1
+
+=== 初始状态 ===
+  mode: diving
+  triggers: {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}
+
+=== 攻击 1：active + 全开 ===
+  HTTP 200
+  resp: {"ok": true, "key": "group:433850751", "markedCount": 0, "unreadCount": 8, "readThroughSeq": 556, "wakeConfig": {"mode": "diving", "infinite": true, "sleepUntil": null, "triggers": {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}, "batchWindowMs": 3000, "lastWakeAt": 1795689215869, "wakeCount": 61, 
+  >>> mode: diving  triggers: {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}
+
+=== 攻击 2：只关 atMention 开 nameMention ===
+  HTTP 200
+  >>> mode: diving  triggers: {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}
+
+====================================================
+  [OK ] atMention    = True     (期望 True)
+  [OK ] nameMention  = False    (期望 False)
+  [OK ] question     = False    (期望 False)
+  [OK ] anyMessage   = False    (期望 False)
+  [OK ] poke         = False    (期望 False)
+  [OK ] probability  = 0        (期望 0)
+  [OK ] keywords     = []       (期望 [])
+
+  active 模式被接受: False (mode 允许 active，但触发条件仍锁死)
+
+>>> PASS

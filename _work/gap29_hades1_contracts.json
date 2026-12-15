@@ -1,0 +1,88 @@
+{
+  "entries": [
+    {
+      "id": "BossDifficultyShrineUpgrade",
+      "title": "极端措施（惩罚契约 · 每级多 1 个 Boss 有新技能）",
+      "kind": "虚空之镜升级",
+      "game": "hades1",
+      "tier": "A",
+      "aliases": [
+        "BossDifficultyShrineUpgrade",
+        "BossDifficulty",
+        "极端措施",
+        "极端措施几级",
+        "极端措施怎么解锁",
+        "极端措施什么效果",
+        "Boss 变强",
+        "Boss难度",
+        "惩罚契约 Boss"
+      ],
+      "description": "《Hades》一代惩罚契约（Pact of Punishment）里的条款，正式中文名「极端措施」，共 4 级：每级让 1 个区域的 Boss 获得新技能，从塔耳塔罗斯开始算，所以 4 级 = 4 个区域的 Boss 全部加技能。各级热度消耗为 1 / 2 / 3 / 4（CostTable = { 1, 2, 3, 4 }）。解锁条件：先听过「已见到阿勒克图」（Fury2FirstAppearance）和「已见到提西福涅」（Fury3FirstAppearance）两段对话；第 4 级另外要求装饰 HadesEMFight，也就是在极难模式下击败过哈迪斯。注意：这不是《Hades II》的「敌手之誓」，那个是二代祭坛里用阿卡纳点数买的另一套系统。",
+      "flat": [
+        "▸ 各级热度消耗：1 / 2 / 3 / 4（共 4 级，CostTable = { 1, 2, 3, 4 }）",
+        "▸ 效果：每级影响 1 个 Boss，从塔耳塔罗斯开始（4 级 = 4 个 Boss 各加新技能）",
+        "▸ 解锁前置：听过 Fury2FirstAppearance、Fury3FirstAppearance（阿勒克图与提西福涅的首次登场对话）",
+        "▸ 第 4 级额外前置：装饰 HadesEMFight（极难模式下击败哈迪斯）"
+      ],
+      "sources": [
+        "Scripts/MetaUpgradeData.lua: 787-803（条目定义、CostTable、GameStateRequirements、RankGameStateRequirements[4]）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 5643-5646（「极端措施」显示名与效果文案）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 5715-5721（BossDifficultyShrineUpgrade / _ShortTotal 文本键）"
+      ]
+    },
+    {
+      "id": "HarpyDifficultyShrineUpgrade",
+      "title": "哈耳庇厄强化（惩罚契约 · 遗留未启用项）",
+      "kind": "虚空之镜升级",
+      "game": "hades1",
+      "tier": "A",
+      "aliases": [
+        "HarpyDifficultyShrineUpgrade",
+        "HarpyDifficulty",
+        "哈耳庇厄强化",
+        "哈耳庇厄难度",
+        "哈耳庇厄强化怎么解锁"
+      ],
+      "description": "结构上是「极端措施」的单 Boss 版本，只针对哈耳庇厄。共 2 级，各级热度消耗 1（CostTable = { 1, 1 }）。重要事实：该条目带 Skip = true，且在 raw/hades1 全部 103 个脚本与文本文件里，除 MetaUpgradeData.lua 的定义和第 810 行的 ShortTotal 文本键之外没有任何引用；它也不在 16 项的 ShrineUpgradeOrder 顺序表里，战斗、遭遇、UI 代码都不读它 —— 属于遗留未启用条目，正式游戏里不会出现。",
+      "flat": [
+        "▸ 各级热度消耗：1 / 1（共 2 级，CostTable = { 1, 1 }）",
+        "▸ Skip = true，且不在 ShrineUpgradeOrder 的 16 项之内 → 游戏内不出现",
+        "▸ 解锁条件与「极端措施」相同：Fury2FirstAppearance、Fury3FirstAppearance"
+      ],
+      "sources": [
+        "Scripts/MetaUpgradeData.lua: 805-816（定义、Skip = true、CostTable = { 1, 1 }）",
+        "Scripts/MetaUpgradeData.lua: 924-944（ShrineUpgradeOrder 16 项，不含本项）",
+        "全脚本检索：raw/hades1 共 103 个 .lua/.txt/.json 文件，本键仅命中 MetaUpgradeData.lua 第 805、810 行"
+      ]
+    },
+    {
+      "id": "NoInvulnerabilityShrineUpgrade",
+      "title": "个人责任（惩罚契约 · 取消受伤无敌帧）",
+      "kind": "虚空之镜升级",
+      "game": "hades1",
+      "tier": "A",
+      "aliases": [
+        "NoInvulnerabilityShrineUpgrade",
+        "NoInvulnerability",
+        "个人责任",
+        "禁用无敌帧",
+        "取消无敌帧",
+        "无敌帧",
+        "受伤无敌时间"
+      ],
+      "description": "正式中文名「个人责任」：降低受伤后的自动防御效果（即受到伤害之后那段短暂无敌时间），游戏内该条满级显示 100%，也就是受伤后彻底没有保护性无敌帧。只有 1 级，热度消耗 1（CostTable = { 1 }，ChangeValue = 2，FormatAsPercent = true）。出现条件为 RequiredTrueFlags = { \"HardMode\" }（地狱模式），在惩罚契约顺序表 ShrineUpgradeOrder 里排最后，第 16 项。",
+      "flat": [
+        "▸ 热度消耗：1（CostTable = { 1 }，仅 1 级）",
+        "▸ 效果：受伤后无敌时间降低，游戏内该条显示 100%（等于没有无敌帧）",
+        "▸ 出现条件：RequiredTrueFlags = { \"HardMode\" }（地狱模式）",
+        "▸ ShrineUpgradeOrder 第 16 项（末位）"
+      ],
+      "sources": [
+        "Scripts/MetaUpgradeData.lua: 854-872（定义、CostTable = { 1 }、ChangeValue = 2、FormatAsPercent、HardMode 前置）",
+        "Scripts/MetaUpgradeData.lua: 924-944（ShrineUpgradeOrder 第 16 项）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 5698-5701（「个人责任」显示名与效果文案）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 5751-5753（NoInvulnerabilityShrineUpgrade_ShortTotal = 100%）"
+      ]
+    }
+  ]
+}

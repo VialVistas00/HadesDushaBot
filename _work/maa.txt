@@ -1,0 +1,36 @@
+==========================================================
+SwordWeapon
+  形态1: SwordBaseUpgradeTrait                  -> 扎格列欧斯形态
+  形态2: SwordAmmoWaveTrait                     -> ?
+  形态3: DislodgeAmmoTrait                      -> 波塞冬形态
+  形态4: SwordConsecrationTrait                 -> 亚瑟形态
+==========================================================
+SpearWeapon
+  形态1: SpearBaseUpgradeTrait                  -> 扎格列欧斯形态
+  形态2: SpearTeleportTrait                     -> 阿喀琉斯形态
+  形态3: SpearWeaveTrait                        -> 哈迪斯形态
+  形态4: SpearSpinTravel                        -> 关羽形态
+==========================================================
+ShieldWeapon
+  形态1: ShieldBaseUpgradeTrait                 -> 扎格列欧斯形态
+  形态2: ShieldRushBonusProjectileTrait         -> 卡俄斯形态
+  形态3: ShieldTwoShieldTrait                   -> 宙斯形态
+  形态4: ShieldLoadAmmoTrait                    -> 贝奥武夫形态
+==========================================================
+BowWeapon
+  形态1: BowBaseUpgradeTrait                    -> 扎格列欧斯形态
+  形态2: BowMarkHomingTrait                     -> 喀戎形态
+  形态3: BowLoadAmmoTrait                       -> 赫拉形态
+  形态4: BowBondTrait                           -> 罗摩形态
+==========================================================
+FistWeapon
+  形态1: FistBaseUpgradeTrait                   -> 扎格列欧斯形态
+  形态2: FistVacuumTrait                        -> 塔罗斯形态
+  形态3: FistWeaveTrait                         -> 得墨忒尔形态
+  形态4: FistDetonateTrait                      -> 吉尔伽美什形态
+==========================================================
+GunWeapon
+  形态1: GunBaseUpgradeTrait                    -> 扎格列欧斯形态
+  形态2: GunGrenadeSelfEmpowerTrait             -> 厄里斯形态
+  形态3: GunManualReloadTrait                   -> 赫斯提亚形态
+  形态4: GunLoadedGrenadeTrait                  -> 路西法形态

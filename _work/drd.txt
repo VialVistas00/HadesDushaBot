@@ -1,0 +1,54 @@
+=== TraitData.lua 里 RarityLevels 的用法 ===
+  L17: RarityLevels =
+  L45: RarityLevels =
+  L73: RarityLevels =
+  L90: RarityLevels =
+  L128: RarityLevels =
+  L155: RarityLevels =
+  L179: RarityLevels =
+  L208: RarityLevels =
+  L416: RarityLevels =
+  L460: RarityLevels =
+  L503: RarityLevels =
+  L598: RarityLevels =
+  L721: RarityLevels = {
+
+
+=== 示例：某个祝福的 RarityLevels 结构 ===
+  17: 		RarityLevels =
+  18: 		{
+  19: 			Common =
+  20: 			{
+  21: 				MinMultiplier = 1.0,
+  22: 				MaxMultiplier = 1.0,
+  23: 			},
+  24: 			Rare =
+  25: 			{
+  26: 				MinMultiplier = 1.3,
+  27: 				MaxMultiplier = 1.5,
+  28: 			},
+  29: 			Epic =
+  30: 			{
+  31: 				MinMultiplier = 1.8,
+  32: 				MaxMultiplier = 2.0,
+  33: 			},
+  34: 			Heroic =
+  35: 			{
+  36: 				MinMultiplier = 2.3,
+  37: 				MaxMultiplier = 2.5,
+  38: 			},
+  39: 		}
+  40: 	},
+  41: 
+  42: 	ShopTier2Trait =
+  43: 	{
+  44: 		Cost = 60,
+  45: 		RarityLevels =
+  46: 		{
+
+
+=== 中文文本里 Rare/Epic 的描述 ===
+  [HelpText.zh-CN.sjson] ...}     {       Id = "Common"       DisplayName = "普通"       Description = "神的祝福不同寻常，但这只是最为平凡的一种。"     }     {       Id = "Rare"       DisplayName = "稀有"       Description = "充满了比普通高一点的力量的祝福。"     }     {       Id = "Epic"       DisplayName = "史诗"       Descript...
+  [HelpText.zh-CN.sjson] ...。"     }     {       Id = "Rare"       DisplayName = "稀有"       Description = "充满了比普通高一点的力量的祝福。"     }     {       Id = "Epic"       DisplayName = "史诗"       Description = "充满远超寻常力量的祝福。"     }     {       Id = "Heroic"       DisplayName = "英雄"       Descriptio...
+  [HelpText.zh-CN.sjson] ...量的祝福。"     }     {       Id = "Epic"       DisplayName = "史诗"       Description = "充满远超寻常力量的祝福。"     }     {       Id = "Heroic"       DisplayName = "英雄"       Description = "充满终极力量的祝福。"     }     {       Id = "Legendary"       DisplayName = "传奇"       Descrip...
+  [HelpText.zh-CN.sjson] ...量的祝福。"     }     {       Id = "Heroic"       DisplayName = "英雄"       Description = "充满终极力量的祝福。"     }     {       Id = "Legendary"       DisplayName = "传奇"       Description = "只有那些蒙受神的全力眷顾的人才能得到的祝福。"     }     {       Id = "Duo"       DisplayName = "双重祝福"   ...

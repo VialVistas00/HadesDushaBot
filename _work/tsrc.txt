@@ -1,0 +1,13 @@
+============================================================
+测试 1：block 模式 —— 提取 AphroditeSecondaryTrait 完整块
+============================================================
+Traceback (most recent call last):
+  File "C:\Users\HPCT\tsrc.py", line 12, in <module>
+    print(m.tool_source({"mode": "block", "query": "AphroditeSecondaryTrait", "game": "hades1"})[:2500])
+          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hades-kb\tools\hades_kb_mcp.py", line 429, in tool_source
+    blk = _extract_block(text, q)
+  File "D:\hades-kb\tools\hades_kb_mcp.py", line 296, in _extract_block
+    m = re.search(r"^\s*" + re.escape(identifier) + r"\s*=\s*$", text, re.M)
+        ^^
+NameError: name 're' is not defined. Did you forget to import 're'?

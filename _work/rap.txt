@@ -1,0 +1,113 @@
+=== Interactables.lua L1150-1260（rarityMultiplier 应用处）===
+  1150: 	wait( 0.2, RoomThreadName )
+  1151: 	if CheckRoomExitsReady( CurrentRun.CurrentRoom ) then
+  1152: 		UnlockRoomExits( CurrentRun, CurrentRun.CurrentRoom, consumableItem.ExitUnlockDelay )
+  1153: 	end
+  1154: 
+  1155: end
+  1156: 
+  1157: function GushMoney( args )
+  1158: 	-- source might be destroyed after this is called so we create a target
+  1159: 	if args.Radius == nil then
+  1160: 		args.Radius = 100
+  1161: 	end
+  1162: 	local generatedSpawnId = nil
+  1163: 	if args.LocationId then
+  1164: 		generatedSpawnId = SpawnObstacle({ Name = "BlankObstacle", DestinationId = args.LocationId, Group = "Standing" })
+  1165: 		args.LocationId = generatedSpawnId
+  1166: 	end
+  1167: 
+  1168: 	wait( args.Delay )
+  1169: 	local money = round( args.Amount )
+  1170: 	local minDrop = math.max( 5, money / 10 )
+  1171: 	local maxDrop = math.max( 25, money / 4)
+  1172: 	while money > 0 do
+  1173: 		local moneyDrop = RandomInt( math.min( money, minDrop ), math.min( money, maxDrop ) )
+  1174: 		DropMoney( moneyDrop, args )
+  1175: 		money = money - moneyDrop
+  1176: 		wait( RandomFloat( 0.03, 0.07 ) )
+  1177: 	end
+  1178: 
+  1179: 	if generatedSpawnId then
+  1180: 		Destroy({ Id = generatedSpawnId })
+  1181: 	end
+  1182: end
+  1183: 
+  1184: function GetSecretDoorCost()
+  1185: 	local multiplier = 1
+  1186: 	local traitEffects = GetHeroTraitValues("SecretDoorCostMultiplier")
+  1187: 	for i, value in pairs(traitEffects) do
+  1188: 		multiplier = multiplier * value
+  1189: 	end
+  1190: 	local costBase = CurrentRun.Hero.SecretDoorCostBase or 10
+  1191: 	local costScalar = CurrentRun.Hero.SecretDoorCostDepthScalar or 0.5
+  1192: 	local costRamp = GetRunDepth( CurrentRun ) * costScalar
+  1193: 	return math.ceil( multiplier * ( costBase + costRamp ) )
+  1194: end
+  1195: 
+  1196: function GetRampedConsumableData( consumableData, rarity )
+  1197: 	-- TODO(Dexter) Determinism?
+  1198: 	local rampedData = DeepCopyTable( consumableData )
+  1199: 	local rarityMultiplier = 1
+  1200: 	if rarity ~= nil and rampedData.RarityLevels[rarity] then
+  1201: 		local rarityData = rampedData.RarityLevels[rarity]
+  1202: 		if rarityData.Multiplier ~= nil then
+  1203: 			rarityMultiplier = rarityData.Multiplier
+  1204: 		else
+  1205: 			rarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)
+  1206: 		end
+  1207: 	end
+  1208: 
+  1209: 	for key, value in pairs( rampedData ) do
+  1210: 		if key ~= "ConsumedVoiceLines" and key ~= "OnSpawnVoiceLines" then
+  1211: 			rampedData[key] = GetProcessedValue(value, { NumExisting = 0, RarityMultiplier = rarityMultiplier })
+  1212: 		end
+  1213: 	end
+  1214: 	if rampedData.AddResources ~= nil then
+  1215: 		for key, value in pairs( rampedData.AddResources ) do
+  1216: 			rampedData.AddResources[key] = GetProcessedValue(value, { NumExisting = 0, RarityMultiplier = rarityMultiplier })
+  1217: 		end
+  1218: 	end
+  1219: 
+  1220: 	ExtractValues( CurrentRun.Hero, rampedData, rampedData )
+  1221: 	if rampedData.HealCostPerPercent ~= nil then
+  1222: 		rampedData.Cost = round(rampedData.HealCostPerPercent * rampedData.HealFraction * 100)
+  1223: 	end
+  1224: 	if rampedData.CostPerMetaPoint ~= nil then
+  1225: 		rampedData.Cost = round(rampedData.CostPerMetaPoint * rampedData.AddResources.MetaPoints)
+  1226: 	end
+  1227: 	if rampedData.CostPerGem ~= nil then
+  1228: 		rampedData.Cost = round(rampedData.CostPerGem * rampedData.AddResources.Gems)
+  1229: 	end
+  1230: 	if rampedData.PayoutPerHealthPoint ~= nil then
+  1231: 		if HasHeroTraitValue("BlockMoney") then
+  1232: 			rampedData.DropMoney = 0
+  1233: 		else
+  1234: 			rampedData.DropMoney = round(rampedData.PayoutPerHealthPoint * rampedData.HealthCost)
+  1235: 		end
+  1236: 	end
+  1237: 
+  1238: 	if rampedData.UseFunctionArgs ~= nil then
+  1239: 		if rampedData.UseFunctionName ~= nil then
+  1240: 			if rampedData.UseFunctionArgs.TraitName ~= nil then
+  1241: 				local processedTraitData =  GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = rampedData.UseFunctionArgs.TraitName })
+  1242: 				SetTraitTextData( processedTraitData )
+  1243: 				rampedData.TraitData = processedTraitData
+  1244: 			end
+  1245: 		end
+  1246: 		if rampedData.UseFunctionNames ~= nil then
+  1247: 			for i, data in pairs(rampedData.UseFunctionArgs) do
+  1248: 				if data.TraitName ~= nil then
+  1249: 					local processedTraitData =  GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = data.TraitName })
+  1250: 					SetTraitTextData( processedTraitData )
+  1251: 					rampedData.TraitData = processedTraitData
+  1252: 				end
+  1253: 			end
+  1254: 		end
+  1255: 	end
+  1256: 
+  1257: 	return rampedData
+  1258: end
+  1259: 
+  1260: function DelayedHeal( delay, amount, source )
+  1261: 	wait( delay )

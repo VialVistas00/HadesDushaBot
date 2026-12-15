@@ -1,0 +1,7 @@
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 清空工具调用记录（便于观察下一次）===
+  cleared

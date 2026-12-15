@@ -1,0 +1,30 @@
+
+=== 剑2 普通形态 (SwordCriticalParryTrait) L17-27 ===
+  17: 		{
+  18: 			Costs = { 1, 2, 3, 4, 5 },
+  19: 			MaxUpgradeLevel = 5,
+  20: 			--TraitName = "SwordAmmoWaveTrait"
+  21: 			TraitName = "SwordCriticalParryTrait",
+  22: 			EquippedKitAnimation = "WeaponSwordAlt01FloatingIdleOff",
+  23: 			UnequippedKitAnimation = "WeaponSwordAlt01FloatingIdle",
+  24: 			BonusUnequippedKitAnimation = "WeaponSwordAlt01FloatingIdleBonus",
+  25: 			BonusEquippedKitAnimation = "WeaponSwordAlt01FloatingIdleOffBonus",
+  26: 			Image = "Codex_Portrait_SwordAlt01"
+  27: 		},
+
+=== 剑3 普通形态 (DislodgeAmmoTrait) L28-37 ===
+  28: 		{
+  29: 			Costs = { 2, 2, 3, 4, 5 },
+  30: 			MaxUpgradeLevel = 5,
+  31: 			TraitName = "DislodgeAmmoTrait",
+  32: 			EquippedKitAnimation = "WeaponSwordAlt02FloatingIdleOff",
+  33: 			UnequippedKitAnimation = "WeaponSwordAlt02FloatingIdle",
+  34: 			BonusUnequippedKitAnimation = "WeaponSwordAlt02FloatingIdleBonus",
+  35: 			BonusEquippedKitAnimation = "WeaponSwordAlt02FloatingIdleOffBonus",
+  36: 			Image = "Codex_Portrait_SwordAlt02"
+  37: 		},
+
+=== 剑4 隐藏形态 (SwordConsecrationTrait) L42-44 ===
+  42: 			{
+  43: 				RequiredTextLines = { "NyxRevealsArthurAspect01" },
+  44: 			},

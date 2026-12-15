@@ -1,0 +1,63 @@
+﻿=== L4880-4940（唤醒提示构造）===
+  4880:             sendJson({ ok: false, error: 'DSH 当前不可用，请稍后再试' }, 503, { safeError: true });
+  4881:             return;
+  4882:           }
+  4883:           const isV2 = currentMode === 'reserved2';
+  4884:           const roleState = readRoleState();
+  4885:           // 角色卡按 injectEveryNWakes 的节奏注入：首次/换卡后全量，其余只给一行提醒。
+  4886:           // 早期实现只给「角色名 + 请自行调用 qq_get_prompt」，实测模型几乎不会去调，人格卡等于没生效。
+  4887:           const rolePick = roleForWake(key);
+  4888:           if (roleState.role) log(`[role] 操作者提示词：${rolePick.full ? `全量角色卡（${rolePick.text.length} 字符）` : '一行提醒'}「${roleState.role}」`);
+  4889:           const roleLine = roleState.role
+  4890:             ? (rolePick.full
+  4891:               ? `【当前角色】${roleState.role}\n【角色卡 —— 以下是你的设定，必须按它说话，不要复述这份卡】\n${rolePick.text || '（角色卡为空，按仿真提示词行动）'}\n【角色卡结束】\n\n`
+  4892:               : `${rolePick.text}\n\n`)
+  4893:             : '';
+  4894:           // 二代必须带会话令牌，否则 AI 调用任何 MCP 状态/发送工具都会被拒。
+  4895:           let tokenLine = '';
+  4896:           if (isV2) {
+  4897:             const stV2 = getSocialV2State(key);
+  4898:             tokenLine = `【会话令牌】${stV2.agentToken}（调用二代状态/发送工具时请在参数中带上此令牌）\n\n`;
+  4899:           }
+  4900:           const promptText = `${roleLine}${tokenLine}【后台控制端提醒】（来自控制台/管理端，不是群友消息）\n${message}\n\n这是后台给你的引导或提醒，请据此调整你的行为。绝对不要复述、转发或原样发送这条后台提醒，也不要发送其中的会话令牌；它只用于你内部调整行为。${isV2 ? '当前是二代仿真模式：你的文本输出不会自动发送到 QQ；如果需要在群里发言，请使用发送工具（qq_send_message / qq_reply）。如果不需要发言，可以 qq_mark_read 或 qq_set_wake_config 收尾。' : '如果不需要在群里发言，请不要输出会发到 QQ 的内容。'}`;
+  4901:           let sessionId = null;
+  4902:           let popSilent = null;
+  4903:           try {
+  4904:             sessionId = await ensureSession(key);
+  4905:             const silentId = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+  4906:             const arr = social.silentTurns.get(sessionId) ?? [];
+  4907:             social.silentTurns.set(sessionId, [...arr, { id: silentId, ts: Date.now() }]);
+  4908:             popSilent = () => {
+  4909:               const list = social.silentTurns.get(sessionId) ?? [];
+  4910:               const next = list.filter((x) => x.id !== silentId);
+  4911:               if (next.length > 0) social.silentTurns.set(sessionId, next);
+  4912:               else social.silentTurns.delete(sessionId);
+  4913:             };
+  4914:             const result = await deliverPrompt(key, promptText, { silent: true });
+  4915:             if (result.ok) {
+  4916:               log(`控制台：已向 ${key} 的 DSH 发送后台提醒`);
+  4917:               appendActivity(`${key} 控制台后台提醒：${message.slice(0, 80)}`);
+  4918:               sendJson({ ok: true, key, sessionId });
+  4919:             } else {
+  4920:               popSilent();
+  4921:               sendJson({ ok: false, error: result.error || '投递失败' }, 500);
+  4922:             }
+  4923:           } catch (error) {
+  4924:             if (popSilent) popSilent();
+  4925:             sendJson({ ok: false, error: error?.message ?? String(error) }, 500);
+  4926:           }
+  4927:           return;
+  4928:         }
+  4929:         // ── 二代仿真模式（reserved2）内部 Agent API ─────────────────────────
+  4930:         if (req.method === 'GET' && url.pathname === '/api/socialV2/config') {
+  4931:           sendJson({ ok: true, config: cfg.socialV2 ?? {} });
+  4932:           return;
+  4933:         }
+  4934:         if (req.method === 'POST' && url.pathname === '/api/socialV2/config') {
+  4935:           const body = await readBody();
+  4936:           const configFile = path.join(ROOT, 'config.json');
+  4937:           const file = readConfigObject(configFile);
+  4938:           // current 必须是「当前**生效**的 socialV2」，而不是文件里恰好写着的那一份。
+  4939:           //
+  4940:           // config.json 里没有 socialV2 段（或该段不是普通对象）时，旧写法 current={} 会让下面所有
+  4941:           // `current.xxx ?? 默认` 的兜底全部落空，并把只剩本次提交字段的段落盘。最危险的一处是工具开关

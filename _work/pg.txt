@@ -1,0 +1,16 @@
+BACKUP ok
+REMOVED existing gates: 1
+CONTEXT LENGTH: 544
+CONTEXT TAIL: "min(3600000, Math.round(Number(cfg.socialV2.wake.batchWindowMs)))\n                : current.batchWindowMs)\n          };\n"
+INSERTED gate after next{} close
+WROTE
+=== syntax ===
+SYNTAX_EXIT=1
+C:\qq-bridge\src\bridge.js:4007
+          }
+          ^
+System.Management.Automation.RemoteException
+SyntaxError: Missing catch or finally after try
+    at checkSyntax (node:internal/main/check_syntax:72:5)
+System.Management.Automation.RemoteException
+Node.js v26.7.0

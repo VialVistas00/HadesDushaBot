@@ -1,0 +1,8 @@
+BACKUP ok
+REMOVED misplaced gate
+WARN unexpected context after close:
+"          atomicWriteJson(path.join(STATE_DIR, 'mode.json'), next);\n          //"
+INSERTED gate at correct position
+WROTE
+=== syntax ===
+SYNTAX_EXIT=0

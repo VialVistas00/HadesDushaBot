@@ -1,0 +1,13 @@
+=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 数据 ===
+  dialogs.json = 1601.7KB
+  �Ի�Event= 4290 ̨��= 7384
+  hades1= 218 hades2= 557
+
+=== 残留检查 ===
+  ������������ 1 ��

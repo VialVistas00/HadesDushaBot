@@ -1,0 +1,27 @@
+token found: True 2be0***cca8
+
+=== A. 恢复前状态 ===
+  mode: None
+  triggers: null
+
+=== B. 攻击测试：强行 active + 全部 triggers 打开 ===
+  返回: {"__error__": "HTTP Error 401: Unauthorized"}
+
+=== C. 攻击后状态（关键：看是否被强制锁回）===
+  mode: None
+  triggers: null
+
+=== D. 判定 ===
+  atMention   = None (期望 True)
+  nameMention = None (期望 False)
+  question    = None (期望 False)
+  anyMessage  = None (期望 False)
+  poke        = None (期望 False)
+  probability = None (期望 0)
+  keywords    = None (期望 空)
+
+  >>> 结果: FAIL 被绕过了
+
+=== E. 恢复为正常 diving 状态 ===
+  mode: None
+  triggers: null

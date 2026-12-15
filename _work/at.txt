@@ -1,0 +1,22 @@
+token: 2be0***cca8
+
+=== 攻击 1：active 模式 + 打开全部触发 ===
+  HTTP 401 -> {"ok": false, "error": "未授权：请提供控制台访问令牌"}
+  实际 mode: diving
+  实际 triggers: {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}
+
+=== 攻击 2：只关 atMention ===
+  HTTP 401
+  mode: diving  triggers: {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}
+
+==================================================
+=== 最终判定 ===
+atMention   = True  期望 True
+nameMention = False  期望 False
+question    = False  期望 False
+anyMessage  = False  期望 False
+poke        = False  期望 False
+probability = 0  期望 0
+keywords    = []  期望 空
+
+>>> PASS：锁住了，模型改不动

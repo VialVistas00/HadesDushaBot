@@ -1,0 +1,37 @@
+{
+  "_readme": "04:00 巡检补录：冥府狗粮 CerberusTreat，含查不到的部分的清扫记录。",
+  "entries": [
+    {
+      "id": "h1_cerberus_treat",
+      "title": "第四层狗粮（CerberusKey / 萨提尔袋）：冥河 D_Reprieve01 的出现规律与概率",
+      "kind": "社区常识",
+      "game": "hades1",
+      "aliases": [
+        "狗粮",
+        "冥府狗粮",
+        "第四层狗粮",
+        "喂狗",
+        "给狗吃的",
+        "狗粮出现规律",
+        "狗粮怎么刷",
+        "狗粮在哪",
+        "冥河狗粮",
+        "CerberusKey",
+        "CerberusTreat",
+        "HouseCerberusTreats01",
+        "Satyr Sack",
+        "萨提尔袋",
+        "D_Reprieve01"
+      ],
+      "answer": "【结论：第四层「狗粮」= CerberusKey（萨提尔袋），固定在冥河歇息房 D_Reprieve01 生成，不是随机掉落】\n\n【是什么】\n· 物品：CerberusKey（ConsumableData.lua:641-648，InheritFrom BaseConsumable）\n· 剧情上是萨提尔袋（Satyr Sack），玩家口语叫「狗粮」\n· 用途：在 Boss 门（DoorId 547460）交给刻耳柏洛斯开门\n\n【出现在哪】\n房间 D_Reprieve01（RoomDataStyx.lua:592，InheritFrom BaseStyxWingEnd + BaseStyx）的\nStartUnthreadedEvents 会 SpawnConsumables 一个 CerberusKey 到 DestinationId 543188（同文件 616-631）。\n也就是说：只要这个房间出现，狗粮就必定在里面，不需要打怪掉落。\n\n【出现概率（这是「规律」的核心）】\nD_Reprieve01 带 ForceChanceByRemainingWings = true、AllowAsAnyWingEnd = true，\n判定在 RunManager.lua:641-646：\n\n  chance = 1 / (5 - CompletedStyxWings)\n  if RandomChance(chance) then 出现 end\n\n即每到「翼末」掷一次骰：\n  已完成 0 翼 → 1/5 = 20%\n  已完成 1 翼 → 1/4 = 25%\n  已完成 2 翼 → 1/3 ≈ 33.3%\n  已完成 3 翼 → 1/2 = 50%\n  已完成 4 翼 → 1/1 = 100%（必出）\n所以最坏情况走满 5 个翼，最后一个翼末必定是狗粮房。\n\n【房间自身的门槛（RoomDataStyx.lua:604-608）】\n  RequiredMinBiomeDepth = 7\n  RequiredMinWingDepth = 3\n\n【开门流程（NPCData.lua:6257-6311）】\n首次交互触发 CerberusBossDoorUnlock01（UnlockDoor，DoorId 547460，RelockAllDoors = true），\n之后进 CerberusBossDoorUnlockRepeatable01/02… 系列，台词与结算文本走 ClearedCerberus 系。\n\n【之前为什么答不出】\n之前只按「Cerberus / Treat / Food / Snack / DogFood」去 LootData、RoomData、EncounterData 里搜掉落表，\n所以零命中 —— 因为它根本不是掉落物，而是房间事件里的固定生成（SpawnConsumables）。\n正确入口是 RoomDataStyx.lua 的 D_Reprieve01 + RunManager.lua 的 ForceChanceByRemainingWings。",
+      "source": "Scripts/RoomDataStyx.lua: 592-631（D_Reprieve01、SpawnConsumables CerberusKey → 543188）、604-608（BiomeDepth 7 / WingDepth 3）；Scripts/RunManager.lua: 641-646（chance = 1/(5 - CompletedStyxWings)）；Scripts/NPCData.lua: 6257-6311（CerberusBossDoorUnlock01 / Repeatable，DoorId 547460）；Scripts/ConsumableData.lua: 641-648（CerberusKey）",
+      "sources": [
+        "Scripts/RoomDataStyx.lua: 592-631（房间定义 + SpawnConsumables CerberusKey）",
+        "Scripts/RoomDataStyx.lua: 604-608（RequiredMinBiomeDepth 7、RequiredMinWingDepth 3）",
+        "Scripts/RunManager.lua: 641-646（ForceChanceByRemainingWings 概率公式）",
+        "Scripts/NPCData.lua: 6257-6311（喂狗开 Boss 门）",
+        "Scripts/ConsumableData.lua: 641-648（CerberusKey 消耗品）"
+      ]
+    }
+  ]
+}

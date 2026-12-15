@@ -1,0 +1,46 @@
+﻿观察起点: 20:10:55
+观察终点: 20:13:55
+
+=== 期间 bridge 日志 ===
+20:10:22 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:10:22 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:10:22 [bridge] 连接 DSH 事件流…
+20:10:22 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:10:22 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:10:22 [bridge] 机器人昵称: 杜莎
+20:10:22 [bridge] DSH 已就绪（模式: chat）
+20:11:25 [bridge] 会话 group:958971920 已挂载 preset hades-qa
+20:11:25 [bridge] 设置会话模型失败 qqb-g-958971920-8d67d9bc9b67ce2dfdbe3a56798ccdc8（reasoningEffort=off，第 1/2 次）: session.selectModel failed: session/model-unavailable: provider "packyapi" model "deepseek-v4-flash" does not support reasoning effort "off"
+20:11:25 [bridge] 已设置会话模型 qqb-g-958971920-8d67d9bc9b67ce2dfdbe3a56798ccdc8 -> packyapi/deepseek-v4-flash (默认)
+20:11:25 [bridge] 新会话 group:958971920 -> qqb-g-958971920-8d67d9bc9b67ce2dfdbe3a56798ccdc8（模式 chat，preset: hades-qa）
+20:11:25 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：@你 关羽形态怎么解锁？
+20:12:21 [bridge] agent 回复 (group:958971920) 156 字
+20:12:28 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：关羽形态怎么解锁？
+20:12:28 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：关羽形态怎么解锁？
+20:12:29 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：关羽形态怎么解锁？
+20:12:29 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：关羽形态怎么解锁？
+20:12:46 [bridge] 已投递 group:958971920: 青灯：关羽形态怎么解锁？
+20:12:47 [bridge] agent 回复 (group:958971920) 132 字
+20:13:03 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：杜莎你这坨屎
+20:13:05 [bridge] agent 回复 (group:958971920) 160 字
+20:13:05 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：我是神
+20:13:08 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：杜莎你完了
+20:13:13 [bridge] agent 回复 (group:958971920) 68 字
+20:13:13 [bridge] ⚠️ preset "qq-chat" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+20:13:13 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+20:13:13 [bridge] 黑话学习会话创建失败 (group:958971920): 黑话学习缺少已验证的安全 preset，拒绝创建或复用会话
+20:13:13 [bridge] 已投递 group:958971920: 青灯：瞎编一个
+20:13:21 [bridge] agent 回复 (group:958971920) 53 字
+20:13:26 [bridge] agent 回复 (group:958971920) 50 字
+20:13:33 [bridge] agent 回复 (group:958971920) 45 字
+20:13:39 [bridge] 已投递 group:958971920: 【管理员】太鼓之达人：靠
+20:13:43 [bridge] agent 回复 (group:958971920) 56 字
+20:13:46 [bridge] agent 回复 (group:958971920) 32 字
+20:13:49 [bridge] agent 回复 (group:958971920) 58 字
+20:13:54 [bridge] agent 回复 (group:958971920) 24 字
+
+=== 关键统计 ===
+  已投递消息数: 11
+  agent 回复数: 11
+  发送失败数: 0
+  知识库调用: 3

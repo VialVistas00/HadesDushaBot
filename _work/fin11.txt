@@ -1,0 +1,10 @@
+YAML_OK entries=6
+
+=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== MCP 工具数 ===
+  工具: ['hades_answer', 'hades_code', 'hades_dialog', 'hades_entry', 'hades_recipe', 'hades_search', 'hades_source', 'hades_stats']

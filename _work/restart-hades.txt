@@ -1,0 +1,43 @@
+=== STEP 0: before ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== STEP 1: stop tasks ===
+  stopped QqBridge
+  stopped DshWeb
+  stopped HadesKB
+
+=== STEP 2: kill processes ===
+  kill 34880 DeepSeek Harness.exe
+  kill 27152 python.exe
+  kill 49624 node.exe
+
+=== STEP 3: start HadesKB ===
+  HadesKB = Running
+
+=== STEP 4: start DshWeb and capture token ===
+  TOKEN_OK len=43 changed=True
+
+=== STEP 5: start QqBridge ===
+
+=== STEP 6: final state ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+  ALL_RUNNING=True
+
+=== STEP 7: processes ===
+  30576 python.exe
+  8280 DeepSeek Harness.exe
+  43308 python.exe
+  23912 node.exe
+  1500 node.exe
+
+=== STEP 8: KB lookup sanity (fresh process) ===
+  shield2: aspect_shield2 | 鐩? = 娣锋矊涔嬬浘绗簩褰㈡€併€屽崱淇勬柉褰㈡€併€?
+  shield3: aspect_shield3 | 鐩? = 娣锋矊涔嬬浘绗笁褰㈡€併€屽畽鏂舰鎬併€?
+  s2_has_unlock: True
+  s3_has_unlock: True

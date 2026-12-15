@@ -1,0 +1,243 @@
+=== RoomManager.lua L2690-2748 基础权重 ===
+  2690: 	end
+  2691: 
+  2692: 	local referencedTable = "BoonData"
+  2693: 	if name == "StackUpgrade" then
+  2694: 		referencedTable = "StackData"
+  2695: 	elseif name == "WeaponUpgrade" then
+  2696: 		referencedTable = "WeaponData"
+  2697: 	end
+  2698: 
+  2699: 	if CurrentRun.Hero[referencedTable] ~= nil and CurrentRun.Hero[referencedTable].AllowRarityOverride and CurrentRun.CurrentRoom.BoonRaritiesOverride t
+  2700: 		return false
+  2701: 	end
+  2702: 
+  2703: 	if CurrentRun.Hero[referencedTable] == nil or CurrentRun.Hero[referencedTable].ForceCommon then
+  2704: 		return true
+  2705: 	end
+  2706: 
+  2707: 	return false
+  2708: end
+  2709: 
+  2710: function GetRarityChances( args )
+  2711: 	local name = args.Name
+  2712: 	local ignoreTempRarityBonus = args.IgnoreTempRarityBonus
+  2713: 	local referencedTable = "BoonData"
+  2714: 	if name == "StackUpgrade" then
+  2715: 		referencedTable = "StackData"
+  2716: 	elseif name == "WeaponUpgrade" then
+  2717: 		referencedTable = "WeaponData"
+  2718: 	elseif name == "HermesUpgrade" then
+  2719: 		referencedTable = "HermesData"
+  2720: 	end
+  2721: 
+  2722: 	local legendaryRoll = CurrentRun.Hero[referencedTable].LegendaryChance or 0
+  2723: 	local heroicRoll = CurrentRun.Hero[referencedTable].HeroicChance or 0
+  2724: 	local epicRoll = CurrentRun.Hero[referencedTable].EpicChance or 0
+  2725: 	local rareRoll = CurrentRun.Hero[referencedTable].RareChance or 0
+  2726: 
+  2727: 	if CurrentRun.CurrentRoom.BoonRaritiesOverride then
+  2728: 		legendaryRoll = CurrentRun.CurrentRoom.BoonRaritiesOverride.LegendaryChance or legendaryRoll
+  2729: 		heroicRoll = CurrentRun.CurrentRoom.BoonRaritiesOverride.HeroicChance or heroicRoll
+  2730: 		epicRoll = CurrentRun.CurrentRoom.BoonRaritiesOverride.EpicChance or epicRoll
+  2731: 		rareRoll =  CurrentRun.CurrentRoom.BoonRaritiesOverride.RareChance or rareRoll
+  2732: 	elseif args.BoonRaritiesOverride then
+  2733: 		legendaryRoll = args.BoonRaritiesOverride.LegendaryChance or legendaryRoll
+  2734: 		heroicRoll = args.BoonRaritiesOverride.HeroicChance or heroicRoll
+  2735: 		epicRoll = args.BoonRaritiesOverride.EpicChance or epicRoll
+  2736: 		rareRoll =  args.BoonRaritiesOverride.RareChance or rareRoll
+  2737: 	end
+  2738: 
+  2739: 	local metaupgradeRareBoost = GetNumMetaUpgrades( "RareBoonDropMetaUpgrade" ) * ( MetaUpgradeData.RareBoonDropMetaUpgrade.ChangeValue - 1 )
+  2740: 	local metaupgradeEpicBoost = GetNumMetaUpgrades( "EpicBoonDropMetaUpgrade" ) * ( MetaUpgradeData.EpicBoonDropMetaUpgrade.ChangeValue - 1 ) + GetNumMe
+  2741: 	local metaupgradeLegendaryBoost = GetNumMetaUpgrades( "DuoRarityBoonDropMetaUpgrade" ) * ( MetaUpgradeData.EpicBoonDropMetaUpgrade.ChangeValue - 1 )
+  2742: 	local metaupgradeHeroicBoost = GetNumMetaUpgrades( "EpicHeroicBoonMetaUpgrade" ) * ( MetaUpgradeData.EpicBoonDropMetaUpgrade.ChangeValue - 1 )
+  2743: 	legendaryRoll = legendaryRoll + metaupgradeLegendaryBoost
+  2744: 	heroicRoll = heroicRoll + metaupgradeHeroicBoost
+  2745: 	rareRoll = rareRoll + metaupgradeRareBoost
+  2746: 	epicRoll = epicRoll + metaupgradeEpicBoost
+  2747: 
+  2748: 	local rarityTraits = GetHeroTraitValues("RarityBonus", { UnlimitedOnly = ignoreTempRarityBonus })
+
+=== GetRarityValue 定义 ===
+  [UpgradeChoice.lua] L600
+    600: function GetRarityValue( rarity )
+    601: 	local rarityOrdering = {"Common", "Rare", "Epic", "Heroic", "Legendary"}
+    602: 	return GetKey(rarityOrdering, rarity) or 1
+    603: end
+    604: 
+    605: function GetRarityKey( index )
+    606: 	local rarityOrdering = {"Common", "Rare", "Epic", "Heroic", "Legendary"}
+    607: 	return rarityOrdering[index]
+    608: end
+    609: 
+    610: function GetUpgradedRarity( baseRarity )
+    611: 	local rarityTable =
+    612: 	{
+    613: 		Common = "Rare",
+    614: 		Rare = "Epic",
+    615: 		Epic = "Heroic",
+    616: 	}
+    617: 
+
+=== TraitScripts 里的 Rarity 表 ===
+  L260: if rarity ~= nil and traitData.RarityLevels ~= nil and traitData.RarityLevels[rarity] ~= nil and tra
+    260: 	if rarity ~= nil and traitData.RarityLevels ~= nil and traitData.RarityLevels[rarity] ~= nil and traitData.RarityMultiplier == ni
+    261: 		local rarityData = traitData.RarityLevels[rarity]
+    262: 		if rarityData.Multiplier ~= nil then
+    263: 			rarityMultiplier = rarityData.Multiplier
+    264: 		else
+    265: 			rarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)
+    266: 		end
+    267: 		traitData.Rarity = rarity
+    268: 		traitData.RarityMultiplier = rarityMultiplier
+    269: 	end
+    270: 
+    271: 	-- NOTE(Dexter) GetProcessedValue makes calls to the RNG. For determinism, we must iterate in sorted order.
+    272: 	local traitDataKVPs = CollapseTableAsOrderedKeyValuePairs(traitData)
+    273: 	for i, kvp in ipairs( traitDataKVPs ) do
+
+  L261: local rarityData = traitData.RarityLevels[rarity]
+    261: 		local rarityData = traitData.RarityLevels[rarity]
+    262: 		if rarityData.Multiplier ~= nil then
+    263: 			rarityMultiplier = rarityData.Multiplier
+    264: 		else
+    265: 			rarityMultiplier = RandomFloat(rarityData.MinMultiplier, rarityData.MaxMultiplier)
+    266: 		end
+    267: 		traitData.Rarity = rarity
+    268: 		traitData.RarityMultiplier = rarityMultiplier
+    269: 	end
+    270: 
+    271: 	-- NOTE(Dexter) GetProcessedValue makes calls to the RNG. For determinism, we must iterate in sorted order.
+    272: 	local traitDataKVPs = CollapseTableAsOrderedKeyValuePairs(traitData)
+    273: 	for i, kvp in ipairs( traitDataKVPs ) do
+    274: 		local key = kvp.Key
+
+  L1523: if TraitData[permanentTraitName].RarityLevels and TableLength( TraitData[permanentTraitName].RarityL
+    1523: 		if TraitData[permanentTraitName].RarityLevels and TableLength( TraitData[permanentTraitName].RarityLevels ) == 1 then
+    1524: 			upgradeData.Rarity = GetFirstKey( TraitData[permanentTraitName].RarityLevels )
+    1525: 		elseif RandomChance( lootData.RarityChances.Epic ) then
+    1526: 			upgradeData.Rarity = "Epic"
+    1527: 		elseif RandomChance( lootData.RarityChances.Rare ) then
+    1528: 			upgradeData.Rarity = "Rare"
+    1529: 		else
+    1530: 			upgradeData.Rarity = "Common"
+    1531: 		end
+    1532: 
+    1533: 		table.insert( upgradeOptions, upgradeData )
+    1534: 	end
+    1535: 	lootData.UpgradeOptions = upgradeOptions
+    1536: end
+
+  L1524: upgradeData.Rarity = GetFirstKey( TraitData[permanentTraitName].RarityLevels )
+    1524: 			upgradeData.Rarity = GetFirstKey( TraitData[permanentTraitName].RarityLevels )
+    1525: 		elseif RandomChance( lootData.RarityChances.Epic ) then
+    1526: 			upgradeData.Rarity = "Epic"
+    1527: 		elseif RandomChance( lootData.RarityChances.Rare ) then
+    1528: 			upgradeData.Rarity = "Rare"
+    1529: 		else
+    1530: 			upgradeData.Rarity = "Common"
+    1531: 		end
+    1532: 
+    1533: 		table.insert( upgradeOptions, upgradeData )
+    1534: 	end
+    1535: 	lootData.UpgradeOptions = upgradeOptions
+    1536: end
+    1537: 
+
+  L1617: rarityLevels = TraitData[upgradeData.ItemName].RarityLevels
+    1617: 				rarityLevels = TraitData[upgradeData.ItemName].RarityLevels
+    1618: 			end
+    1619: 			if upgradeData.Type == "Consumable" then
+    1620: 				rarityLevels = ConsumableData[upgradeData.ItemName].RarityLevels
+    1621: 			end
+    1622: 
+    1623: 			if rarityLevels == nil then
+    1624: 				rarityLevels = { Common = true }
+    1625: 			end
+    1626: 
+    1627: 			for key, table in pairs( rarityTable ) do
+    1628: 				if rarityLevels[key] ~= nil then
+    1629: 					table[upgradeData.ItemName] = upgradeData
+    1630: 				end
+
+  L1620: rarityLevels = ConsumableData[upgradeData.ItemName].RarityLevels
+    1620: 				rarityLevels = ConsumableData[upgradeData.ItemName].RarityLevels
+    1621: 			end
+    1622: 
+    1623: 			if rarityLevels == nil then
+    1624: 				rarityLevels = { Common = true }
+    1625: 			end
+    1626: 
+    1627: 			for key, table in pairs( rarityTable ) do
+    1628: 				if rarityLevels[key] ~= nil then
+    1629: 					table[upgradeData.ItemName] = upgradeData
+    1630: 				end
+    1631: 			end
+    1632: 		end
+    1633: 	end
+
+  L2085: if type( value ) == "table" and key ~= "ExtractValue" and key ~= "ExtractValues" and key ~= "RarityL
+    2085: 		if type( value ) == "table" and key ~= "ExtractValue" and key ~= "ExtractValues" and key ~= "RarityLevels" then
+    2086: 			local data = GetExtractData( value, includeExternal )
+    2087: 			extractedData = CombineTables( extractedData, data )
+    2088: 		end
+    2089: 	end
+    2090: 
+    2091: 	return extractedData
+    2092: end
+    2093: 
+    2094: function SetTraitTextData ( traitData, args )
+    2095: 	if args == nil then
+    2096: 		args = {}
+    2097: 	end
+    2098: 
+
+  L2260: if not traitDictionary[traitData.Name] and IsGodTrait(traitData.Name) and TraitData[traitData.Name] 
+    2260: 		if not traitDictionary[traitData.Name] and IsGodTrait(traitData.Name) and TraitData[traitData.Name] and traitData.Rarity ~= nil 
+    2261: 			table.insert(upgradableTraits, traitData )
+    2262: 			traitDictionary[traitData.Name] = true
+    2263: 		end
+    2264: 	end
+    2265: 
+    2266: 	local harvestTraitData = GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = "HarvestBoonTrait", Rarity = traitRarity })
+    2267: 
+    2268: 	harvestTraitData.HarvestBoons = {}
+    2269: 
+    2270: 	while numTraits > 0 and not IsEmpty( upgradableTraits ) do
+    2271: 		local traitData = RemoveRandomValue( upgradableTraits )
+    2272: 		local persistentKeys = { "AccumulatedFountainDamageBonus" }
+    2273: 		local persistentValues = {}
+
+  L2344: if upgradableTraitNames[traitData.Name] and TraitData[traitData.Name] and traitData.Rarity ~= nil an
+    2344: 		if upgradableTraitNames[traitData.Name] and TraitData[traitData.Name] and traitData.Rarity ~= nil and GetUpgradedRarity(traitDat
+    2345: 			table.insert(upgradableTraits, traitData )
+    2346: 		end
+    2347: 	end
+    2348: 	if not IsEmpty(upgradableTraits) then
+    2349: 		 while not IsEmpty( upgradableTraits ) do
+    2350: 			local traitData = RemoveRandomValue( upgradableTraits )
+    2351: 			local persistentKeys = { "AccumulatedFountainDamageBonus" }
+    2352: 			local persistentValues = {}
+    2353: 			for i, key in pairs( persistentKeys ) do
+    2354: 				persistentValues[key] = traitData[key]
+    2355: 			end
+    2356: 
+    2357: 			upgradedTraits[GetTraitTooltipTitle(traitData)] = true
+
+  L2389: if IsGodTrait(traitData.Name, { ForShop = true }) and TraitData[traitData.Name] and traitData.Rarity
+    2389: 		if IsGodTrait(traitData.Name, { ForShop = true }) and TraitData[traitData.Name] and traitData.Rarity ~= nil and GetUpgradedRarit
+    2390: 			table.insert(upgradableTraits, traitData )
+    2391: 		end
+    2392: 	end
+    2393: 
+    2394: 	while numTraits > 0 and not IsEmpty( upgradableTraits ) do
+    2395: 		local traitData = RemoveRandomValue( upgradableTraits )
+    2396: 		local persistentKeys = { "AccumulatedFountainDamageBonus" }
+    2397: 		local persistentValues = {}
+    2398: 		for i, key in pairs( persistentKeys ) do
+    2399: 			persistentValues[key] = traitData[key]
+    2400: 		end
+    2401: 
+    2402: 		upgradedTraits[GetTraitTooltipTitle(traitData)] = true
+

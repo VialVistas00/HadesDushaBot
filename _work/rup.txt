@@ -1,0 +1,115 @@
+=== UpgradeChoice.lua L605-680（GetUpgradedRarity 完整）===
+  605: function GetRarityKey( index )
+  606: 	local rarityOrdering = {"Common", "Rare", "Epic", "Heroic", "Legendary"}
+  607: 	return rarityOrdering[index]
+  608: end
+  609: 
+  610: function GetUpgradedRarity( baseRarity )
+  611: 	local rarityTable =
+  612: 	{
+  613: 		Common = "Rare",
+  614: 		Rare = "Epic",
+  615: 		Epic = "Heroic",
+  616: 	}
+  617: 
+  618: 	if HasHeroTraitValue("ReplaceUpgradedRarityTable") then
+  619: 		rarityTable = GetHeroTraitValues("ReplaceUpgradedRarityTable")[1]
+  620: 	end
+  621: 
+  622: 	return rarityTable[baseRarity]
+  623: end
+  624: 
+  625: function GetWeaponUpgradeChoice( traitNames )
+  626: 	return GetRandomValue(GetEligibleWeaponTraits( traitNames ))
+  627: end
+  628: 
+  629: function GetPriorityTraits( traitNames, lootData )
+  630: 	if traitNames == nil then
+  631: 		return {}
+  632: 	end
+  633: 
+  634: 	local priorityOptions = {}
+  635: 	local heroHasPriorityTrait = false
+  636: 	local occupiedSlots = {}
+  637: 
+  638: 	for i, traitData in pairs(CurrentRun.Hero.Traits ) do
+  639: 		if traitData.Slot then
+  640: 			occupiedSlots[traitData.Slot] = true
+  641: 		end
+  642: 	end
+  643: 
+  644: 	for index, traitName in ipairs(traitNames) do
+  645: 
+  646: 		if TraitData[traitName] and (lootData.StripRequirements or IsGameStateEligible(CurrentRun, TraitData[traitName])) then
+  647: 			if not HeroHasTrait(traitName) and not occupiedSlots[TraitData[traitName].Slot] then
+  648: 				local data = { ItemName = traitName, Type = "Trait"}
+  649: 				table.insert(priorityOptions, data)
+  650: 			else
+  651: 				heroHasPriorityTrait = true
+  652: 			end
+  653: 		end
+  654: 	end
+  655: 
+  656: 	if heroHasPriorityTrait then
+  657: 		return { GetRandomValue(priorityOptions) }
+  658: 	end
+  659: 
+  660: 	while TableLength( priorityOptions ) > GetTotalLootChoices() do
+  661: 		RemoveRandomValue( priorityOptions )
+  662: 		priorityOptions = CollapseTable( priorityOptions )
+  663: 	end
+  664: 	return priorityOptions;
+  665: end
+  666: 
+  667: function GetReplacementTraits( traitNames, onlyFromLootName )
+  668: 	if traitNames == nil then
+  669: 		return {}
+  670: 	end
+  671: 
+  672: 	local priorityOptions = {}
+  673: 	local occupiedSlots = {}
+  674: 
+  675: 	for i, traitData in pairs(CurrentRun.Hero.Traits ) do
+  676: 		if traitData.Slot then
+  677: 			if not occupiedSlots[traitData.Slot] then
+  678: 				occupiedSlots[traitData.Slot] = { TraitName = traitData.Name, Rarity = "Common" }
+  679: 			end
+  680: 			if  traitData.Rarity ~= nil and GetRarityValue( traitData.Rarity ) > GetRarityValue( occupiedSlots[traitData.Slot].Rarity ) then
+  681: 				occupiedSlots[traitData.Slot].Rarity = traitData.Rarity
+
+
+=== TraitData.lua L20083-20115（两种纱线对比）===
+  20083: 	TemporaryBoonRarityTrait =
+  20084: 	{
+  20085: 		InheritFrom = { "ShopTrait" },
+  20086: 		Icon = "Shop_Yarn",
+  20087: 		OnPurchaseSound = "/Leftovers/Menu Sounds/WellPurchase_Fabric",
+  20088: 		Cost = 70,
+  20089: 		RarityBonus =
+  20090: 		{
+  20091: 			RareBonus = 1,
+  20092: 			EpicBonus = 0.25,
+  20093: 			LegendaryBonus = 0.1,
+  20094: 		},
+  20095: 		RemainingUses = 1,
+  20096: 	},
+  20097: 
+  20098: 	SuperTemporaryBoonRarityTrait =
+  20099: 	{
+  20100: 		InheritFrom = { "ShopTrait" },
+  20101: 		Icon = "Shop_Nectar",
+  20102: 		Cost = 70,
+  20103: 		RarityBonus =
+  20104: 		{
+  20105: 			RareBonus = 1,
+  20106: 			EpicBonus = 0.25,
+  20107: 			LegendaryBonus = 0.1,
+  20108: 		},
+  20109: 		RemainingUses = 3,
+  20110: 	},
+  20111: 	-- Weapon Traits --
+  20112: 	TempSwordUpgrade =
+  20113: 	{
+  20114: 		Icon = "Weapon_Sword_09",
+  20115: 		RarityLevels =
+  20116: 		{

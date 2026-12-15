@@ -1,0 +1,20 @@
+=== 所有盾相关的条目 ===
+-------------------------------------------------------
+id     : ShieldBaseUpgradeTrait
+title  : 扎格列欧斯形态
+kind   : 武器形态
+weapon : 混沌之盾
+aliases: ['ShieldBaseUpgradeTrait', '扎格列欧斯形态', '扎格列欧斯形态怎么解锁', '扎格列欧斯']
+-------------------------------------------------------
+id     : ShieldLoadAmmoTrait
+title  : 贝奥武夫形态
+kind   : 武器形态
+weapon : 混沌之盾
+aliases: ['ShieldLoadAmmoTrait', '贝奥武夫形态', '贝奥武夫形态怎么解锁', '贝奥武夫', 'ChaosRevealsBeowulfAspect01', '卡俄斯', '我看到你傲然']
+-------------------------------------------------------
+id     : slang_shield4
+title  : 盾4 = 混沌之盾第四形态「贝奥武夫形态」
+kind   : 社区常识
+weapon : None
+aliases: ['盾4', '盾四', '盾的第四形态', '混沌之盾4', '埃癸斯4']
+answer[:120]: 「盾4」指《Hades》一代混沌之盾（埃癸斯）的第四个形态：贝奥武夫形态（英文 Aspect of Beowulf）。 /  / 解锁条件： / 1. 已解锁的武器形态总数 ≥ 5 个（任何武器都算） / 2. 在承包商处买过「委托日志」 / 3. 打开过武器

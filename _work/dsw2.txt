@@ -1,0 +1,25 @@
+=== WeaponUpgradeData.lua L20 附近 ===
+  6: 	},
+  7: 	SwordWeapon =
+  8: 	{
+  9: 		{
+  10: 			Costs = { 1, 1, 1, 1, 1, },
+  11: 			MaxUpgradeLevel = 5,
+  12: 			UpgradeUnequippedId = "SwordWeapon_Unequipped",
+  13: 			StartsUnlocked = true,
+  14: 			RequiredInvestmentTraitName = "SwordBaseUpgradeTrait",
+  15: 			Image = "Codex_Portrait_Sword"
+  16: 		},
+  17: 		{
+  18: 			Costs = { 1, 2, 3, 4, 5 },
+  19: 			MaxUpgradeLevel = 5,
+  20: 			--TraitName = "SwordAmmoWaveTrait"
+  21: 			TraitName = "SwordCriticalParryTrait",
+  22: 			EquippedKitAnimation = "WeaponSwordAlt01FloatingIdleOff",
+  23: 			UnequippedKitAnimation = "WeaponSwordAlt01FloatingIdle",
+  24: 			BonusUnequippedKitAnimation = "WeaponSwordAlt01FloatingIdleBonus",
+  25: 			BonusEquippedKitAnimation = "WeaponSwordAlt01FloatingIdleOffBonus",
+  26: 			Image = "Codex_Portrait_SwordAlt01"
+  27: 		},
+  28: 		{
+  29: 			Costs = { 2, 2, 3, 4, 5 },

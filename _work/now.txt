@@ -1,0 +1,25 @@
+﻿=== bridge 日志（最近 40 行）===
+[bridge] 检测到过期锁文件（PID 不存在或为空），删除后重试…
+20:27:17 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:27:17 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:27:17 [bridge] 连接 DSH 事件流…
+20:27:17 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:27:17 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:27:17 [bridge] 机器人昵称: 杜莎
+20:27:17 [bridge] DSH 已就绪（模式: reserved2）
+20:27:17 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器
+20:28:24 [bridge] [reserved2] 计划唤醒 group:958971920（atMention），3s 后发送
+20:28:27 [bridge] [reserved2] 唤醒 group:958971920（atMention）
+20:28:29 [bridge] 设置会话模型失败 qqb-g-958971920-202d39907abbe82ce97d2b548b25917b（reasoningEffort=off，第 1/2 次）: session.selectModel failed: session/model-unavailable: provider "packyapi" model "deepseek-v4-flash" does not support reasoning effort "off"
+20:28:29 [bridge] 已设置会话模型 qqb-g-958971920-202d39907abbe82ce97d2b548b25917b -> packyapi/deepseek-v4-flash (默认)
+20:29:03 [bridge] [reserved2] group:958971920 未设置唤醒条件，发送提醒 (1/2)
+20:29:03 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): @太鼓之达人 两条一起回了： 1. 关羽形态：前面那条已答过——先买承包商「委托日志」，打开过武器形态界面，已解锁形态总数≥5，通关一次回大厅，然后找阿喀琉斯聊
+
+=== 关键统计 ===
+  唤醒次数 = 2
+  AI内部输出 = 1
+  已投递 = 0
+  发送失败 = 0
+
+=== tool-restrict 日志 ===
+(空)

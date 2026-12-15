@@ -1,0 +1,195 @@
+{
+  "entries": [
+    {
+      "id": "StaffClearCastAspect",
+      "title": "喀耳刻形态（法杖 · 武器商店解锁）",
+      "kind": "武器/形态商店",
+      "game": "hades2",
+      "tier": "A",
+      "aliases": [
+        "StaffClearCastAspect",
+        "喀耳刻形态",
+        "喀耳刻",
+        "喀耳刻形态怎么解锁",
+        "喀耳刻形态要什么材料",
+        "喀耳刻形态多少材料",
+        "法杖喀耳刻"
+      ],
+      "description": "法杖（WeaponStaffSwing）的喀耳刻形态，在武器商店用材料兑换：莲花 ×5 + 大理石 ×5（Cost = { PlantGLotus = 5, OreIMarble = 5 }）。前置两个条件：世界升级「武器升级系统」（WorldUpgradeWeaponUpgradeSystem）已解锁，并且已经获得任意一只使魔（弗利诺斯/拉奇/图拉/赫库芭/加莉）。",
+      "flat": [
+        "▸ 兑换消耗：莲花 ×5 + 大理石 ×5（Cost = { PlantGLotus = 5, OreIMarble = 5 }）",
+        "▸ 前置：世界升级 WorldUpgradeWeaponUpgradeSystem（武器升级系统）",
+        "▸ 前置：已解锁任一使魔（FrogFamiliar / RavenFamiliar / CatFamiliar / HoundFamiliar / PolecatFamiliar）",
+        "▸ 位置：法杖（WeaponStaffSwing）形态，解锁后从商店隐藏（HideAfterPurchased）"
+      ],
+      "sources": [
+        "Scripts/WeaponShopData.lua: 191-231（StaffClearCastAspect 定义、Cost、GameStateRequirements）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 4549-4551（PlantGLotus = 莲花）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 3529-3531（OreIMarble = 大理石）"
+      ]
+    },
+    {
+      "id": "StaffSelfHitAspect",
+      "title": "摩墨斯形态（法杖 · 武器商店解锁）",
+      "kind": "武器/形态商店",
+      "game": "hades2",
+      "tier": "A",
+      "aliases": [
+        "StaffSelfHitAspect",
+        "摩墨斯形态",
+        "摩墨斯",
+        "摩墨斯形态怎么解锁",
+        "摩墨斯形态要什么材料",
+        "摩墨斯形态多少材料",
+        "法杖摩墨斯"
+      ],
+      "description": "法杖（WeaponStaffSwing）的摩墨斯形态，在武器商店用材料兑换：珍珠 ×1 + 石灰岩 ×3（Cost = { MixerGBoss = 1, OreGLime = 3 }）。前置条件只有一条：世界升级「武器升级系统」（WorldUpgradeWeaponUpgradeSystem）已解锁，不要求使魔。",
+      "flat": [
+        "▸ 兑换消耗：珍珠 ×1 + 石灰岩 ×3（Cost = { MixerGBoss = 1, OreGLime = 3 }）",
+        "▸ 前置：世界升级 WorldUpgradeWeaponUpgradeSystem（武器升级系统）",
+        "▸ 位置：法杖（WeaponStaffSwing）形态，解锁后从商店隐藏（HideAfterPurchased）"
+      ],
+      "sources": [
+        "Scripts/WeaponShopData.lua: 232-267（StaffSelfHitAspect 定义、Cost = { MixerGBoss = 1, OreGLime = 3 }）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 3765-3788（MixerGBoss = 珍珠，含 _Details 掉落来源）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 3481-3483（OreGLime = 石灰岩）"
+      ]
+    },
+    {
+      "id": "StaffRaiseDeadAspect",
+      "title": "阿努比斯形态（法杖 · 武器商店解锁）",
+      "kind": "武器/形态商店",
+      "game": "hades2",
+      "tier": "A",
+      "aliases": [
+        "StaffRaiseDeadAspect",
+        "阿努比斯形态",
+        "阿努比斯",
+        "阿努比斯形态怎么解锁",
+        "阿努比斯形态要什么材料",
+        "阿努比斯形态多少材料",
+        "法杖阿努比斯"
+      ],
+      "description": "法杖（WeaponStaffSwing）的阿努比斯形态，在武器商店用材料兑换：尖牙 ×2 + 泪珠 ×5（Cost = { PlantQFang = 2, MixerHBoss = 5 }）。前置两条：世界升级「武器升级系统」已解锁，并且已经记录过对话 CirceGrantsHiddenAspect01（喀耳刻授予隐藏形态的那段对话，也就是隐藏形态要先被喀耳刻点出来）。",
+      "flat": [
+        "▸ 兑换消耗：尖牙 ×2 + 泪珠 ×5（Cost = { PlantQFang = 2, MixerHBoss = 5 }）",
+        "▸ 前置：世界升级 WorldUpgradeWeaponUpgradeSystem（武器升级系统）",
+        "▸ 前置：TextLinesRecord 含 CirceGrantsHiddenAspect01（喀耳刻授予隐藏形态的对话已触发）",
+        "▸ 位置：法杖（WeaponStaffSwing）形态，解锁后从商店隐藏（HideAfterPurchased）"
+      ],
+      "sources": [
+        "Scripts/WeaponShopData.lua: 268-318（StaffRaiseDeadAspect 定义、Cost、PathTrue = CirceGrantsHiddenAspect01）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 4702-4720（PlantQFang = 尖牙，含 _Details 采集地点）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 3789-3791（MixerHBoss = 泪珠）"
+      ]
+    },
+    {
+      "id": "DaggerBlockAspect",
+      "title": "阿尔忒弥斯形态（双刃 · 武器商店解锁）",
+      "kind": "武器/形态商店",
+      "game": "hades2",
+      "tier": "A",
+      "aliases": [
+        "DaggerBlockAspect",
+        "阿尔忒弥斯形态",
+        "阿尔忒弥斯",
+        "阿尔忒弥斯形态怎么解锁",
+        "阿尔忒弥斯形态要什么材料",
+        "阿尔忒弥斯形态多少材料",
+        "双刃阿尔忒弥斯",
+        "匕首阿尔忒弥斯"
+      ],
+      "description": "双刃（WeaponDagger）的阿尔忒弥斯形态，在武器商店用材料兑换：曜石 ×1 + 银矿 ×15（Cost = { OreHGlassrock = 1, OreFSilver = 15 }）。前置条件只有一条：世界升级「武器升级系统」（WorldUpgradeWeaponUpgradeSystem）已解锁。银矿是主要用来解锁武器的通用矿石，所以这条的门槛其实是 15 个银矿。",
+      "flat": [
+        "▸ 兑换消耗：曜石 ×1 + 银矿 ×15（Cost = { OreHGlassrock = 1, OreFSilver = 15 }）",
+        "▸ 前置：世界升级 WorldUpgradeWeaponUpgradeSystem（武器升级系统）",
+        "▸ 位置：双刃（WeaponDagger）形态，解锁后从商店隐藏（HideAfterPurchased）"
+      ],
+      "sources": [
+        "Scripts/WeaponShopData.lua: 321-356（DaggerBlockAspect 定义、Cost = { OreHGlassrock = 1, OreFSilver = 15 }）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 3505-3524（OreHGlassrock = 曜石，含 _Details 镐矿开采）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 3447-3449（OreFSilver = 银矿）"
+      ]
+    },
+    {
+      "id": "MixerGBoss",
+      "title": "珍珠（Boss 掉落材料 · 摩墨斯形态成本）",
+      "kind": "资源",
+      "game": "hades2",
+      "tier": "A",
+      "aliases": [
+        "MixerGBoss",
+        "珍珠",
+        "珍珠怎么获得",
+        "珍珠哪里刷",
+        "珍珠有什么用",
+        "珍珠几个",
+        "光耀精进咒语"
+      ],
+      "description": "珍珠（MixerGBoss）是 Boss 掉落型炼金材料：击败俄刻阿诺斯（海洋区域）的守卫 Boss 才给，主要用在涉及「光耀」与「精进」的咒语上。它同时是法杖「摩墨斯形态」的解锁成本之一，需要 1 个。游戏内文案：「特定的贝类海洋生物有时会产出这些光彩夺目的小圆珠。」",
+      "flat": [
+        "▸ 获取：击败俄刻阿诺斯守卫 Boss 的奖励（1 次战斗按掉落结算）",
+        "▸ 用途：涉及光耀与精进的咒语；同时是摩墨斯形态成本（需要 1 个）",
+        "▸ 类别：Boss 掉落材料（IconPath Items\\Resources\\Boss\\MixerGBoss）"
+      ],
+      "sources": [
+        "Scripts/ResourceData.lua: 45-78（MixerGBoss 定义、IconPath = Items\\Resources\\Boss\\MixerGBoss、拾取语音 A Pearl）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 3765-3788（名称「珍珠」、说明、MixerGBoss_Details 掉落来源、Flavor）",
+        "Scripts/WeaponShopData.lua: 238-242（StaffSelfHitAspect 的 Cost = { MixerGBoss = 1, ... }）"
+      ]
+    },
+    {
+      "id": "PlantQFang",
+      "title": "尖牙（奥林匹斯采集材料 · 阿努比斯形态成本）",
+      "kind": "资源",
+      "game": "hades2",
+      "tier": "A",
+      "aliases": [
+        "PlantQFang",
+        "尖牙",
+        "尖牙怎么获得",
+        "尖牙哪里采",
+        "尖牙有什么用",
+        "尖牙几个"
+      ],
+      "description": "尖牙（PlantQFang）是植物类采集材料：在奥林匹斯山顶徒手采集获得（不需要工具）。主要用在涉及鲜血和动荡的咒语上，同时是法杖「阿努比斯形态」的解锁成本之一，需要 2 个。游戏内文案：「众魔之父长有无数张血盆大口；其尖牙常常会脱落，随后便有更为锋利的尖牙取而代之。」",
+      "flat": [
+        "▸ 获取：奥林匹斯山顶徒手采集（无需工具）",
+        "▸ 用途：涉及鲜血与动荡的咒语；同时是阿努比斯形态成本（需要 2 个）",
+        "▸ 类别：植物采集材料（IconPath Items\\Resources\\Plant\\PlantQFang）"
+      ],
+      "sources": [
+        "Scripts/ResourceData.lua: 763-795（PlantQFang 定义、InheritFrom BaseResource + BasePlant、拾取语音 A Fang）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 4702-4720（名称「尖牙」、PlantQFang_Details 奥林匹斯山顶采集、Flavor）",
+        "Scripts/WeaponShopData.lua: 274-278（StaffRaiseDeadAspect 的 Cost = { PlantQFang = 2, ... }）"
+      ]
+    },
+    {
+      "id": "OreHGlassrock",
+      "title": "曜石（哀悼原野矿石 · 阿尔忒弥斯形态成本）",
+      "kind": "资源",
+      "game": "hades2",
+      "tier": "B",
+      "aliases": [
+        "OreHGlassrock",
+        "曜石",
+        "曜石怎么获得",
+        "曜石哪里挖",
+        "曜石有什么用",
+        "曜石几个",
+        "黑曜石"
+      ],
+      "description": "曜石（OreHGlassrock）是矿石类材料：用镐在哀悼原野（Mourning Fields）的矿点开采获得，主要用在涉及冲突与恶意的咒语上，同时是双刃「阿尔忒弥斯形态」的解锁成本之一，需要 1 个。游戏内文案：「熔岩骤冷而形成的岩石，深邃、晶莹、锐利。」注意：原条目里「当前房间不能是 H_Bridge01」是拾取语音的播放条件，不是获取方式，已更正为镐矿开采。",
+      "flat": [
+        "▸ 获取：使用镐在哀悼原野（Mourning Fields）开采矿点",
+        "▸ 用途：涉及冲突与恶意的咒语；同时是阿尔忒弥斯形态成本（需要 1 个）",
+        "▸ 类别：矿石材料（IconPath Items\\Resources\\Ore\\OreHGlassrock）"
+      ],
+      "sources": [
+        "Scripts/ResourceData.lua: 1783-1820（OreHGlassrock 定义、InheritFrom BaseResource + BaseOre、H_Bridge01 为拾取语音条件）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 3505-3524（名称「曜石」、OreHGlassrock_Details 哀悼原野镐矿开采、Flavor）",
+        "Scripts/WeaponShopData.lua: 327-331（DaggerBlockAspect 的 Cost = { OreHGlassrock = 1, ... }）"
+      ]
+    }
+  ]
+}

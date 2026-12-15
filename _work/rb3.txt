@@ -1,0 +1,7 @@
+=== 可用备份（按时间倒序）===
+  bridge.js.bak-precise-2026-11-26T10-45-39  18:45:27  722.8KB
+  bridge.js.bak-move-2026-11-26T10-45-27  18:45:01  722.8KB
+  bridge.js.bak-atonly-2026-11-26T10-45-01  21:00:50  722.3KB
+  bridge.js.bak-atonly-2026-11-26T10-44-49  21:00:50  722.3KB
+  bridge.js.bak-wakelock-20261125-210039  16:24:55  721.5KB
+  bridge.js.bak-20261125-111922  11:19:22  720KB

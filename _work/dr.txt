@@ -1,0 +1,32 @@
+=== RarityBonus 的使用点 ===
+
+--- Interactables.lua (1 处) ---
+  L741: UseHeroTraitsWithValue("RarityBonus", true )
+
+--- RoomManager.lua (7 处) ---
+  L2712: local ignoreTempRarityBonus = args.IgnoreTempRarityBonus
+  L2748: local rarityTraits = GetHeroTraitValues("RarityBonus", { UnlimitedOnly = ignoreTempRarityBonus })
+  L2858: loot.IgnoreTempRarityBonus = args.IgnoreTempRarityBonus
+  L2861: if not args.IgnoreTempRarityBonus then
+
+--- TraitData.lua (13 处) ---
+  L19268: RarityBonus =
+  L19303: RarityBonus =
+  L19338: RarityBonus =
+  L19373: RarityBonus =
+  L19408: RarityBonus =
+  L19443: RarityBonus =
+  L19478: RarityBonus =
+  L19513: RarityBonus =
+  L19551: RarityBonus =
+  L20089: RarityBonus =
+  L20103: RarityBonus =
+  L34872: RarityBonus =
+  L42878: RarityBonus =
+
+
+=== Rarity 相关定义 ===
+  候选文件: EventPresentation.lua
+  候选文件: RoomDataTartarus.lua
+  候选文件: TraitScripts.lua
+  候选文件: UpgradeChoice.lua

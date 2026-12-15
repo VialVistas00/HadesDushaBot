@@ -1,0 +1,61 @@
+=== LootData.lua L8335 ===
+  8310: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8311: 					Text = "Hey, you're in good with Thanatos, isn't that right? A real broody sort, sometimes I think maybe I ought to just invite him to 
+  8312: 			},
+  8313: 
+  8314: 			DionysusVsTheseus01 =
+  8315: 			{
+  8316: 				PlayOnce = true,
+  8317: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8318: 				RequiredTextLines = { "DionysusFirstPickUp" },
+  8319: 				RequiredRoomLastRun = "D_Hub",
+  8320: 				RequiredKills = { Theseus = 3 },
+  8321: 				{ Cue = "/VO/Dionysus_0118",
+  8322: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8323: 					Text = "Heard that you took care of Theseus down in Elysium of late, there, Zag! Nice work, never liked that one, between us. There's t
+  8324: 			},
+  8325: 
+  8326: 			DionysusAboutYarn01 =
+  8327: 			{
+  8328: 				PlayOnce = true,
+  8329: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8330: 				RequiredTextLines = { "DionysusFirstPickUp" },
+  8331: 				RequiredTrait = "TemporaryBoonRarityTrait",
+  8332: 				-- RequiredFalseTextLines = { "OlympianReunionQuestComplete" },
+  8333: 				{ Cue = "/VO/Dionysus_0119",
+  8334: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8335: 					Text = "Why, you've a Yarn of Ariadne, right there, Zag, I know the lass for whom that yarn is named! She was a right attractive one, w
+  8336: 			},
+  8337: 
+  8338: 			DionysusLowHealth01 =
+  8339: 			{
+  8340: 				PlayOnce = true,
+  8341: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8342: 				RequiredTextLines = { "DionysusFirstPickUp" },
+  8343: 				RequiredMaxHealthFraction = 0.25,
+  8344: 				RequiredMaxLastStands = 1,
+  8345: 
+  8346: 				{ Cue = "/VO/Dionysus_0065",
+  8347: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8348: 					Text = "Whoaa Zag, man, you look positively knackered, you be sure and take it easy if you can out there, all right? Here, maybe this'l
+  8349: 			},
+  8350: 			DionysusLowHealth02 =
+  8351: 			{
+  8352: 				PlayOnce = true,
+  8353: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8354: 				RequiredTextLines = { "DionysusFirstPickUp" },
+  8355: 				RequiredMaxHealthFraction = 0.25,
+  8356: 				RequiredMaxLastStands = 1,
+  8357: 
+  8358: 				{ Cue = "/VO/Dionysus_0066",
+  8359: 					Emote = "PortraitEmoteDepressed",
+  8360: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8361: 					Text = "{#DialogueItalicFormat}Oof{#PreviousFormat}, Zag, look, I know you're not in a good spot right now, you must be really out of s
+  8362: 			},
+  8363: 			DionysusLowHealth03 =
+  8364: 			{
+  8365: 				PlayOnce = true,
+  8366: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8367: 				RequiredTextLines = { "DionysusFirstPickUp" },
+  8368: 				RequiredMaxHealthFraction = 0.25,
+  8369: 				RequiredMaxLastStands = 1,

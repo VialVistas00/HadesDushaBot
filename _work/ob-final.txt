@@ -1,0 +1,21 @@
+﻿token_updated
+
+=== DSH 启动日志 ===
+(node:18804) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `DeepSeek Harness --trace-deprecation ...` to show where the warning was created)
+dsh web: http://127.0.0.1:3080/?token=jKsLUCw9cdIqr3LthMoP5qsIndVGK2zbEaCowwrA6xM
+
+=== bridge 日志 ===
+[bridge] 检测到过期锁文件（PID 不存在或为空），删除后重试…
+20:27:17 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:27:17 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:27:17 [bridge] 连接 DSH 事件流…
+20:27:17 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:27:17 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:27:17 [bridge] 机器人昵称: 杜莎
+20:27:17 [bridge] DSH 已就绪（模式: reserved2）
+20:27:17 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器
+
+=== MCP 进程 ===
+  C:\Users\HPCT\tools\python\python.exe D:\hades-kb\tools\hades_kb_mcp.py
+  "C:\Program Files\nodejs\node.exe" C:\qq-bridge\src\mcp-onebot-safe.js

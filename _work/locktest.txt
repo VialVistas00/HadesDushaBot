@@ -1,0 +1,9 @@
+=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 实机测试：尝试把 nameMention/question 打开 ===
+  调用失败: 远程服务器返回错误: (401) 未经授权。
+  备用路径也失败: 远程服务器返回错误: (401) 未经授权。

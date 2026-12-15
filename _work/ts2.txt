@@ -1,0 +1,11 @@
+=== GetProcessedTraitData 里有没有读 Rarity / Upgraded 的逻辑 ===
+
+--- TraitScripts.lua L150 ---
+  150: function GetProcessedTraitData( args )
+  151: 	local traitData = ProcessTraitData( args )
+  152: 	ReplaceDerivedValues(traitData)
+  153: 	return traitData
+  154: end
+
+
+=== SuperRarityBoost 作为字段名 ===

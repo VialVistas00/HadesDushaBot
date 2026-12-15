@@ -1,0 +1,28 @@
+=== BEFORE ===
+  QqBridge state = Ready
+  LastRunTime=11/27/2026 11:50:33 LastTaskResult=2
+  lock = 159724
+
+=== STEP 1: stop task ===
+=== STEP 2: kill bridge.js ===
+  kill 159724
+
+=== STEP 3: clear stale lock ===
+  removed lock (pid 159724 gone)
+
+=== STEP 4: start task ===
+
+=== AFTER ===
+  QqBridge state = Running
+  LastTaskResult=267009
+  bridge pid = 59300
+  TCP    127.0.0.1:3001         0.0.0.0:0              LISTENING       24336
+  TCP    127.0.0.1:3100         0.0.0.0:0              LISTENING       59300
+  lock now = 59300
+
+=== bridge.out tail ===
+  11:54:58 [bridge] 妗ユ帴宸插惎鍔ㄣ€傛寜 Ctrl+C 閫€鍑恒€?11:54:58 [bridge] 鎺у埗鍙版湭閰嶇疆 consoleToken锛屽凡鑷姩鐢熸垚骞朵繚瀛樺埌 state/console-token
+  11:54:58 [bridge] 杩炴帴 DSH 浜嬩欢娴佲€?11:54:58 [bridge] 鏈湴鎺у埗鍙板凡鍚姩锛歨ttp://127.0.0.1:3100
+  11:54:58 [bridge] OneBot 宸茶繛鎺ワ細ws://127.0.0.1:3001/
+  11:54:58 [bridge] 鏈哄櫒浜烘樀绉? 鏉滆帋
+  11:54:59 [bridge] DSH 宸插氨缁紙妯″紡: reserved2锛?11:54:59 [bridge] 妗ユ帴妯″紡宸茬‘瀹氫负 reserved2锛屾仮澶嶆湁闄愮潯鐪犲畾鏃跺櫒

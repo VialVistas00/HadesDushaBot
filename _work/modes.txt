@@ -1,0 +1,87 @@
+﻿=== L80-130（模式说明）===
+  80: const TOKEN_USAGE_FILE = path.join(STATE_DIR, 'token-usage.jsonl');
+  81: const ACTIVITY_LOG = path.join(STATE_DIR, 'qq-activity.log');
+  82: const BRIDGE_LOG = path.join(STATE_DIR, 'bridge.log');
+  83: 
+  84: /**
+  85:  * 模式拼写的**唯一**归一入口（输入边界）。
+  86:  *
+  87:  * `simulation` 是规范名（可作为 `closed-agent` / `simulation` 两类用户配置的输入拼写），
+  88:  * `chat` / `reserved` / `reserved2` 是历史拼写 —— 必须继续被**接受**（线上桥接持久化的全局值
+  89:  * 就是 `reserved2`），但进程内部一律用历史拼写存储与比较：`currentMode === 'reserved2'` 这类
+  90:  * 判断遍布发送闸门、定时器与 preset 解析，把规范名直接塞进 `currentMode` 会让它们全部变成假。
+  91:  *
+  92:  * 旧写法是 `VALID_MODES = ['chat','closed-agent','reserved','reserved2']`，控制台那处还抄了
+  93:  * 一份同样的字面量数组。后果是：在 DSH 设置或 `state/mode.json` 里写 `simulation` 会被**静默
+  94:  * 忽略**，`currentMode` 保持上一次的值（进程刚起来时是 `chat`，即一代仿真 —— preset 与工具面
+  95:  * 都和二代不同，`v2ToolEnabled` 之类的闸门也不生效）。用户以为切到了仿真，实际跑的是另一套，
+  96:  * 而且没有任何日志。规范名与历史名必须在这里收敛成同一个内部值。
+  97:  */
+  98: const MODE_INPUT_ALIASES = Object.freeze({
+  99:   chat: 'chat',
+  100:   reserved: 'reserved',
+  101:   reserved2: 'reserved2',
+  102:   simulation: 'reserved2',
+  103:   'closed-agent': 'closed-agent'
+  104: });
+  105: /** 内部合法模式集合（由别名表派生，避免"两份名单各自漂移"）。 */
+  106: const VALID_MODES = Object.freeze([...new Set(Object.values(MODE_INPUT_ALIASES))]);
+  107: 
+  108: /** 输入侧归一：返回内部拼写；无法识别返回 null，由调用方 fail-closed。 */
+  109: function normalizeModeInput(value) {
+  110:   if (typeof value !== 'string') return null;
+  111:   const key = value.trim();
+  112:   return Object.prototype.hasOwnProperty.call(MODE_INPUT_ALIASES, key) ? MODE_INPUT_ALIASES[key] : null;
+  113: }
+  114: 
+  115: /**
+  116:  * 从 DSH `settings.describe` 的一个命名空间里读某个键，**user 层优先、value 回退**。
+  117:  *
+  118:  * 为什么不能只读 `value`：DSH 0.2.0-rc.2 的 `settings/update` 写入的是 user 层
+  119:  * （profile patch 的显式 config），当次进程内 `describe().value`（取自插件 fiber 的
+  120:  * 运行配置）**不会更新**，要重启 DSH 才变。控制台切模式后 5 秒一次的 `refreshMode()`
+  121:  * 会读回旧 `value`，把刚选的模式改回去（issue #22，实测复现）。
+  122:  * 写哪读哪：`user` 里有显式值就用它，否则回退 `value`（从没写过时 `user` 是空对象，
+  123:  * 老行为不变；DSH 以后修好热更新也继续正确）。
+  124:  */
+  125: function settingFromDshNamespace(ns, key) {
+  126:   if (!ns || typeof ns !== 'object') return undefined;
+  127:   for (const layer of [ns.user, ns.value]) {
+  128:     if (!layer || typeof layer !== 'object' || Array.isArray(layer)) continue;
+  129:     if (Object.prototype.hasOwnProperty.call(layer, key) && layer[key] !== undefined) return layer[key];
+  130:   }
+  131:   return undefined;
+
+=== 哪里决定 currentMode ===
+  L89: * 就是 `reserved2`），但进程内部一律用历史拼写存储与比较：`currentMode === 'reserved2'` 这类
+  L2493: if (currentMode === 'closed-agent' && currentKey === `private:${String(cfg.ownerQQ ?? '')}`) {
+  L3003: let currentMode = 'chat'; // chat | closed-agent | reserved（仿真模式，由 DSH settings / state/mode.json 驱动）
+  L3063: currentMode = fromDsh;
+  L3094: if (fromLocal) currentMode = fromLocal;
+  L3172: return JSON.stringify([currentMode, modePreset(key, currentMode, cfg) ?? '', currentMode === 'closed-agent' ? cfg.ownerQQ : null]);
+  L3393: if (currentMode === 'reserved2') {
+  L3415: if (currentMode === 'reserved2' && lastMode !== 'reserved2') {
+  L3862: const closedAgentMedia = currentMode === 'closed-agent' && [
+  L4022: if (currentMode === 'reserved' && requestedMode !== 'reserved') {
+  L4026: if (currentMode === 'reserved2' && requestedMode !== 'reserved2') {
+  L4031: currentMode = requestedMode;
+  L4883: const isV2 = currentMode === 'reserved2';
+  L5253: role: { name: roleState.role ?? null, hint: currentMode === 'reserved2' ? currentRoleHintV2() : currentRoleHint() },
+  L7213: const groupMembersAllowed = currentMode === 'closed-agent'
+  L7511: if (currentMode === 'reserved2' && !agentToken) {
+  L7515: if (currentMode === 'chat' || currentMode === 'reserved') {
+  L7533: if (!agentToken && currentMode === 'closed-agent' && !v2ToolEnabled('getImages')) {
+  L7568: if (currentMode === 'chat' || currentMode === 'reserved') {
+  L7582: if (currentMode === 'reserved2' && !token) { sendJson({ ok: false, error: 'reserved2 模式发送必须携带 agent token' }, 403); return; }
+  L8577: if (currentMode === 'reserved2') {
+  L8587: if (currentMode === 'reserved2' || socialV2.conversations.has(key)) {
+  L8692: if (currentMode === 'closed-agent') {
+  L8703: if (ai && (shouldBlockSilentReply(key) || (currentMode === 'reserved2'
+  L8711: if (explicitAllow && currentMode === 'closed-agent') {
+  L8733: if (!notify || currentMode === 'reserved2' || shouldBlockSilentReply(key)) return false;
+  L8857: const wanted = currentMode === 'reserved2' ? (cfg.socialV2?.agentPreset || cfg.agentPreset) : cfg.agentPreset;
+  L9682: return currentMode === 'reserved' && cfg.social?.enabled !== false;
+  L11923: if (currentMode === 'reserved2') {
+  L11957: const modelContent = currentMode === 'closed-agent' && isOwner ? textContent : sanitizeUntrustedText(textContent);
+  L12460: if (currentMode === 'reserved2' && key && !isSilentTurn) {
+  L12657: } else if (currentMode === 'reserved2') {

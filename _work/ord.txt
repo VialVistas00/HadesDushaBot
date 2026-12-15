@@ -1,0 +1,48 @@
+=== L5405-5450 顺序 ===
+  L5405:             ? (typeof rawKeywords === 'string' ? rawKeywords.split(/[,，、\s]+/) : rawKeywords)
+  L5406:                 .map((k) => String(k ?? '').trim()).filter(Boolean).slice(0, 50).map((k) => k.slice(0, 100))
+  L5407:             : (Array.isArray(current.triggers.keywords) ? current.triggers.keywords.slice(0, 50).map((k) => String(k).slice(0, 100)) : []);
+  L5408:           const next = {
+  L5409:             ...current,
+  L5410:             mode: input.mode === 'active' ? 'active' : input.mode === 'diving' ? 'diving' : current.mode,
+  L5411:             infinite: typeof input.infinite === 'boolean' ? input.infinite : current.infinite,
+  L5412:             sleepUntil: current.sleepUntil,
+  L5413:             triggers: {
+  L5414:               // 只带已知字段（见 WAKE_TRIGGER_KEYS 的说明）；未知键一律丢弃。
+  L5415:               ...pickWakeTriggersV2(inputTriggers, current.triggers),
+  L5416:               atMention: normalizeTriggerBool('atMention', current.triggers.atMention === true),
+  L5417:               nameMention: normalizeTriggerBool('nameMention', current.triggers.nameMention === true),
+  L5418:               question: normalizeTriggerBool('question', current.triggers.question === true),
+  L5419:               anyMessage: normalizeTriggerBool('anyMessage', current.triggers.anyMessage === true),
+  L5420:               poke: normalizeTriggerBool('poke', current.triggers.poke === true),
+  L5421:               keywords: nextKeywords
+  L5422:             },
+  L5423:             // 全局 wake.batchWindowMs 是唯一权威值：AI 不显式传该字段时跟随全局，
+  L5424:             // 不再沿用会话里的旧值（否则旧值会被永久钉死，改全局配置也不生效）。
+  L5425:             batchWindowMs: Number.isFinite(Number(input.batchWindowMs)) && Number(input.batchWindowMs) >= 1000
+  L5426:               ? Math.min(3600000, Math.round(Number(input.batchWindowMs)))
+  L5427:               : (Number(cfg.socialV2?.wake?.batchWindowMs) >= 1000
+  L5428:                 ? Math.min(3600000, Math.round(Number(cfg.socialV2.wake.batchWindowMs)))
+  L5429:                 : current.batchWindowMs)
+  L5430:           };
+  L5431:           // 从 active 切回 diving 时，若 AI 没显式保留 anyMessage，则清除，避免“潜水=每条都唤醒”的语义矛盾。
+  L5432:           if (next.mode === 'diving' && !('anyMessage' in inputTriggers)) {
+  L5433:             next.triggers.anyMessage = false;
+  L5434:           }
+  L5435:           if (next.mode === 'active') {
+  L5436:             next.infinite = true;
+  L5437:             next.sleepUntil = null;
+  L5438:             next.triggers.anyMessage = true;
+  L5439:           }
+  L5440:           if (typeof input.infinite === 'boolean' && next.mode !== 'active') next.infinite = input.infinite;
+  L5441:           if (next.infinite) {
+  L5442:             next.sleepUntil = null;
+  L5443:           } else if (input.sleepUntil) {
+  L5444:             const d = new Date(String(input.sleepUntil));
+  L5445:             if (!Number.isNaN(d.getTime())) next.sleepUntil = d.toISOString();
+  L5446:           } else if (Number.isFinite(Number(input.sleepMs))) {
+  L5447:             let ms = Math.max(0, Math.round(Number(input.sleepMs)));
+  L5448:             const minMs = Math.max(0, Number(cfg.socialV2?.wake?.sleepMinMs) || 0);
+  L5449:             const maxMs = Number(cfg.socialV2?.wake?.sleepMaxMs) || 0;
+  L5450:             if (ms < minMs) ms = minMs;
+  L5451:             if (maxMs > 0 && ms > maxMs) ms = maxMs;

@@ -1,0 +1,11 @@
+BACKUP ok
+Fix A removed override lines: 5
+Fix B removed active anyMessage=true
+Fix C strengthened pickWakeTriggersV2
+WROTE changes=7
+=== syntax ===
+SYNTAX_EXIT=0
+
+=== markers ===
+  L5433: // [ATONLY-FIX-v2] removed: anyMessage=true would bypass at-mention lock
+  L9044: // [ATONLY-FIX-v2] hard gate: when config says at-mention-only,

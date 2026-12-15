@@ -1,0 +1,9 @@
+=== 月石之弓 出现在哪个字段 ===
+ 字段: steps
+    [{'text': '必须听过这些对话', 'sub': [{'line': '「AchillesRevealsGuanYuAspect01」', 'sub': []}, {'line': '「AchillesRevealsGuanYuAs
+ 字段: flat
+    ['▸ 必须听过这些对话', '   · 「AchillesRevealsGuanYuAspect01」（阿喀琉斯：小伙子，你可能也知道，我和你使用的武器还有点关系…）', '   · 「AchillesRevealsGuanYuAspec
+
+=== 裸 ID 行的原文 ===
+  repr: '           · AchillesMiscMeeting04'
+  repr: '           · AchillesMiscMeeting04_B'

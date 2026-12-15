@@ -1,0 +1,20 @@
+=== dump 里的 deepseek provider ===
+deepseek:
+        displayName: DeepSeek 官方
+        apiKeyEnv: DEEPSEEK_API_KEY
+        api: openai-completions
+        baseURL: https://api.deepseek.com/v1
+        models:
+          - id: deepseek-flash
+            name: deepseek-flash
+          - id: deepseek-v4-pro
+            name: deepseek-v4-pro
+      packyapi:
+        displayName: PackyAPI
+        apiKeyEnv: PACKYAPI_API_KEY
+        api: openai-responses
+        baseURL: https://cf.api.fan/v1
+        models:
+          - id: claude-fable-5-
+
+[i] packyapi 仍存在（保留但不使用）

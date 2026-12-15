@@ -1,0 +1,3 @@
+resources_fixed
+routes_fixed
+aliases_added

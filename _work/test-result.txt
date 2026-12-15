@@ -1,0 +1,19 @@
+﻿=== KB 访问日志 ===
+(无访问记录)
+
+=== bridge 日志尾部 ===
+19:59:46 [bridge] 已投递 group:958971920: 举报死全家，开ai总结也死全家：[视频]
+19:59:46 [bridge] QQ 发送失败 (group:958971920): NERONET_SEND_REJECTED: result=120
+19:59:47 [bridge] [media] [图片1]: 压缩失败（找不到 ffmpeg（设置 FFMPEG_PATH 或 config.json 的 socialV2.voice.ffmpegPath）），按原图提供
+19:59:47 [bridge] ⚠️ agent 处理出错 (group:958971920)：session/attachment-invalid: Model "deepseek-v4-flash" does not support image input.
+19:59:47 [bridge] [media] [图片1]: 压缩失败（找不到 ffmpeg（设置 FFMPEG_PATH 或 config.json 的 socialV2.voice.ffmpegPath）），按原图提供
+19:59:47 [bridge] ⚠️ agent 处理出错 (group:958971920)：session/attachment-invalid: Model "deepseek-v4-flash" does not support image input.
+19:59:49 [bridge] agent 回复 (group:958971920) 31 字
+19:59:50 [bridge] QQ 发送失败 (group:958971920): NERONET_SEND_REJECTED: result=120
+19:59:51 [bridge] 已投递 group:958971920: 群屠夫，时不时杀本群年猪：搬💩bot来了
+19:59:52 [bridge] agent 回复 (group:958971920) 30 字
+19:59:52 [bridge] QQ 发送失败 (group:958971920): NERONET_SEND_REJECTED: result=120
+19:59:54 [bridge] agent 回复 (group:958971920) 24 字
+19:59:55 [bridge] QQ 发送失败 (group:958971920): NERONET_SEND_REJECTED: result=120
+19:59:56 [bridge] agent 回复 (group:958971920) 30 字
+19:59:57 [bridge] QQ 发送失败 (group:958971920): NERONET_SEND_REJECTED: result=120

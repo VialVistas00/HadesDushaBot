@@ -1,0 +1,85 @@
+=== TraitScripts.lua L2360-2450（AddSuperRarityBoost 及周边）===
+  2360: 
+  2361: 			local processedData = GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = traitData.Name, Rarity = GetUpgradedRarity(traitData.Rarity) })
+  2362: 			for i, key in pairs( persistentKeys ) do
+  2363: 				processedData[key] = persistentValues[key]
+  2364: 			end
+  2365: 			AddTraitToHero({ TraitData = processedData })
+  2366: 
+  2367: 			for i=1, numOldTrait-1 do
+  2368: 				AddTraitToHero({ TraitName = traitData.Name })
+  2369: 			end
+  2370: 		end
+  2371: 
+  2372: 		thread( IncreasedTraitRarityPresentation, upgradedTraits, 2.0 )
+  2373: 	end
+  2374: 
+  2375: 	for itemId, item in pairs( LootObjects ) do
+  2376: 		item.UpgradeOptions = nil
+  2377: 	end
+  2378: end
+  2379: 
+  2380: function AddSuperRarityBoost()
+  2381: 	AddTraitToHero({ TraitName = "SuperTemporaryBoonRarityTrait" })
+  2382: end
+  2383: 
+  2384: function AddRarityToTraits( source, args )
+  2385: 	local numTraits = args.NumTraits
+  2386: 	local upgradableTraits = {}
+  2387: 	local upgradedTraits = {}
+  2388: 	for i, traitData in pairs( CurrentRun.Hero.Traits ) do
+  2389: 		if IsGodTrait(traitData.Name, { ForShop = true }) and TraitData[traitData.Name] and traitData.Rarity ~= nil and GetUpgradedRarity(traitData.Rarity) ~= ni
+  2390: 			table.insert(upgradableTraits, traitData )
+  2391: 		end
+  2392: 	end
+  2393: 
+  2394: 	while numTraits > 0 and not IsEmpty( upgradableTraits ) do
+  2395: 		local traitData = RemoveRandomValue( upgradableTraits )
+  2396: 		local persistentKeys = { "AccumulatedFountainDamageBonus" }
+  2397: 		local persistentValues = {}
+  2398: 		for i, key in pairs( persistentKeys ) do
+  2399: 			persistentValues[key] = traitData[key]
+  2400: 		end
+  2401: 
+  2402: 		upgradedTraits[GetTraitTooltipTitle(traitData)] = true
+  2403: 		local numOldTrait = GetTraitNameCount( CurrentRun.Hero, traitData.Name )
+  2404: 		RemoveWeaponTrait( traitData.Name )
+  2405: 		local processedData = GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = traitData.Name, Rarity = GetUpgradedRarity(traitData.Rarity) })
+  2406: 		for i, key in pairs( persistentKeys ) do
+  2407: 			processedData[key] = persistentValues[key]
+  2408: 		end
+  2409: 		AddTraitToHero({ TraitData = processedData })
+  2410: 		for i=1, numOldTrait-1 do
+  2411: 			AddTraitToHero({ TraitName = traitData.Name })
+  2412: 		end
+  2413: 		numTraits = numTraits - 1
+  2414: 	end
+  2415: 
+  2416: 	thread( IncreasedTraitRarityPresentation, upgradedTraits )
+  2417: end
+  2418: 
+  2419: function AddRandomBouldyBlessing( source, args )
+  2420: 	local traitName = GetRandomValue(args)
+  2421: 	AddTraitToHero({TraitData = GetProcessedTraitData({ Unit = CurrentRun.Hero, TraitName = traitName, Rarity = "Common"}) })
+  2422: 	BouldyBlessingPresentation( traitName )
+  2423: end
+  2424: 
+  2425: function GetNumUniqueGodTraitsTaken( )
+  2426: 	local godTraitsTaken = 0
+  2427: 	for traitName, hasBeenTaken in pairs(GameState.TraitsTaken) do
+  2428: 		if IsGodTrait(traitName, { ForShop = true } ) then
+  2429: 			godTraitsTaken = godTraitsTaken + 1
+  2430: 		end
+  2431: 	end
+  2432: 	return godTraitsTaken
+  2433: end
+  2434: 
+  2435: function GetNumUniqueWeaponUpgradesTaken( )
+  2436: 	local weaponUpgradesTaken = 0
+  2437: 	for traitName, hasBeenTaken in pairs(GameState.TraitsTaken) do
+  2438: 		if Contains(LootData.WeaponUpgrade.Traits, traitName) then
+  2439: 			weaponUpgradesTaken = weaponUpgradesTaken + 1
+  2440: 		end
+  2441: 	end
+  2442: 	return weaponUpgradesTaken
+  2443: end

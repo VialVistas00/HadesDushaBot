@@ -1,0 +1,7 @@
+=== 解析结果 ===
+剑 冥界之刃: 4 个 -> SwordBaseUpgradeTrait, SwordCriticalParryTrait, DislodgeAmmoTrait, SwordConsecrationTrait
+矛 永恒之矛: 4 个 -> SpearBaseUpgradeTrait, SpearTeleportTrait, SpearWeaveTrait, SpearSpinTravel
+盾 混沌之盾: 4 个 -> ShieldBaseUpgradeTrait, ShieldRushBonusProjectileTrait, ShieldTwoShieldTrait, ShieldLoadAmmoTrait
+弓 索心弓: 4 个 -> BowBaseUpgradeTrait, BowMarkHomingTrait, BowLoadAmmoTrait, BowBondTrait
+拳 双子之拳: 4 个 -> FistBaseUpgradeTrait, FistVacuumTrait, FistWeaveTrait, FistDetonateTrait
+炮 狮鹫坚炮: 4 个 -> GunBaseUpgradeTrait, GunGrenadeSelfEmpowerTrait, GunManualReloadTrait, GunLoadedGrenadeTrait

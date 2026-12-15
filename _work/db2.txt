@@ -1,0 +1,24 @@
+SwordBaseUpgradeTrait                    未找到块开始
+SwordCriticalParryTrait                  未找到块开始
+DislodgeAmmoTrait                        未找到块开始
+SwordConsecrationTrait                   L42  -44  Costs=False Req=True 
+SpearBaseUpgradeTrait                    L42  -44  Costs=False Req=True 
+SpearTeleportTrait                       L42  -44  Costs=False Req=True 
+SpearWeaveTrait                          L42  -44  Costs=False Req=True 
+SpearSpinTravel                          未找到块开始
+ShieldBaseUpgradeTrait                   L187 -189  Costs=False Req=True 
+ShieldRushBonusProjectileTrait           L187 -189  Costs=False Req=True 
+ShieldTwoShieldTrait                     L187 -189  Costs=False Req=True 
+ShieldLoadAmmoTrait                      L232 -234  Costs=False Req=True 
+BowBaseUpgradeTrait                      L139 -141  Costs=False Req=True 
+BowMarkHomingTrait                       L139 -141  Costs=False Req=True 
+BowLoadAmmoTrait                         L139 -141  Costs=False Req=True 
+BowBondTrait                             L187 -189  Costs=False Req=True 
+FistBaseUpgradeTrait                     L232 -234  Costs=False Req=True 
+FistVacuumTrait                          L232 -234  Costs=False Req=True 
+FistWeaveTrait                           L232 -234  Costs=False Req=True 
+FistDetonateTrait                        L283 -285  Costs=False Req=True 
+GunBaseUpgradeTrait                      L91  -93  Costs=False Req=True 
+GunGrenadeSelfEmpowerTrait               L91  -93  Costs=False Req=True 
+GunManualReloadTrait                     L91  -93  Costs=False Req=True 
+GunLoadedGrenadeTrait                    L139 -141  Costs=False Req=True 

@@ -1,0 +1,9 @@
+token_ok
+
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+  MCP: hades-kb
+  MCP: onebot

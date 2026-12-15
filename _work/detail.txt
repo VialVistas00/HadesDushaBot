@@ -1,0 +1,30 @@
+﻿=== tool-calls 完整记录（433850751 最近的）===
+  13:02:49 RES  mcp__hades-kb__hades_search ok=True
+  13:03:01 CALL mcp__hades-kb__hades_entry
+        args: {"game":"hades1","id":"ZeusRevealsLuciferAspect01"}
+  13:03:01 RES  mcp__hades-kb__hades_entry ok=True
+  13:03:01 CALL mcp__hades-kb__hades_code
+        args: {"game":"hades1","identifier":"ZeusRevealsLuciferAspect01"}
+  13:03:01 RES  mcp__hades-kb__hades_code ok=True
+  13:03:33 CALL mcp__onebot__qq_get_prompt
+        args: {"key":"group:433850751","token":"***"}
+  13:03:33 RES  mcp__onebot__qq_get_prompt ok=True
+  13:03:33 CALL mcp__onebot__qq_mark_read
+        args: {"key":"group:433850751","token":"***","throughSeq":1}
+  13:03:33 RES  mcp__onebot__qq_mark_read ok=True
+  13:03:43 CALL mcp__onebot__qq_get_unread_messages
+        args: {"key":"group:433850751","token":"***","afterSeq":1}
+  13:03:43 RES  mcp__onebot__qq_get_unread_messages ok=True
+  13:04:32 RES  mcp__onebot__qq_send_message ok=True
+  13:04:37 CALL mcp__onebot__qq_wait_for_messages
+        args: {"key":"group:433850751","token":"***","timeoutMs":300000}
+
+=== qq-activity 里 433850751 的最近记录 ===
+[20:54:05] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氭杩庢柊浜?[20:54:06] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氭湁闂璇峰厛鐪嬬兢鏂囦欢
+[20:54:09] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氭湰缇や笉璁ㄨ浠讳綍淇敼銆佷綔寮娿€佺洍鐗?[20:54:12] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛歔鍥剧墖]
+[20:55:22] group:433850751 [reserved2] AI 鍐呴儴杈撳嚭锛氳繖涓ゆ潯鏄兢鍙嬪彂鐨勬杩庤鍜屻€屾湁闂鍏堢湅缇ゆ枃浠躲€嶏紝娌℃湁 @ 鎴戯紝涔熸病鏈夊悜鎴戞彁闂紝涓嶉渶瑕佹彃璇濄€傚凡鏍囪宸茶锛岀户缁綔姘淬€?[20:56:52] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氭湁bug鍟?[20:57:30] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛欯浣?璺タ娉曞舰鎬佹€庝箞瑙ｉ攣
+[20:58:55] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛欯浣?璺タ娉曞舰鎬佹€庝箞瑙ｉ攣
+[20:59:26] group:433850751 [reserved2] AI 鍐呴儴杈撳嚭锛氳矾瑗挎硶褰㈡€佹槸銆奌ades銆嬩竴浠ｃ€屼簹褰撲箣鐐€嶏紙Exagryph锛夌殑绗洓褰㈡€侊紝瑙ｉ攣鏉′欢锛氬惉杩囧畽鏂殑閭ｆ瀵硅瘽 ZeusRevealsLuciferAspect01銆傚畽鈥?[20:59:31] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氬潥鎸佷笉鎳堣繖涓€鍧?[21:00:56] group:433850751 [reserved2] AI 鍐呴儴杈撳嚭锛氳矾瑗挎硶褰㈡€佺殑瑙ｉ攣闂宸插洖绛斻€傝瀵熸湡闂寸兢鍙嬪彧鍙戜簡鍙ャ€屽潥鎸佷笉鎳堣繖涓€鍧椼€嶇殑鎰熸叏锛屾病鏈夌户缁彁闂紝涓嶉渶瑕佹垜鍙備笌銆傚凡鏍囪宸茶锛岀户缁綔姘达紝淇濇寔 @ 瑙﹀彂鍞ら啋銆?[21:02:21] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氳矾瑗挎硶褰㈡€佸氨鏄紛鏍煎凹鏂偖锛堢偖锛夌殑绗洓褰㈡€侊紝瑙ｉ攣闈犲畽鏂殑涓撳睘瀵硅瘽 ZeusRevealsLuciferAspect01鈥斺€斾粬浼氱粰浣犱竴娈靛敜閱掕锛屽鐫€鐐康鍑烘潵灏卞紑浜嗐€?[21:02:59] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛歔寮曠敤 琚綋锛歔鍥剧墖]]@琚綋 浣犳槸涓嶆槸琚櫄绌洪偅涓鏉€骞叉浜?[21:03:09] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氳繕鏄琚櫄绌哄共姝诲氨浼氳繖鏍?[21:03:14] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氭潨鑾庝笂閿欏彿
+[21:04:14] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛欯涓哄弻鏈堝拰鎬ㄦ仺瀹堢伒涓夊勾 璺タ娉曞舰鎬佹€庝箞瑙ｉ攣
+[21:04:25] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氳櫄绌烘墖鐨勬晥鏋?[21:04:32] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氳繖涓垰鎵嶇瓟杩囦竴娆★細璺タ娉曞舰鎬佸氨鏄紛鏍煎凹鏂偖锛堢偖锛夌殑绗洓褰㈡€侊紝瑙ｉ攣闈犲畽鏂殑涓撳睘瀵硅瘽 ZeusRevealsLuciferAspect01鈥斺€斾粬浼氱粰浣犱竴娈靛敜閱掕锛屽
+[21:04:32] group:433850751 [reserved2] 宸ュ叿缁熶竴鍙戦€侊細鎴愬姛 1/1 鏉?[21:04:34] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氫笉杩囧娲讳簡浜虹墿妯″瀷娌′簡

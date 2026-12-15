@@ -1,0 +1,3 @@
+[OK] D:\hades-kb\_work\gaps_report.md
+[OK] D:\hades-kb\_work\gaps_todo.json
+缺口合计 1 条（推脱0 / 质疑1 / 未命中0 / 库缺0）

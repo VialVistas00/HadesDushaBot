@@ -1,0 +1,346 @@
+============================================================
+测试 1：block 模式 —— 提取 AphroditeSecondaryTrait 完整块
+============================================================
+== TraitData.lua:7452  AphroditeSecondaryTrait ==
+
+
+	AphroditeSecondaryTrait =
+	{
+		InheritFrom = { "ShopTier1Trait" },
+		God = "Aphrodite",
+		Slot = "Secondary",
+		Icon = "Boon_Aphrodite_00",
+		AddOutgoingDamageModifiers =
+		{
+			ValidWeaponMultiplier =
+			{
+				BaseValue = 1.8,
+				SourceIsMultiplier = true,
+				IdenticalMultiplier =
+				{
+					Value = DuplicateMultiplier,
+				},
+			},
+			ValidWeapons = WeaponSets.HeroSecondaryWeapons,
+			ExtractValues =
+			{
+				{
+					Key = "ValidWeaponMultiplier",
+					ExtractAs = "TooltipDamage",
+					Format = "PercentDelta",
+				},
+			}
+		},
+		PropertyChanges =
+		{
+			{
+				WeaponNames = WeaponSets.HeroSecondaryWeapons,
+				EffectName = "ReduceDamageOutput",
+				EffectProperty = "Active",
+				ChangeValue = true,
+			},
+
+			{
+				WeaponName = "SwordParry",
+				ProjectileProperty = "DetonateGraphic",
+				ChangeValue = "RadialNovaSwordParry-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "SpearWeaponThrow",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "SpearThrowProjectile-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "SpearWeaponThrowReturn",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "SpearThrowProjectile-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponName = "SpearWeaponThrow",
+				ProjectileProperty = "StartFx",
+				ChangeValue = "AphroditeSpearThrowStartFx",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponName = "BowSplitShot",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "BowWeaponArrow-Aphrodite-SplitShot",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "BowSplitShot",
+				WeaponProperty = "MinChargeStartFx",
+				ChangeValue = "BowCharge-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponNames = { "ShieldThrow", },
+				ProjectileName = "ShieldThrow",
+				ProjectileProperty = "DetonateGraphic",
+				ChangeValue = "ShieldSwipe-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponNames = { "ShieldThrowDash" },
+				ProjectileName = "ShieldThrowDash",
+				ProjectileProperty = "DetonateGraphic",
+				ChangeValue = "ShieldSwipe-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponNames = { "ShieldThrow", "ShieldThrowDash" },
+				WeaponProperty = "ChargeStartFx",
+				ChangeValue = "Shield
+
+============================================================
+测试 2：extract 模式 —— 抽稀有度倍率
+============================================================
+TraitData.lua:7452  AphroditeSecondaryTrait
+路径 RarityLevels 抽取失败：路径断裂：找不到 RarityLevels
+
+块内容：
+
+	AphroditeSecondaryTrait =
+	{
+		InheritFrom = { "ShopTier1Trait" },
+		God = "Aphrodite",
+		Slot = "Secondary",
+		Icon = "Boon_Aphrodite_00",
+		AddOutgoingDamageModifiers =
+		{
+			ValidWeaponMultiplier =
+			{
+				BaseValue = 1.8,
+				SourceIsMultiplier = true,
+				IdenticalMultiplier =
+				{
+					Value = DuplicateMultiplier,
+				},
+			},
+			ValidWeapons = WeaponSets.HeroSecondaryWeapons,
+			ExtractValues =
+			{
+				{
+					Key = "ValidWeaponMultiplier",
+					ExtractAs = "TooltipDamage",
+					Format = "PercentDelta",
+				},
+			}
+		},
+		PropertyChanges =
+		{
+			{
+				WeaponNames = WeaponSets.HeroSecondaryWeapons,
+				EffectName = "ReduceDamageOutput",
+				EffectProperty = "Active",
+				ChangeValue = true,
+			},
+
+			{
+				WeaponName = "SwordParry",
+				ProjectileProperty = "DetonateGraphic",
+				ChangeValue = "RadialNovaSwordParry-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "SpearWeaponThrow",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "SpearThrowProjectile-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "SpearWeaponThrowReturn",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "SpearThrowProjectile-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponName = "SpearWeaponThrow",
+				ProjectileProperty = "StartFx",
+				ChangeValue = "AphroditeSpearThrowStartFx",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponName = "BowSplitShot",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "BowWeaponArrow-Aphrodite-SplitShot",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "BowSplitShot",
+				WeaponProperty = "MinChargeStartFx",
+				ChangeValue = "BowCharge-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponNames = { "ShieldThrow", },
+				ProjectileName = "ShieldThrow",
+				ProjectileProperty = "DetonateGraphic",
+				ChangeValu
+
+TraitData.lua:7452  AphroditeSecondaryTrait
+路径 RarityLevels.Rare 抽取失败：路径断裂：找不到 RarityLevels
+
+块内容：
+
+	AphroditeSecondaryTrait =
+	{
+		InheritFrom = { "ShopTier1Trait" },
+		God = "Aphrodite",
+		Slot = "Secondary",
+		Icon = "Boon_Aphrodite_00",
+		AddOutgoingDamageModifiers =
+		{
+			ValidWeaponMultiplier =
+			{
+				BaseValue = 1.8,
+				SourceIsMultiplier = true,
+				IdenticalMultiplier =
+				{
+					Value = DuplicateMultiplier,
+				},
+			},
+			ValidWeapons = WeaponSets.HeroSecondaryWeapons,
+			ExtractValues =
+			{
+				{
+					Key = "ValidWeaponMultiplier",
+					ExtractAs = "TooltipDamage",
+					Format = "PercentDelta",
+				},
+			}
+		},
+		PropertyChanges =
+		{
+			{
+				WeaponNames = WeaponSets.HeroSecondaryWeapons,
+				EffectName = "ReduceDamageOutput",
+				EffectProperty = "Active",
+				ChangeValue = true,
+			},
+
+			{
+				WeaponName = "SwordParry",
+				ProjectileProperty = "DetonateGraphic",
+				ChangeValue = "RadialNovaSwordParry-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "SpearWeaponThrow",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "SpearThrowProjectile-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "SpearWeaponThrowReturn",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "SpearThrowProjectile-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponName = "SpearWeaponThrow",
+				ProjectileProperty = "StartFx",
+				ChangeValue = "AphroditeSpearThrowStartFx",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+			{
+				WeaponName = "BowSplitShot",
+				ProjectileProperty = "Graphic",
+				ChangeValue = "BowWeaponArrow-Aphrodite-SplitShot",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponName = "BowSplitShot",
+				WeaponProperty = "MinChargeStartFx",
+				ChangeValue = "BowCharge-Aphrodite",
+				ChangeType = "Absolute",
+				ExcludeLinked = true,
+			},
+
+			{
+				WeaponNames = { "ShieldThrow", },
+				ProjectileName = "ShieldThrow",
+				ProjectileProperty = "DetonateGraphic",
+				ChangeValu
+
+============================================================
+测试 3：block 模式 —— 提取父表 ShopTier1Trait
+============================================================
+== TraitData.lua:14  ShopTier1Trait ==
+
+	ShopTier1Trait =
+	{
+		Cost = 30,
+		RarityLevels =
+		{
+			Common =
+			{
+				MinMultiplier = 1.0,
+				MaxMultiplier = 1.0,
+			},
+			Rare =
+			{
+				MinMultiplier = 1.3,
+				MaxMultiplier = 1.5,
+			},
+			Epic =
+			{
+				MinMultiplier = 1.8,
+				MaxMultiplier = 2.0,
+			},
+			Heroic =
+			{
+				MinMultiplier = 2.3,
+				MaxMultiplier = 2.5,
+			},
+		}
+	}
+
+============================================================
+测试 4：find 模式 —— 搜 ValidWeaponMultiplier
+============================================================
+在 hades1/Scripts 找到 102 处（显示前 3 处）
+
+── Combat.lua:442 ──
+     439| 				if modifierData.ZeroRangedWeaponAmmoMultiplier and RunWeaponMethod({ Id = victim.ObjectId, Weapon = "RangedWeapon", Method = "GetAmmo" }) == 0 then
+     440| 					addDamageMultiplier( modifierData, modifierData.ZeroRangedWeaponAmmoMultiplier)
+     441| 				end
+>>   442| 				if modifierData.ValidWeaponMultiplier then
+     443| 					addDamageMultiplier( modifierData, modifierData.ValidWeaponMultiplier)
+     444| 				end
+     445| 				if modifierData.ProjectileDeflectedMultiplier and triggerArgs.ProjectileDeflected then
+

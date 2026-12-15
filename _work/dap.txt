@@ -1,0 +1,109 @@
+=== 先看 L8100-8200 ===
+  8100: 				BaseProperty = "Duration",
+  8101: 			},
+  8102: 			{
+  8103: 				ExtractAs = "TooltipWeakPower",
+  8104: 				SkipAutoExtract = true,
+  8105: 				External = true,
+  8106: 				BaseType = "Effect",
+  8107: 				WeaponName = "SwordWeapon",
+  8108: 				BaseName = "ReduceDamageOutput",
+  8109: 				BaseProperty = "Modifier",
+  8110: 				Format = "NegativePercentDelta"
+  8111: 			}
+  8112: 		}
+  8113: 	},
+  8114: 
+  8115: 	AphroditeSecondaryTrait =
+  8116: 	{
+  8117: 		InheritFrom = { "ShopTier1Trait" },
+  8118: 		God = "Aphrodite",
+  8119: 		Slot = "Secondary",
+  8120: 		Icon = "Boon_Aphrodite_00",
+  8121: 		AddOutgoingDamageModifiers =
+  8122: 		{
+  8123: 			ValidWeaponMultiplier =
+  8124: 			{
+  8125: 				BaseValue = 1.8,
+  8126: 				SourceIsMultiplier = true,
+  8127: 				IdenticalMultiplier =
+  8128: 				{
+  8129: 					Value = DuplicateMultiplier,
+  8130: 				},
+  8131: 			},
+  8132: 			ValidWeapons = WeaponSets.HeroSecondaryWeapons,
+  8133: 			ExtractValues =
+  8134: 			{
+  8135: 				{
+  8136: 					Key = "ValidWeaponMultiplier",
+  8137: 					ExtractAs = "TooltipDamage",
+  8138: 					Format = "PercentDelta",
+  8139: 				},
+  8140: 			}
+  8141: 		},
+  8142: 		PropertyChanges =
+  8143: 		{
+  8144: 			{
+  8145: 				WeaponNames = WeaponSets.HeroSecondaryWeapons,
+  8146: 				EffectName = "ReduceDamageOutput",
+  8147: 				EffectProperty = "Active",
+  8148: 				ChangeValue = true,
+  8149: 			},
+  8150: 
+  8151: 			{
+  8152: 				WeaponName = "SwordParry",
+  8153: 				ProjectileProperty = "DetonateGraphic",
+  8154: 				ChangeValue = "RadialNovaSwordParry-Aphrodite",
+  8155: 				ChangeType = "Absolute",
+  8156: 				ExcludeLinked = true,
+  8157: 			},
+  8158: 
+  8159: 			{
+  8160: 				WeaponName = "SpearWeaponThrow",
+  8161: 				ProjectileProperty = "Graphic",
+  8162: 				ChangeValue = "SpearThrowProjectile-Aphrodite",
+  8163: 				ChangeType = "Absolute",
+  8164: 				ExcludeLinked = true,
+  8165: 			},
+  8166: 
+  8167: 			{
+  8168: 				WeaponName = "SpearWeaponThrowReturn",
+  8169: 				ProjectileProperty = "Graphic",
+  8170: 				ChangeValue = "SpearThrowProjectile-Aphrodite",
+  8171: 				ChangeType = "Absolute",
+  8172: 				ExcludeLinked = true,
+  8173: 			},
+  8174: 			{
+  8175: 				WeaponName = "SpearWeaponThrow",
+  8176: 				ProjectileProperty = "StartFx",
+  8177: 				ChangeValue = "AphroditeSpearThrowStartFx",
+  8178: 				ChangeType = "Absolute",
+  8179: 				ExcludeLinked = true,
+  8180: 			},
+  8181: 			{
+  8182: 				WeaponName = "BowSplitShot",
+  8183: 				ProjectileProperty = "Graphic",
+  8184: 				ChangeValue = "BowWeaponArrow-Aphrodite-SplitShot",
+  8185: 				ChangeType = "Absolute",
+  8186: 				ExcludeLinked = true,
+  8187: 			},
+  8188: 
+  8189: 			{
+  8190: 				WeaponName = "BowSplitShot",
+  8191: 				WeaponProperty = "MinChargeStartFx",
+  8192: 				ChangeValue = "BowCharge-Aphrodite",
+  8193: 				ChangeType = "Absolute",
+  8194: 				ExcludeLinked = true,
+  8195: 			},
+  8196: 
+  8197: 			{
+  8198: 				WeaponNames = { "ShieldThrow", },
+  8199: 				ProjectileName = "ShieldThrow",
+  8200: 				ProjectileProperty = "DetonateGraphic",
+  8201: 				ChangeValue = "ShieldSwipe-Aphrodite",
+
+
+=== AphroditeSecondaryTrait 定义在哪 ===
+  位置: L8115 - L8115
+
+  8115: 	AphroditeSecondaryTrait =

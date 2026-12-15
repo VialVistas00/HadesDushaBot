@@ -1,0 +1,40 @@
+=== 1. 工具调用统计（清空后至今）===
+  mcp__hades-kb__hades_code: 10
+  mcp__hades-kb__hades_entry: 5
+  mcp__hades-kb__hades_recipe: 3
+  mcp__hades-kb__hades_search: 29
+  mcp__onebot__qq_get_message_detail: 1
+  mcp__onebot__qq_get_unread_messages: 4
+  mcp__onebot__qq_mark_read: 18
+  mcp__onebot__qq_send_message: 1
+  mcp__onebot__qq_wait_for_messages: 20
+
+=== 2. 日志里含「查不到/没有/不确定」的回答 ===
+  (无)
+
+=== 3. bridge 日志最近 25 行 ===
+17:08:18 [bridge] ⚠️ preset "qq-chat" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+17:08:18 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+17:08:18 [bridge] 黑话学习会话创建失败 (group:433850751): 黑话学习缺少已验证的安全 preset，拒绝创建或复用会话
+17:09:23 [bridge] ⚠️ preset "qq-chat" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+17:09:23 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+17:09:23 [bridge] 黑话学习会话创建失败 (group:958971920): 黑话学习缺少已验证的安全 preset，拒绝创建或复用会话
+17:15:09 [bridge] 忽略未授权会话 group:706654835（当前模式 reserved2，来自 1319348260）
+17:15:12 [bridge] 忽略未授权会话 group:706654835（当前模式 reserved2，来自 1319348260）
+17:15:45 [bridge] 忽略未授权会话 group:706654835（当前模式 reserved2，来自 2578489326）
+17:17:11 [bridge] ⚠️ preset "qq-chat" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+17:17:11 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+17:17:11 [bridge] 黑话学习会话创建失败 (group:433850751): 黑话学习缺少已验证的安全 preset，拒绝创建或复用会话
+17:17:48 [bridge] ⚠️ preset "qq-chat" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+17:17:48 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+17:17:48 [bridge] 黑话学习会话创建失败 (group:958971920): 黑话学习缺少已验证的安全 preset，拒绝创建或复用会话
+17:20:22 [bridge] 忽略未授权会话 group:706654835（当前模式 reserved2，来自 2040587949）
+17:21:53 [bridge] 忽略未授权会话 group:706654835（当前模式 reserved2，来自 2040587949）
+17:21:53 [bridge] 忽略未授权会话 group:706654835（当前模式 reserved2，来自 2040587949）
+17:21:53 [bridge] 忽略未授权会话 group:706654835（当前模式 reserved2，来自 2040587949）
+17:22:39 [bridge] ⚠️ preset "qq-chat" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+17:22:39 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+17:22:39 [bridge] 黑话学习会话创建失败 (group:433850751): 黑话学习缺少已验证的安全 preset，拒绝创建或复用会话
+17:22:52 [bridge] ⚠️ preset "qq-chat" 不在 DSH 可用清单（standard, ptc, minimal, cordis, hades-qa）中
+17:22:52 [bridge] ⛔ 群聊/仿真会话缺少 preset "qq-chat"，拒绝回退到 DSH 默认 preset（会把本地工具暴露给 QQ 群）；请运行 node scripts/setup-dsh.mjs 并重启 DSH
+17:22:52 [bridge] 黑话学习会话创建失败 (group:958971920): 黑话学习缺少已验证的安全 preset，拒绝创建或复用会话

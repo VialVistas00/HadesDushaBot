@@ -1,0 +1,241 @@
+=== 完整 4 档的祝福: 52 / 56 ===
+
+=== 倍率组合（完整 4 档，按出现次数）===
+
+【13 个】
+   Common   x1.00
+   Rare     x2.00
+   Epic     x3.00
+   Heroic   x4.00
+   WeaponEnchantmentTrait, HermesSecondaryTrait, TempSwordUpgrade, TempSwordUpgrade2, ShieldLoadAmmoTrait, ShieldBounceEmpowerTrait
+
+【9 个】
+   Common   x1.00
+   Rare     x1.50
+   Epic     x2.00
+   Heroic   x2.50
+   PerfectDashBoltTrait, ZeusRushTrait, DionysusRushTrait, SpeedDamageTrait, LowHealthDefenseTrait, FistBaseUpgradeTrait
+
+【4 个】
+   Common   x1.00
+   Rare     x1.25
+   Epic     x1.50
+   Heroic   x1.75
+   SwordCriticalParryTrait, SwordConsecrationTrait, GunLoadedGrenadeTrait, BowBondTrait
+
+【2 个】
+   Common   x1.00
+   Rare     x1.25
+   Epic     x1.50
+   Heroic   x2.30~2.50
+   GiftHealthTrait, DionysusWeaponTrait
+
+【2 个】
+   Common   x0.70
+   Rare     x0.60
+   Epic     x0.50
+   Heroic   x2.30~2.50
+   HermesPlannedRushTrait, HermesPlannedRushTrait2
+
+【2 个】
+   Common   x1.00
+   Rare     x1.75
+   Epic     x2.50
+   Heroic   x3.25
+   ShieldTwoShieldTrait, FistDetonateTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.30~1.50
+   Epic     x1.80~2.00
+   Heroic   x2.30~2.50
+   ShopTier1Trait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.30~1.50
+   Epic     x2.00~2.50
+   Heroic   x2.50~2.70
+   ShopTier2Trait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.50
+   Epic     x2.00
+   Heroic   x2.50~2.70
+   MarkedDropGoldTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x2.75
+   Epic     x2.75
+   Heroic   x2.30~2.50
+   AmmoReloadTrait
+
+【1 个】
+   Common   x2.00
+   Rare     x3.00
+   Epic     x4.00
+   Heroic   x2.30~2.50
+   AmmoReclaimTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.50
+   Epic     x2.00
+   Heroic   x2.30~2.50
+   CritBonusTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.30~1.50
+   Epic     x2.00~2.20
+   Heroic   x2.50
+   DionysusSlowTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.20
+   Epic     x1.40
+   Heroic   x2.30~2.50
+   DionysusSecondaryTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.34
+   Epic     x1.67
+   Heroic   x2.30~2.50
+   DoorHealTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x0.75
+   Epic     x0.50
+   Heroic   x0.25
+   RapidCastTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.08
+   Epic     x1.17
+   Heroic   x1.25
+   MoveSpeedTrait
+
+【1 个】
+   Common   x0.30
+   Rare     x0.40
+   Epic     x0.50
+   Heroic   x0.60
+   RushRallyTrait
+
+【1 个】
+   Common   x1.28
+   Rare     x1.14
+   Epic     x1.00
+   Heroic   x0.86
+   HermesWeaponTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x3.00
+   Epic     x2.00
+   Heroic   x1.00
+   RegeneratingSuperTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.30
+   Epic     x1.60
+   Heroic   x1.90
+   ChamberGoldTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x0.65
+   Epic     x0.60
+   Heroic   x0.55
+   SpearSpinTravel
+
+【1 个】
+   Common   x1.00
+   Rare     x2.00
+   Epic     x3.00
+   Heroic   x2.30~2.50
+   ChainCurseTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.20
+   Epic     x1.40
+   Heroic   x1.60
+   SwordAmmoWaveTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x4.00
+   Epic     x3.00
+   Heroic   x2.00
+   BowMarkHomingTrait
+
+【1 个】
+   Common   x1.00
+   Rare     x1.66
+   Epic     x2.33
+   Heroic   x2.66
+   BowLoadAmmoTrait
+
+
+=== 主流档位的实际倍率范围 ===
+
+Rare 档（共 52 个祝福）:
+   x0.40  → 1 个祝福
+   x0.60  → 2 个祝福
+   x0.65  → 1 个祝福
+   x0.75  → 1 个祝福
+   x1.08  → 1 个祝福
+   x1.14  → 1 个祝福
+   x1.20  → 2 个祝福
+   x1.25  → 6 个祝福
+   x1.30  → 4 个祝福
+   x1.34  → 1 个祝福
+   x1.50  → 11 个祝福
+   x1.66  → 1 个祝福
+   x1.75  → 2 个祝福
+   x2.00  → 14 个祝福
+   x2.75  → 1 个祝福
+   x3.00  → 2 个祝福
+   x4.00  → 1 个祝福
+
+Epic 档（共 52 个祝福）:
+   x0.50  → 4 个祝福
+   x0.60  → 1 个祝福
+   x1.00  → 1 个祝福
+   x1.17  → 1 个祝福
+   x1.40  → 2 个祝福
+   x1.50  → 6 个祝福
+   x1.60  → 1 个祝福
+   x1.67  → 1 个祝福
+   x1.80  → 1 个祝福
+   x2.00  → 14 个祝福
+   x2.33  → 1 个祝福
+   x2.50  → 2 个祝福
+   x2.75  → 1 个祝福
+   x3.00  → 15 个祝福
+   x4.00  → 1 个祝福
+
+Heroic 档（共 52 个祝福）:
+   x0.25  → 1 个祝福
+   x0.55  → 1 个祝福
+   x0.60  → 1 个祝福
+   x0.86  → 1 个祝福
+   x1.00  → 1 个祝福
+   x1.25  → 1 个祝福
+   x1.60  → 1 个祝福
+   x1.75  → 4 个祝福
+   x1.90  → 1 个祝福
+   x2.00  → 1 个祝福
+   x2.30  → 11 个祝福
+   x2.50  → 12 个祝福
+   x2.66  → 1 个祝福
+   x3.25  → 2 个祝福
+   x4.00  → 13 个祝福

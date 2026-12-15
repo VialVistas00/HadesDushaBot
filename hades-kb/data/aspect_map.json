@@ -1,0 +1,85 @@
+{
+  "_readme": "六把武器 × 四形态的权威映射。来源：WeaponUpgradeData.lua 的数组顺序 + HelpText.zh-CN.sjson 的 DisplayName。已剔除被注释的废弃 TraitName（如 SwordAmmoWaveTrait）。",
+  "entries": [
+    {
+      "id": "aspect_map_all",
+      "title": "《Hades》六把武器的形态编号对照（剑/矛/盾/弓/拳/炮 1~4）",
+      "kind": "武器形态",
+      "game": "hades1",
+      "aliases": [
+        "形态编号",
+        "形态对照表",
+        "武器形态大全",
+        "剑2是什么",
+        "矛3是什么",
+        "盾2是什么",
+        "盾3是什么",
+        "弓2是什么",
+        "拳3是什么",
+        "炮2是什么",
+        "第几形态是什么",
+        "形态顺序",
+        "武器形态有哪些",
+        "形态一览",
+        "各武器形态",
+        "所有武器形态"
+      ],
+      "answer": "六把武器各有 4 个形态，编号顺序以 WeaponUpgradeData.lua 的数组顺序为准。\n\n【冥界之刃】\n  剑1 = 扎格列欧斯形态\n  剑2 = 涅墨西斯形态\n  剑3 = 波塞冬形态\n  剑4 = 亚瑟形态\n\n【永恒之矛】\n  矛1 = 扎格列欧斯形态\n  矛2 = 阿喀琉斯形态\n  矛3 = 哈迪斯形态\n  矛4 = 关羽形态\n\n【混沌之盾】\n  盾1 = 扎格列欧斯形态\n  盾2 = 卡俄斯形态\n  盾3 = 宙斯形态\n  盾4 = 贝奥武夫形态\n\n【索心弓】\n  弓1 = 扎格列欧斯形态\n  弓2 = 喀戎形态\n  弓3 = 赫拉形态\n  弓4 = 罗摩形态\n\n【双子之拳】\n  拳1 = 扎格列欧斯形态\n  拳2 = 塔罗斯形态\n  拳3 = 得墨忒尔形态\n  拳4 = 吉尔伽美什形态\n\n【狮鹫坚炮】\n  炮1 = 扎格列欧斯形态\n  炮2 = 厄里斯形态\n  炮3 = 赫斯提亚形态\n  炮4 = 路西法形态\n\n【易混提示】\n· 盾2 是「卡俄斯形态」，盾3 是「宙斯形态」—— 这两个最容易记反\n· 剑2 的正式名是涅墨西斯形态；源码里有个被注释掉的旧名 SwordAmmoWaveTrait 是废弃的\n· 每把武器的形态1 都是「扎格列欧斯形态」，即该武器的基础形态",
+      "source": "Scripts/WeaponUpgradeData.lua（六把武器的数组顺序，注意剔除 -- 注释掉的 TraitName）；Game/Text/zh-CN/HelpText.zh-CN.sjson（各 Trait 的 DisplayName）"
+    },
+    {
+      "id": "aspect_shield2",
+      "title": "盾2 = 混沌之盾第二形态「卡俄斯形态」",
+      "kind": "武器形态",
+      "game": "hades1",
+      "aliases": [
+        "盾2",
+        "盾二",
+        "盾2是什么",
+        "盾的第二个形态",
+        "第二个盾形态",
+        "盾第二个形态",
+        "第2个盾形态",
+        "盾的2形态",
+        "混沌之盾2",
+        "混沌之盾第二形态",
+        "混沌之盾第2形态",
+        "卡俄斯形态",
+        "Chaos形态",
+        "Aspect of Chaos",
+        "盾2怎么解锁",
+        "盾2效果",
+        "ShieldRushBonusProjectileTrait"
+      ],
+      "answer": "【盾2 = 混沌之盾第二形态「卡俄斯形态」】\n\n英文：Aspect of Chaos\nTraitName：ShieldRushBonusProjectileTrait\n\n【效果】\n使用「奔牛冲撞」（Tackle）技能后，你的下一个「特殊攻击」会投射多个盾牌。\n简单说就是冲撞之后接特殊，盾牌会连发。\n\n【解锁方式：普通形态，直接买】\n不需要任何对话前置 —— 直接在武器形态界面（冥府大厅的武器架）用泰坦之血解锁。\n每级花费：1、2、3、4、5\n注意：形态1 要先投过至少 1 级泰坦之血，后面的形态才会出现在列表里。\n\n【为什么叫卡俄斯】\n卡俄斯是原初之神，盾的第二个形态以他命名。\n\n【容易搞混的地方】\n盾2 是卡俄斯形态，盾3 是宙斯形态。\n而上锁条件是卡俄斯揭示贝奥武夫形态（盾4），两者不是一回事。",
+      "source": "Scripts/WeaponUpgradeData.lua:208-217（ShieldWeapon 第 2 项，TraitName = ShieldRushBonusProjectileTrait，Costs = {1,2,3,4,5}，Image = Codex_Portrait_ShieldAlt01）；Game/Text/zh-CN/HelpText.zh-CN.sjson:2973（DisplayName = 卡俄斯形态）；HelpText.zh-CN.sjson:3966（Tackle = 奔牛冲撞）"
+    },
+    {
+      "id": "aspect_shield3",
+      "title": "盾3 = 混沌之盾第三形态「宙斯形态」",
+      "kind": "武器形态",
+      "game": "hades1",
+      "aliases": [
+        "盾3",
+        "盾三",
+        "盾3是什么",
+        "盾的第三个形态",
+        "第三个盾形态",
+        "盾第三个形态",
+        "第3个盾形态",
+        "盾的3形态",
+        "混沌之盾3",
+        "混沌之盾第三形态",
+        "混沌之盾第3形态",
+        "宙斯形态",
+        "Zeus形态",
+        "Aspect of Zeus",
+        "盾3怎么解锁",
+        "盾3效果",
+        "ShieldTwoShieldTrait"
+      ],
+      "answer": "【盾3 = 混沌之盾第三形态「宙斯形态」】\n\n英文：Aspect of Zeus\nTraitName：ShieldTwoShieldTrait\n\n【效果】\n「特殊攻击」替换成招式「风暴之盾」（ZeusAspect）：\n风暴之盾会频繁对周围造成伤害，收到指令后返回；返回之前普通攻击不会被禁用。\n\n【解锁方式：普通形态，直接买】\n不需要任何对话前置 —— 直接在武器形态界面（冥府大厅的武器架）用泰坦之血解锁。\n每级花费：2、2、3、4、5\n注意：形态1 要先投过至少 1 级泰坦之血，后面的形态才会出现在列表里。\n\n【容易搞混的地方】\n盾2 是卡俄斯形态，盾3 是宙斯形态。\n这两个最容易记反 —— 记法：\n· 卡俄斯是「原初」，对应早一档的盾2\n· 宙斯是「天空之王」，对应盾3",
+      "source": "Scripts/WeaponUpgradeData.lua:218-227（ShieldWeapon 第 3 项，TraitName = ShieldTwoShieldTrait，Costs = {2,2,3,4,5}，Image = Codex_Portrait_ShieldAlt02）；Game/Text/zh-CN/HelpText.zh-CN.sjson:2958（DisplayName = 宙斯形态）；HelpText.zh-CN.sjson:4108（ZeusAspect = 风暴之盾）"
+    }
+  ]
+}

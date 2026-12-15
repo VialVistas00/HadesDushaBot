@@ -1,0 +1,5 @@
+removed rarity_correct.json
+[OK] �ϲ� 9 �������ļ�
+  �������Ŀ 76 ��
+  hades1: +45 ������ 236 ��
+  hades2: +31 ������ 557 ��

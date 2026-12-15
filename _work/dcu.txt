@@ -1,0 +1,18 @@
+=== CanUpgradeWeapon 定义 ===
+  409: function CanUpgradeWeaponUpgrade( weaponName, itemIndex )
+  410: 
+  411: 	if IsBuyWeaponUpgradeDisabled( weaponName, itemIndex ) or IsUpgradeWeaponUpgradeDisabled( weaponName, itemIndex ) then
+  412: 		return false
+  413: 	end
+
+=== 形态是否解锁的判定 ===
+  L150: if itemData.MaxedTraitDescription and IsWeaponUpgradeUnlocked( weaponName, itemIndex ) and not CanUpgradeWeaponUpgrade( weaponName, itemInde
+  L242: if not IsWeaponUpgradeUnlocked( weaponName, itemIndex ) then
+  L253: if IsWeaponUpgradeUnlocked( weaponName, itemIndex ) then
+  L441: function IsWeaponUpgradeUnlocked( weaponName, index )
+  L494: if IsWeaponUpgradeUnlocked( weaponName, index ) and not WeaponUpgradeData[weaponName][index].StartsUnlocked then
+  L635: if IsWeaponUpgradeUnlocked( weaponName, itemIndex ) then
+  L645: elseif not IsWeaponUpgradeUnlocked(weaponName, itemIndex) and HasResource( "SuperLockKeys", GetNextWeaponUpgradeKeyCost( weaponName, itemInd
+  L679: if not IsWeaponUpgradeUnlocked( weaponName, itemIndex ) and CheckCountInWindow( "TriedUnlock", 1.0, 3 ) then
+  L860: if IsWeaponUpgradeUnlocked( weaponName, itemIndex ) then
+  L944: if itemData.MaxedTraitDescription and IsWeaponUpgradeUnlocked( weaponName, itemIndex ) and not CanUpgradeWeaponUpgrade( weaponName, itemInde

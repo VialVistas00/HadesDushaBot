@@ -1,0 +1,16 @@
+﻿consoleToken_len = 48
+
+=== 检查两个群的会话策略是否一致 ===
+  socialV2.agentPreset = hades-qa
+  agentPreset = hades-qa
+  state.json 不存在
+  bridge.lock
+  bridge.log
+  console-token
+  delivery-cursors.json
+  mode.json
+  qq-activity.log
+  sessions.json
+  social-v2.json
+  token-usage.jsonl
+  tool-calls.jsonl

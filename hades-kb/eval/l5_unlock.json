@@ -1,0 +1,1208 @@
+{
+ "count": 40,
+ "cases": [
+  {
+   "id": "L5-001",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "路西法形态需要什么条件",
+   "expected": {
+    "must_contain_any": [
+     "ZeusRevealsLuciferAspect01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「ZeusRevealsLuciferAspect01」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 135-148 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-002",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "暗夜之母画像怎么解锁",
+   "expected": {
+    "must_contain_any": [
+     "InPartnerConversation",
+     "HadesAboutOlympianReunionQuest01A"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ RequiredFalseTextLinesThisRoom: HadesAboutOlympianReunionQuest01A ▸ RequiredSourceValueFalse: InPartnerConversation"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 2336-2377 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-003",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "敌手之誓怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "已见到提西福涅",
+     "已见到阿勒克图"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「已见到阿勒克图」    · 「已见到提西福涅」"
+   },
+   "sources": [
+    "Scripts/MetaUpgradeData.lua: 第 787-803 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-004",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "赫菲斯托斯怎么解锁",
+   "expected": {
+    "must_contain_any": [
+     "HephaestusGift07"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要对话记录「HephaestusGift07」（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/KeepsakeData.lua: 第 648-669 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-005",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "喀耳刻形态怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "暗夜形态"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要世界升级「暗夜形态」    · 满足其中任意：弗利诺斯 / 拉奇 / 图拉 / 赫库芭 / 加莉"
+   },
+   "sources": [
+    "Scripts/WeaponShopData.lua: 第 191-231 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-006",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "祝福洞悉怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "HermesGift01",
+     "PoseidonGift01",
+     "HephaestusGift01",
+     "ChaosGift01",
+     "AphroditeGift01",
+     "HeraGift01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要TextLinesRecord    · ZeusGift01 / HeraGift01 / PoseidonGift01 / ApolloGift01 / DemeterGift01 / AphroditeGift01 / HephaestusGift01 / HestiaGift01 / HermesGift01 / ChaosGift01"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 796-831 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-007",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "扎格列欧斯形态怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "扎格列欧斯形态"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要在武器形态界面先投入升级「扎格列欧斯形态」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 58-62 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-008",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "中等规模掠夺需要什么条件",
+   "expected": {
+    "must_contain_any": [],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须已在承包商处购买    · 小规模掠夺    · 信物展柜    · 塔耳塔罗斯泉水房间    · 水仙花平原泉水房间    · 至福乐土泉水房间"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 366-382 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-009",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "卡戎怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "CharonGift08"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要对话记录「CharonGift08」（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/KeepsakeData.lua: 第 57-78 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-010",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "命定干预怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "命定干预"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要WorldUpgradesAdded「命定干预」（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 153-225 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-011",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "扎格列欧斯形态的解锁条件",
+   "expected": {
+    "must_contain_any": [
+     "扎格列欧斯形态"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要在武器形态界面先投入升级「扎格列欧斯形态」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 156-160 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-012",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "低级储钱罐的解锁条件",
+   "expected": {
+    "must_contain_any": [],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须已在承包商处购买    · 塔耳塔罗斯泉水房间"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 401-411 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-013",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "赫尔墨斯怎么解锁",
+   "expected": {
+    "must_contain_any": [
+     "HermesGift08B",
+     "HermesGift08",
+     "HermesAboutPlume02"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 下列对话听过任意一条即可    · 「HermesGift08」    · 「HermesGift08B」 ▸ 必须听过这些对话    · 「HermesAboutPlume02」"
+   },
+   "sources": [
+    "Scripts/GiftData.lua: 第 446-458 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-014",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "翻修温泉怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "招来毁灭"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要WorldUpgradesAdded「招来毁灭」（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 3488-3542 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-015",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "扎格列欧斯形态需要什么条件",
+   "expected": {
+    "must_contain_any": [
+     "扎格列欧斯形态"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要在武器形态界面先投入升级「扎格列欧斯形态」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 12-16 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-016",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "公主肖像画怎么解锁",
+   "expected": {
+    "must_contain_any": [
+     "InPartnerConversation",
+     "HadesAboutOlympianReunionQuest01A"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ RequiredFalseTextLinesThisRoom: HadesAboutOlympianReunionQuest01A ▸ RequiredSourceValueFalse: InPartnerConversation"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 2379-2419 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-017",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "阿波罗怎么解锁",
+   "expected": {
+    "must_contain_any": [
+     "ApolloGift07"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要对话记录「ApolloGift07」（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/KeepsakeData.lua: 第 582-603 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-018",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "暗夜形态怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "HecateBossGrantsWeaponUpgradeSystem01",
+     "HecateGrantsWeaponUpgradeSystem01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要TextLinesRecord    · 满足其中任意：HecateBossGrantsWeaponUpgradeSystem01 / HecateGrantsWeaponUpgradeSystem01"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 1100-1135 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-019",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "亚瑟形态怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "ZagreusHome_2027",
+     "AchillesAboutAchillesAspect01",
+     "AchillesRevealsGuanYuAspect01",
+     "NyxRevealsArthurAspect01",
+     "PersephoneMeeting09",
+     "AchillesAboutChironAspect01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「NyxRevealsArthurAspect01」    · 「NyxRevealsArthurAspect01」本身的前置条件     ▸ 剧情标记必须【未触发】        · 处于回忆场景     ▸ 必须听过这些对话        · 「AchillesRevealsGuanYuAspect01」        · 「AchillesRevealsGuanYuAspect01」本身的前置条件         ▸ 必须已在承包商处购买            · 委托日志（承包商 · Fated List of Minor Prophecies）    "
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 38-51 行",
+    "Scripts/NPCData.lua: 第 13066 行（NyxRevealsArthurAspect01）"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-020",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "复仇女神画像怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "HadesAboutOlympianReunionQuest01A",
+     "A_Boss02",
+     "InPartnerConversation",
+     "A_Boss03"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须已经去过    · A_Boss01    · A_Boss02    · A_Boss03 ▸ RequiredFalseTextLinesThisRoom: HadesAboutOlympianReunionQuest01A ▸ RequiredSourceValueFalse: InPartnerConversation"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 2292-2334 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-021",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "赫卡忒怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "HecateBathHouseEpilogue01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要对话记录「HecateBathHouseEpilogue01」（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/KeepsakeData.lua: 第 149-170 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-022",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "大梦再醒怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "MedeaGrantsHypnosSpell01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要对话记录「MedeaGrantsHypnosSpell01」（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 3250-3293 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-023",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "贝奥武夫形态需要什么条件",
+   "expected": {
+    "must_contain_any": [
+     "ChaosRevealsBeowulfAspect01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「ChaosRevealsBeowulfAspect01」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 228-242 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-024",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "至福乐土荣誉石窟怎么解锁",
+   "expected": {
+    "must_contain_any": [
+     "C_Intro"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须已经去过    · C_Intro ▸ 必须已在承包商处购买    · 塔耳塔罗斯泉水房间"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 339-352 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-025",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "宙斯怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "ZeusAboutRumors01",
+     "ZeusGift07"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「ZeusGift07」 ▸ 必须听过这些对话    · 「ZeusAboutRumors01」"
+   },
+   "sources": [
+    "Scripts/GiftData.lua: 第 342-353 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-026",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "元素卜筮怎么才能拿到",
+   "expected": {
+    "must_contain_any": [],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要MetaUpgradeLimitLevel（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 759-795 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-027",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "扎格列欧斯形态怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "扎格列欧斯形态"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要在武器形态界面先投入升级「扎格列欧斯形态」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 109-113 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-028",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "冥器主题背景怎么解锁",
+   "expected": {
+    "must_contain_any": [
+     "InPartnerConversation",
+     "HadesAboutOlympianReunionQuest01A"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须已在承包商处购买    · 至暗渴望    · 丰功伟绩    · 璀璨宝石    · 极致黑暗    · 命运钥匙    · 陈年蜜露 ▸ RequiredFalseTextLinesThisRoom: HadesAboutOlympianReunionQuest01A ▸ RequiredSourceValueFalse: InPartnerConversation"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 1233-1292 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-029",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "杜莎怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "DusaGift05_Alt",
+     "DusaLoungeRenovationQuest02",
+     "DusaLoungeRenovationQuest03",
+     "与圣殿承包商合作，翻新休息室。",
+     "Cosmetic_LoungeRugC",
+     "PersephoneMeeting08"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「BecameCloseWithDusa01」    · 「BecameCloseWithDusa01」本身的前置条件     ▸ 必须听过这些对话        · 「DusaGift10」        · 「DusaGift10」本身的前置条件         ▸ 必须听过这些对话            · 「DusaGift09」     ▸ 上轮必须【还没看过】        · DusaGift10        · DusaAboutGorgons03        · DusaAboutGorgons03Aftermath01     ▸ 本轮必"
+   },
+   "sources": [
+    "Scripts/GiftData.lua: 第 261-275 行",
+    "Scripts/NPCData.lua: 第 25270 行（BecameCloseWithDusa01）"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-030",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "月之结界怎么获得",
+   "expected": {
+    "must_contain_any": [],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要WorldUpgrades    · 结界护体"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 2137-2175 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-031",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "扎格列欧斯形态怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "扎格列欧斯形态"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要在武器形态界面先投入升级「扎格列欧斯形态」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 203-207 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-032",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "漂亮的躺椅怎么解锁",
+   "expected": {
+    "must_contain_any": [
+     "InPartnerConversation",
+     "HadesAboutOlympianReunionQuest01A"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ RequiredFalseTextLinesThisRoom: HadesAboutOlympianReunionQuest01A ▸ RequiredSourceValueFalse: InPartnerConversation"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 5658-5693 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-033",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "倪克斯怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "NyxChaosReunionQuestComplete",
+     "设法让倪克斯与卡俄斯重聚",
+     "NyxGift08",
+     "NyxGift07",
+     "NyxGift09",
+     "ChaosAboutNyx06"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「NyxGift09」    · 「NyxGift09」本身的前置条件     ▸ 必须听过这些对话        · 「NyxGift08」        · 「NyxGift08」本身的前置条件         ▸ 必须听过这些对话            · 「NyxGift07」 ▸ 必须听过这些对话    · 「NyxChaosReunionQuestComplete」    · 「NyxChaosReunionQuestComplete」本身的前置条件     ▸ 必须听过这些对话        · 「ChaosAboutNyx06」        ·"
+   },
+   "sources": [
+    "Scripts/GiftData.lua: 第 200-213 行",
+    "Scripts/NPCData.lua: 第 14259 行（NyxGift09）"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-034",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "魔物解离的解锁条件",
+   "expected": {
+    "must_contain_any": [
+     "HecateAboutStormStop01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要对话记录「HecateAboutStormStop01」（已解锁/已达成）"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 370-432 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-035",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "扎格列欧斯形态怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "扎格列欧斯形态"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要在武器形态界面先投入升级「扎格列欧斯形态」"
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 251-255 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-036",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "死亡风格座椅怎么获得",
+   "expected": {
+    "must_contain_any": [
+     "Ending01",
+     "ThanatosGift04",
+     "ThanatosGift03",
+     "HadesAboutOlympianReunionQuest01A",
+     "ThanatosGift05"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「ThanatosGift05」    · 「ThanatosGift05」本身的前置条件     ▸ 下列对话听过任意一条即可        · 「ThanatosGift04」        · 「ThanatosGift04_B」        · 「ThanatosGift04」本身的前置条件         ▸ 必须听过这些对话            · 「ThanatosGift03」         ▸ 以下对话必须【还没看过】，否则不会出现            · Ending01            · ThanatosGift04_B ▸"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 3109-3146 行",
+    "Scripts/NPCData.lua: 第 22921 行（ThanatosGift05）"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-037",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "西西弗斯的解锁条件",
+   "expected": {
+    "must_contain_any": [
+     "SisyphusGift07_A",
+     "SisyphusGift08_B",
+     "SisyphusGift09_A",
+     "设法赦免西西弗斯",
+     "MegaeraGift10",
+     "SisyphusGift08_A"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「SisyphusGift09_A」    · 「SisyphusGift09_A」本身的前置条件     ▸ 下列对话听过任意一条即可        · 「SisyphusGift08_A」        · 「SisyphusGift08_B」        · 「SisyphusGift08_A」本身的前置条件         ▸ 必须听过这些对话            · 「SisyphusGift07_A」         ▸ 以下对话必须【还没看过】，否则不会出现            · SisyphusGift08_B            · "
+   },
+   "sources": [
+    "Scripts/GiftData.lua: 第 292-305 行",
+    "Scripts/NPCData.lua: 第 39370 行（SisyphusGift09_A）"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-038",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades2",
+   "question": "蒙福有方的解锁条件",
+   "expected": {
+    "must_contain_any": [],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 需要WorldUpgradesAdded    · 勿忘我 / 祝福洞悉"
+   },
+   "sources": [
+    "Scripts/WorldUpgradeData.lua: 第 660-686 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-039",
+   "layer": "L5-unlock",
+   "difficulty": "hard",
+   "game": "hades1",
+   "question": "关羽形态怎么才能拿到",
+   "expected": {
+    "must_contain_any": [
+     "AchillesAboutAchillesAspect01",
+     "AchillesRevealsGuanYuAspect01",
+     "PersephoneMeeting09",
+     "AchillesAboutChironAspect01",
+     "AchillesMiscMeeting02",
+     "AchillesAboutWeaponEnchantments01"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ 必须听过这些对话    · 「AchillesRevealsGuanYuAspect01」    · 「AchillesRevealsGuanYuAspect01」本身的前置条件     ▸ 必须已在承包商处购买        · 委托日志（承包商 · Fated List of Minor Prophecies）     ▸ 必须打开过        · 武器形态界面（冥府大厅的武器架）     ▸ 已解锁的武器形态（Aspect）总数 ≥ 5 个（任何武器都算）     ▸ 必须已经去过        · 冥府大厅（击败哈迪斯并回到大厅后计入）     ▸ 下列对话听过任意一条即可  "
+   },
+   "sources": [
+    "Scripts/WeaponUpgradeData.lua: 第 88-93 行",
+    "Scripts/NPCData.lua: 第 7510 行（AchillesRevealsGuanYuAspect01）"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  },
+  {
+   "id": "L5-040",
+   "layer": "L5-unlock",
+   "difficulty": "medium",
+   "game": "hades1",
+   "question": "桌游专用桌需要什么条件",
+   "expected": {
+    "must_contain_any": [
+     "InPartnerConversation",
+     "HadesAboutOlympianReunionQuest01A"
+    ],
+    "must_not_contain": [
+     "RequiredTextLines",
+     "RequiredFalseTextLines",
+     "RequiredRooms",
+     "RequiredSourceValue",
+     "RequiredMaxHealthFraction",
+     "InheritFrom",
+     "GameStateRequirements",
+     "TextLinesRecord",
+     "RequiredTrait"
+    ],
+    "answer_note": "▸ RequiredFalseTextLinesThisRoom: HadesAboutOlympianReunionQuest01A ▸ RequiredSourceValueFalse: InPartnerConversation"
+   },
+   "sources": [
+    "Scripts/ConditionalItemData.lua: 第 5750-5785 行"
+   ],
+   "verified": "partial",
+   "verify_method": "recipe_lib_flat"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+backup=C:\Users\HPCT\.dsh\profiles\web\cordis.patch.yml.bak-deepseek-20261125-215915
+deepseek_provider_inserted
+patch_written
+
+=== 确认 ===
+  29:     providers:
+  30:       deepseek:
+  31:         displayName: DeepSeek 官方
+  32:         apiKeyEnv: DEEPSEEK_API_KEY
+  33:         api: openai-completions
+  34:         baseURL: https://api.deepseek.com/v1
+  35:         models:
+  36:           - id: deepseek-chat
+  37:             name: deepseek-chat
+  38:           - id: deepseek-reasoner
+  39:             name: deepseek-reasoner
+  40:       packyapi:
+  41:         displayName: PackyAPI
+  42:         apiKeyEnv: PACKYAPI_API_KEY
+  43:         api: openai-responses
+  44:         baseURL: https://cf.api.fan/v1
+  45:         models:
+  46:           - id: claude-fable-5-1
+  47:             name: claude-fable-5-1
+  48:           - id: claude-opus-4-6

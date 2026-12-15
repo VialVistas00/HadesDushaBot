@@ -1,0 +1,49 @@
+=== 一代 zh-CN 文件列表 ===
+  CodexText.zh-CN.sjson  173.4KB
+  HelpText.zh-CN.sjson  558.9KB
+  LaunchText.zh-CN.sjson  0.8KB
+  MacroText.zh-CN.sjson  28.3KB
+  MiscText.zh-CN.sjson  9.0KB
+  PatchNotes.zh-CN.sjson  3.7KB
+  _DeathLoopData.zh-CN.sjson  230.7KB
+  _EncounterData.zh-CN.sjson  9.8KB
+  _EnemyData.zh-CN.sjson  861.8KB
+  _LootData.zh-CN.sjson  867.3KB
+  _NPCData.zh-CN.sjson  3445.8KB
+  _RoomData.zh-CN.sjson  1.3KB
+  _RoomDataAsphodel.zh-CN.sjson  5.1KB
+  _RoomDataElysium.zh-CN.sjson  3.3KB
+  _RoomDataSecrets.zh-CN.sjson  1.8KB
+  _RoomDataStyx.zh-CN.sjson  3.8KB
+  _RoomDataSurface.zh-CN.sjson  1.6KB
+  _RoomDataTartarus.zh-CN.sjson  8.4KB
+
+=== 搜索形态名所在文件 ===
+
+-- ShieldBaseUpgradeTrait --
+  [HelpText.zh-CN.sjson] L2943
+    Id = "ShieldBaseUpgradeTrait"
+    DisplayName = "扎格列欧斯形态"
+    Description = "混沌之盾最初以这种形态呈现。\n {!Icons.Bullet}{#PropertyFormat}{$Keywords.Attack}与{$Keywords.BlinkStrike}伤害：\Column 380 {#UpgradeFormat}+{$TooltipDat
+    }
+
+-- ShieldRushBonusProjectileTrait --
+  [HelpText.zh-CN.sjson] L2973
+    Id = "ShieldRushBonusProjectileTrait"
+    DisplayName = "卡俄斯形态"
+    Description = "使用{$Keywords.Tackle}技能后，你的下一个{$Keywords.Special}技能将投射多个盾牌。 \n {!Icons.Bullet}{#PropertyFormat}投盾奖励：\Column 380 {#UpgradeFormat}{$Toolti
+    }
+
+-- ShieldTwoShieldTrait --
+  [HelpText.zh-CN.sjson] L2958
+    Id = "ShieldTwoShieldTrait"
+    DisplayName = "宙斯形态"
+    Description = "{$Keywords.Special}替换成{$Keywords.ZeusAspect}。\n {!Icons.Bullet}{#PropertyFormat}{$Keywords.ZeusAspect}每次造成基础伤害：\Column 380 {#UpgradeFor
+    }
+
+-- ShieldLoadAmmoTrait --
+  [HelpText.zh-CN.sjson] L2988
+    Id = "ShieldLoadAmmoTrait"
+    DisplayName = "贝奥武夫形态"
+    Description = "你获得{$Keywords.BeowulfAspect}，但会承受{#AltPenaltyFormat}{$TooltipData.TooltipDamageTaken:P}{#PreviousFormat}伤害。\n {!Icons.Bullet}{#Property
+    }

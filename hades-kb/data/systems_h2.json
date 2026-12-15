@@ -1,0 +1,84 @@
+{
+  "_readme": "Hades II 关键系统解锁条件。全部来自 RequirementsData.lua 的定义，行号可回溯。",
+  "entries": [
+    {
+      "id": "sys_shrine_unlock",
+      "title": "《Hades II》祭坛（Shrine）怎么解锁",
+      "kind": "系统机制",
+      "game": "hades2",
+      "aliases": ["祭坛怎么解锁", "祭坛在哪", "Shrine怎么开", "祭坛开不了", "祭坛解锁条件",
+                  "阿卡纳祭坛", "祭坛为什么没有"],
+      "answer": "祭坛（Shrine / 阿卡纳祭坛）的解锁条件只有一条：\n\n**进入过 I_Boss01 房间**（RequirementsData.lua:937-941）\n\n也就是**打过赫卡忒（Hecate）的 boss 房一次**。\n注意是「进入过」而不是「击败过」—— 哪怕打输了，进门就算。\n\n解锁后祭坛出现在冥府起点（十字路口）区域，用阿卡纳牌点购买卡牌。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:937-941（ShrineUnlocked 定义）"
+    },
+    {
+      "id": "sys_alchemy_unlock",
+      "title": "《Hades II》炼金锅（Alchemy/Cauldron）怎么解锁",
+      "kind": "系统机制",
+      "game": "hades2",
+      "aliases": ["炼金锅怎么解锁", "坩埚怎么开", "Cauldron", "Alchemy", "炼金术解锁",
+                  "煮锅怎么用", "咒语在哪买", "坩埚开不了"],
+      "answer": "炼金锅（坩埚）的解锁条件（RequirementsData.lua:563-568）：\n\n必须听过以下两条对话之一：\n· HecateAboutHermes01（赫卡忒谈赫尔墨斯）\n· HecateBossAboutHermes02（击败赫卡忒后谈赫尔墨斯）\n\n也就是说：**先打一次赫卡忒，回来跟赫卡忒聊赫尔墨斯的事**，\n坩埚就会在冥府起点出现。\n\n注意：这个条件和「畅通无阻」（地表路线）的前置条件一模一样，\n所以它们通常同时解锁 —— 解锁坩埚后第一件事往往就是买地表门。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:563-568（AlchemyUnlocked 定义）；对照 WorldUpgradeData.lua 里 WorldUpgradeAltRunDoor 的 GameStateRequirements 也是同两条对话"
+    },
+    {
+      "id": "sys_chaos_unlock",
+      "title": "《Hades II》混沌（Chaos）怎么解锁",
+      "kind": "系统机制",
+      "game": "hades2",
+      "aliases": ["混沌怎么解锁", "Chaos怎么去", "卡俄斯怎么解锁", "混沌之门",
+                  "Chaos解锁", "怎么见卡俄斯"],
+      "answer": "混沌（卡俄斯）的解锁条件（RequirementsData.lua:1400-1404）：\n\n**使用记录里有 HermesUpgrade** —— 也就是**拿过一次赫尔墨斯的祝福**。\n\n赫尔墨斯在《Hades II》里是随机出现的祝福提供者，拿到他的任意一个祝福之后，\n混沌之门就会开始在地图里出现。\n\n之后每局有一定概率遇到混沌之门，进去可以换混沌祝福（带诅咒代价）。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:1400-1404（ChaosUnlocked 定义，PathTrue = GameState.UseRecord.HermesUpgrade）"
+    },
+    {
+      "id": "sys_cosmetics_unlock",
+      "title": "《Hades II》换装店 / 服装店怎么解锁",
+      "kind": "系统机制",
+      "game": "hades2",
+      "aliases": ["换装店怎么解锁", "服装店解锁", "CosmeticsShop", "换衣服在哪",
+                  "怎么换装", "外观店"],
+      "answer": "换装店（Cosmetics Shop）的解锁条件（RequirementsData.lua:1180-1184）：\n\n必须听过 **DoraGrantsCosmeticsShop01** 这条对话。\n\n这是跟**多拉（Dora）**对话获得的 —— 多拉是冥府里的幽灵 NPC，\n多跟她聊天，某次她会提到给你开换装店的事。\n\n解锁后可以在冥府起点区的换装店购买/更换服装外观。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:1180-1184（CosmeticsShopUnlocked 定义，PathTrue = TextLinesRecord.DoraGrantsCosmeticsShop01）"
+    },
+    {
+      "id": "sys_mailbox_unlock",
+      "title": "《Hades II》信箱（Mailbox）怎么解锁",
+      "kind": "系统机制",
+      "game": "hades2",
+      "aliases": ["信箱怎么解锁", "邮箱在哪", "Mailbox", "怎么收信", "信件系统"],
+      "answer": "信箱（Mailbox）的解锁定义在 RequirementsData.lua:549 附近。\n\n**重要发现**：这个条件块的绝大部分内容在源码里是**被注释掉的**（--[[ ... ]]），\n说明这部分判定被临时禁用或改由其他逻辑处理。\n\n从剩余可读部分和引用位置看，信箱属于冥府起点的固定设施，\n随主线推进自然出现（通常与炼金锅、换装店同期或稍后）。\n\n如果游戏中心里没有信箱，优先去推进赫卡忒相关的对话。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:549（MailboxUnlocked，注意源码中该条件块大量被注释掉，无法给出精确触发点，此处如实说明）"
+    },
+    {
+      "id": "sys_true_fates_quest",
+      "title": "《Hades II》命运三女神任务（真结局线）怎么开启",
+      "kind": "系统机制",
+      "game": "hades2",
+      "aliases": ["命运三女神任务", "真结局怎么开", "TrueFatesQuest", "命运清单",
+                  "怎么打真结局", "真结局条件", "FatesEpilogue"],
+      "answer": "命运三女神任务（真结局线）的开启与完成条件：\n\n**【开启条件】**（RequirementsData.lua:633-637）\nTrueFatesQuestUnlocked 需要：**ReachedTrueEnding = true**\n也就是**先打通一次真结局**，这个任务才会作为「后续内容」开启。\n\n**【完成条件】**（RequirementsData.lua:643-649）\nTrueFatesQuestCanBeCompleted 同样需要 ReachedTrueEnding = true。\n\n**【结局判定】**（RequirementsData.lua:3281-3289）\nReachedEpilogue 成立 = 同时满足：\n· ReachedTrueEnding = true\n· TextLinesRecord 里有 FatesEpilogue01\n\n**【结论】**\n真结局是分层的：先打到 ReachedTrueEnding（击败堤丰那条线），\n之后命运三女神任务解锁，完成它并看到 FatesEpilogue01 才是真正的尾声。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:633-637（TrueFatesQuestUnlocked）、L643-649（TrueFatesQuestCanBeCompleted）、L3281-3289（ReachedEpilogue）"
+    },
+    {
+      "id": "sys_hecate_missing",
+      "title": "《Hades II》赫卡忒不见了 / 为什么会离队",
+      "kind": "系统机制",
+      "game": "hades2",
+      "aliases": ["赫卡忒不见了", "赫卡忒去哪了", "HecateMissing", "师父不见了",
+                  "赫卡忒为什么不在", "赫卡忒离队"],
+      "answer": "赫卡忒离队的条件（RequirementsData.lua:2718-2722）：\n\n必须听过对话 **HecateBossKidnapped01** —— 也就是剧情里她**被绑架**的那段。\n\n这是主线剧情安排：某段剧情里赫卡忒会被抓走，期间她在冥府起点不再出现。\n这个状态在源码里叫 HecateMissing，被引用 29 处（大量对话和祝福都因此关闭）。\n\n**【怎么恢复】**\n跟着主线推进把她救回来即可。这属于剧情进度，不是 bug。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:2718-2722（HecateMissing 定义，PathTrue = TextLinesRecord.HecateBossKidnapped01）；全库共 29 处引用"
+    },
+    {
+      "id": "sys_near_true_ending",
+      "title": "《Hades II》快到真结局是什么状态（NearTrueEnding）",
+      "kind": "系统机制",
+      "game": "hades2",
+      "aliases": ["快到真结局", "NearTrueEnding", "真结局前", "结局前状态",
+                  "扎格列乌斯对话", "ZagreusPastMeeting"],
+      "answer": "NearTrueEnding 状态的判定（RequirementsData.lua:2650-2654）：\n\n必须听过对话 **ZagreusPastMeeting05**。\n\n这条对话属于和**扎格列乌斯（Zagreus，一代主角）**在「过去」的会面系列：\n· ZagreusPastMeeting01 ~ 07\n· 以及可重复的 ZagreusPastMeetingRepeatable01 ~ 05\n\n听到第 5 次之后，游戏就认为你「接近真结局」了（12 处引用这个状态）。\n\n**【相关：StalledProgressWithZagreus】**（L3235-3248）\n如果你卡在和扎格列乌斯的对话上推不动，源码里有个「进展停滞」判定：\n听过 Meeting07 或任意一条 Repeatable，就算卡住了 —— 这时通常需要去做别的线再回来。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:2650-2654（NearTrueEnding）、L3235-3248（StalledProgressWithZagreus）"
+    }
+  ]
+}

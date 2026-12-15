@@ -1,0 +1,25 @@
+{
+  "_readme": "01:00 巡检补录：暗影之炬火特技的蓄力与攻速关系。带行号。",
+  "entries": [
+    {
+      "id": "h2_torch_special",
+      "title": "暗影之炬火（火炬）特技：蓄力时长与「吃不吃攻速」",
+      "kind": "数值数据",
+      "game": "hades2",
+      "aliases": [
+        "暗影之炬火",
+        "火炬",
+        "火炬特技",
+        "火炬特技吃攻速吗",
+        "连按特技吃不吃攻速",
+        "Umbral Flames",
+        "WeaponTorchSpecial",
+        "火炬攻速",
+        "火炬特技蓄力",
+        "火炬形态"
+      ],
+      "answer": "【暗影之炬火（Umbral Flames）特技：蓄力时长与「吃不吃攻速」】\n\n【特技定义】Scripts/WeaponData_Torch.lua:173 `WeaponTorchSpecial`\n· 蓄力阶段 `Wait = 0.925` 秒（`ChargeWeaponStages[1]`，:195-218）\n· 耗蓝 `ManaCost = 25`\n· Omega（蓄力）版一次出 2 个弹体：`NumProjectiles = 2`、`Projectile = \"ProjectileTorchOrbitEx\"`\n· `HideChargeDuration = 0.4`\n\n【吃不吃攻速？—— 吃，但只吃在蓄力阶段】\n`WeaponTorchSpecial` 明确声明了（:187-192）：\n```lua\nSpeedPropertyChanges =\n{\n    {\n        WeaponProperty = \"ChargeTime\",\n    },\n}\n```\n含义：**ChargeTime（蓄力时间）会被速度类加成修饰**。\n所以「连按特技」的节奏会随攻速变快 —— 因为每次特技都要走完这个 0.925 秒的蓄力。\n\n【关键区分：普攻和特技吃的是不同属性】\n| 武器 | SpeedPropertyChanges 声明的属性 | 行号 |\n|---|---|---|\n| `WeaponTorch`（普通攻击） | **`Cooldown`** | :165-168 |\n| `WeaponTorchSpecial`（特技） | **`ChargeTime`** | :187-192 |\n\n也就是说：\n· 普攻的「冷却」吃攻速\n· 特技**没有独立冷却条被加速**，它吃攻速的方式是**缩短蓄力时间**\n\n【另外一处冷却】\n:72-73 `OutOfManaFunctionArgs = { Cooldown = 0.85 }` —— 这是**没蓝时的强制冷却**，\n不是特技自身的冷却。\n\n【依据】\nScripts/WeaponData_Torch.lua（266 行）：\n· `WeaponTorch`（:4）—— SpeedPropertyChanges → Cooldown（:165-168）\n· `WeaponTorchSpecial`（:173）—— SpeedPropertyChanges → ChargeTime（:187-192）\n全文仅这两处 SpeedPropertyChanges，特技块内无 Cooldown 定义。",
+      "source": "Scripts/WeaponData_Torch.lua:187-192（WeaponTorchSpecial 的 SpeedPropertyChanges → ChargeTime）；:195-218（ChargeWeaponStages，Wait=0.925/ManaCost=25/NumProjectiles=2）；:165-168（WeaponTorch 的 SpeedPropertyChanges → Cooldown）；:72-73（OutOfMana 的 Cooldown=0.85）"
+    }
+  ]
+}

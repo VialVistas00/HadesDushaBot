@@ -1,0 +1,8 @@
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 唤醒锁定复核 ===
+  group: mode=diving atMention=True nameMention=False anyMessage=False
+  group: mode=diving atMention=True nameMention=False anyMessage=False

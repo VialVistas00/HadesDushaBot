@@ -1,0 +1,8 @@
+﻿=== 找「工具已发送消息，跳过自动转发」这句 ===
+  L12397: // 只有“发送成功”才跳过自动转发；如果工具调用失败，仍允许 AI 的文本正常发出。
+  L12576: // 本回合已经通过 MCP 发送工具成功发出消息：跳过自动转发，避免重复发送。
+  L12578: log(`工具已发送消息，跳过自动转发 (${key})`);
+
+=== 找 SEND_TOOL_RE 匹配与记录 ===
+  L517: const SEND_TOOL_RE = /^mcp__onebot__qq_(send_group_message|send_private_message|reply|send_burst|send_message)$/;
+  L519: return SEND_TOOL_RE.test(String(name ?? ''));

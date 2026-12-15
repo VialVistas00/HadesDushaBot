@@ -1,0 +1,32 @@
+{
+  "_readme": "阿里阿德涅的纱线真实数值。2026-11-27 用 hades_mine 深挖得出（TraitData.lua:20083 + UpgradeChoice.lua:610）。同时纠正两个历史错误：(1) 此前一直答『资料库里没写数值、给不出』；(2) 曾把效果误挂到 AddSuperRarityBoost（那是 Eurydice 的恩赐，Interactables.lua:649-661）。",
+  "entries": [
+    {
+      "id": "sys_yarn_rarity_boost",
+      "title": "阿里阿德涅的纱线：提升多少稀有度",
+      "kind": "数值数据",
+      "game": "hades1",
+      "aliases": [
+        "纱线",
+        "阿里阿德涅的纱线",
+        "阿里阿德涅",
+        "线团",
+        "纱线提升多少",
+        "纱线提多少",
+        "纱线概率",
+        "纱线数值",
+        "稀有度提升多少",
+        "提升稀有度多少",
+        "TemporaryBoonRarityTrait",
+        "RarityBonus"
+      ],
+      "answer": "阿里阿德涅的纱线（`TemporaryBoonRarityTrait`，Scripts/TraitData.lua:20083）效果是「你见到的下一个神赐祝福提升稀有度」。它提升的不是固定数值，而是**按当前档位给概率**：\n\n| 当前稀有度 | 升到 | 概率 | 源码字段 |\n|---|---|---|---|\n| 普通 Common | 稀有 Rare | **100%** | RareBonus = 1 |\n| 稀有 Rare | 史诗 Epic | **25%** | EpicBonus = 0.25 |\n| 史诗 Epic | 英雄 Heroic | **10%** | LegendaryBonus = 0.1 |\n\n档位映射来自 `GetUpgradedRarity`（Scripts/UpgradeChoice.lua:610）：`Common→Rare→Epic→Heroic`，一次只升一档。\n\n售价 70 冥币（`Cost = 70`，同一处）。\n\n**勘误**：以前答过「纱线触发 AddSuperRarityBoost（Interactables.lua:658）」——那是错的。`AddSuperRarityBoost` 的唯一调用点在 `EurydiceBuff` 函数里（条件 `args.BuffFutureRarity ~= nil`），属于欧律狄刻的恩赐，加的是 `SuperTemporaryBoonRarityTrait`（TraitData.lua:20098，Icon 是 Shop_Nectar，RemainingUses = 3）。两者不是一回事。",
+      "sources": [
+        "Scripts/TraitData.lua:20083 TemporaryBoonRarityTrait",
+        "Scripts/UpgradeChoice.lua:610 GetUpgradedRarity",
+        "Scripts/TraitData.lua:20098 SuperTemporaryBoonRarityTrait",
+        "Scripts/Interactables.lua:649-661 EurydiceBuff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+=== 纱线相关条目 ===
+--------------------------------------------------
+id: val_yarn_final
+  title: 阿里阿德涅的纱线：效果机制（提一档稀有度）
+  kind: 数值数据
+  answer[:150]: 【先说清楚：纱线不是加概率，是直接提一档】 /  / 之前有些说法（包括把 RarityBonus 当加成数值）都是错的。 / 真实机制在 TraitScripts.lua:2380： /  / ```lua / function AddSuperRarityBoost() /     AddTraitToHero({ Tra
+--------------------------------------------------
+id: val_yarn_two_kinds
+  title: 纱线有两种：井里的普通纱线 vs 欧律狄刻的强化纱线
+  kind: 数值数据
+  answer[:150]: 游戏里有**两种**纱线，效果机制完全不同，经常被混为一谈。 /  / 【一、TemporaryBoonRarityTrait —— 井里卖的普通纱线】 / · 价格：70 / · 来源：卡戎之井（商店） / · 可用次数：1（只作用于下一个祝福） / · 机制：**加权** / ```lua / RarityBonus = / { / 
+
+=== 检查 val_yarn_final / sys_rarity_upgrade / val_yarn_two_kinds 是否存在 ===
+  val_yarn_final -> 有
+  sys_rarity_upgrade -> 有
+  val_yarn_two_kinds -> 有

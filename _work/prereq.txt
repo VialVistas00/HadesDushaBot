@@ -1,0 +1,51 @@
+=== index 目录 ===
+  alias_map.json  8.1KB
+  excluded.json  691.3KB
+  files.tsv  241.1KB
+  inventory.json  811.4KB
+  kb.sqlite  527332KB
+  recipe_lib.json  516.4KB
+  stats.json  0.5KB
+  symbols.jsonl  4826.3KB
+  tables.json  0KB
+  term_map.auto.json  84.9KB
+  term_map.json  89.8KB
+  unlock_graph.json  3077.7KB
+
+=== tools 目录 ===
+  build_aliases.py
+  build_index.py
+  build_kb.py
+  build_sqlite.py
+  build_terms.py
+  build_unlock_graph.py
+  clean_recipe_junk.py
+  fix_bare_titles.py
+  fix_unnamed.py
+  fix_weapon_names.py
+  gen_recipes.py
+  hades_kb_mcp.py
+  kb_mcp_server.py
+  merge_faq.py
+  merge_terms.py
+  parse_tables.py
+  patch_answer_priority.py
+  patch_cn_numeral.py
+  patch_depth.py
+  patch_format_answer.py
+  patch_longest_match.py
+  patch_lookup_alias.py
+  patch_match_order.py
+  rebuild.py
+  recipe.py
+  recipe_lookup.py
+  translate_batch2.py
+  translate_raw_fields.py
+
+=== data 目录 ===
+  community_faq.json
+  encounters_h2.json
+  romance_chains.json
+  routes.json
+  systems_h2.json
+  systems_h2b.json

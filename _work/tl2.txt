@@ -1,0 +1,8 @@
+=== 测试：强行打开 nameMention/question/anyMessage + active ===
+{
+  "__error__": "HTTP Error 401: Unauthorized"
+}
+
+=== 读回状态 ===
+mode   = None
+triggers: null

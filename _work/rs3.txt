@@ -1,0 +1,10 @@
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+  库: hades1= 266 hades2= 592
+
+=== 盾形态抽查 ===
+  盾2 -> 【盾2 = 混沌之盾第二形态「卡俄斯形态」】  ·  武器形态  ·  HADES1
+  盾3 -> 【盾3 = 混沌之盾第三形态「宙斯形态」】  ·  武器形态  ·  HADES1

@@ -1,0 +1,14 @@
+﻿token_updated
+
+=== bridge 日志 ===
+[bridge] 检测到过期锁文件（PID 不存在或为空），删除后重试…
+20:09:32 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:09:32 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:09:32 [bridge] 连接 DSH 事件流…
+20:09:32 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:09:32 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:09:32 [bridge] 机器人昵称: 杜莎
+20:09:32 [bridge] DSH 已就绪（模式: chat）
+20:09:32 [bridge] 重连补发断线期间完成的回复 (group:958971920, turn 137, seq 1203, 26 字)
+20:09:32 [bridge] QQ 发送失败 (group:958971920): NERONET_SEND_REJECTED: result=120
+20:09:33 [bridge] 重连补发发送失败，保留游标以便下次重连重试 (group:958971920, turn 137)

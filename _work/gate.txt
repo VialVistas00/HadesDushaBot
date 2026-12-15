@@ -1,0 +1,38 @@
+=== L4570-4605 插错的位置 ===
+  L4570:           const configFile = path.join(ROOT, 'config.json');
+  L4571:           // fail-fast：配置文件损坏时直接 500，绝不回写，避免把整个配置清成只剩 allow/deny/ownerQQ
+  L4572:           const file = readConfigObject(configFile);
+  L4573:           const allow = {
+  L4574:             private: toNum(body.allow?.private) ?? (file.allow?.private ?? []),
+  L4575:             groups: toNum(body.allow?.groups) ?? (file.allow?.groups ?? [])
+  L4576:           };
+  L4577:           const deny = {
+  L4578:             private: toNum(body.deny?.private) ?? (file.deny?.private ?? []),
+  L4579:             groups: toNum(body.deny?.groups) ?? (file.deny?.groups ?? [])
+  L4580:           };
+  L4581: 
+  L4582:           // [ATONLY-FIX] final gate: enforce at-mention only no matter what the model sends
+  L4583:           {
+  L4584:             const _w = cfg.socialV2?.wake ?? {};
+  L4585:             if (_w.recommendedAtMention === true) {
+  L4586:               next.triggers.atMention = true;
+  L4587:               if (_w.recommendedNameMention === false) next.triggers.nameMention = false;
+  L4588:               if (_w.recommendedQuestion === false) next.triggers.question = false;
+  L4589:               if (_w.recommendedPoke === false) next.triggers.poke = false;
+  L4590:               next.triggers.anyMessage = false;
+  L4591:               if (Array.isArray(_w.recommendedKeywords) && _w.recommendedKeywords.length === 0) {
+  L4592:                 next.triggers.keywords = [];
+  L4593:               }
+  L4594:               if (Number(_w.recommendedProbability) === 0) next.triggers.probability = 0;
+  L4595:             }
+  L4596:           }
+  L4597:           // 管理员 QQ 可在控制台输入；空值=清除管理员（fail-closed），非法值拒绝写入。
+  L4598:           let ownerQQ = cfg.ownerQQ ?? null;
+  L4599:           if (body.ownerQQ !== undefined) {
+  L4600:             try {
+  L4601:               ownerQQ = normalizeOwnerQQ(body.ownerQQ);
+  L4602:             } catch (error) {
+  L4603:               sendJson({ ok: false, error: error?.message ?? 'ownerQQ 无效' }, 400);
+  L4604:               return;
+  L4605:             }
+  L4606:           }

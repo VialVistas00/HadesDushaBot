@@ -1,0 +1,34 @@
+﻿=== config.json 白名单 ===
+  allow.groups = 433850751, 958971920
+  deny.groups  = 
+  allowAllWhenEmpty = False
+  mode = reserved2
+
+=== 433850751 是否被禁言 ===
+  {"status":"ok","retcode":0,"data":{"group_id":433850751,"user_id":3040423776,"nickname":"杜莎","card":"","sex":"unknown","age":0,"area":"","join_time":1795570452,"last_sent_time":1795595201,"level":"2","qq_level":0,"role":"admin","unfriendly":false,"title":"","title_expire_time":0,"card_changeable":false,"shut_up_timestamp":0,"is_robot":false}}
+
+=== bridge 日志里 433850751 的记录 ===
+20:54:05 [bridge] [reserved2] 计划唤醒 group:433850751（bootstrap），3s 后发送
+20:54:08 [bridge] [reserved2] 唤醒 group:433850751（bootstrap）
+20:54:08 [bridge] 会话 group:433850751 已挂载 preset hades-qa
+20:54:08 [bridge] 设置会话模型失败 qqb-g-433850751-433c64806842ebba13a5d5af566fc720（reasoningEffort=off，第 1/2 次）: session.selectModel failed: session/model-unavailable: provider "packyapi" model "deepseek-v4-flash" does not support reasoning effort "off"
+20:54:08 [bridge] 已设置会话模型 qqb-g-433850751-433c64806842ebba13a5d5af566fc720 -> packyapi/deepseek-v4-flash (默认)
+20:54:08 [bridge] 新会话 group:433850751 -> qqb-g-433850751-433c64806842ebba13a5d5af566fc720（模式 reserved2，preset: hades-qa）
+20:54:16 [bridge] [reserved2] 控制台/工具标记 group:433850751 未读已读：2 条，已确认下一次唤醒配置
+20:55:22 [bridge] [reserved2] AI 内部输出（不自动转发）(group:433850751): 这两条是群友发的欢迎语和「有问题先看群文件」，没有 @ 我，也没有向我提问，不需要插话。已标记已读，继续潜水。
+20:58:55 [bridge] [reserved2] 计划唤醒 group:433850751（atMention），3s 后发送
+20:58:58 [bridge] [reserved2] 唤醒 group:433850751（atMention）
+20:59:26 [bridge] [reserved2] group:433850751 未设置唤醒条件，发送提醒 (1/2)
+20:59:26 [bridge] [reserved2] AI 内部输出（不自动转发）(group:433850751): 路西法形态是《Hades》一代「亚当之炮」（Exagryph）的第四形态，解锁条件：听过宙斯的那段对话 ZeusRevealsLuciferAspect01。宙
+
+=== 当前所有会话状态 ===
+[20:51:19] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氳瀹炶瘽鍋氬畬杩欎簺鏀嚎瀵规ⅵ宸拰宸︽畤鐪熺殑鏄兂鏉€浠栦滑鍏ㄥ
+[20:51:23] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氬鐨勭湡鏄暅鐗?[20:51:49] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛歔鍥剧墖]
+[20:54:05] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氭杩庢柊浜?[20:54:06] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氭湁闂璇峰厛鐪嬬兢鏂囦欢
+[20:54:09] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氭湰缇や笉璁ㄨ浠讳綍淇敼銆佷綔寮娿€佺洍鐗?[20:54:12] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛歔鍥剧墖]
+[20:55:22] group:433850751 [reserved2] AI 鍐呴儴杈撳嚭锛氳繖涓ゆ潯鏄兢鍙嬪彂鐨勬杩庤鍜屻€屾湁闂鍏堢湅缇ゆ枃浠躲€嶏紝娌℃湁 @ 鎴戯紝涔熸病鏈夊悜鎴戞彁闂紝涓嶉渶瑕佹彃璇濄€傚凡鏍囪宸茶锛岀户缁綔姘淬€?[20:56:52] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氭湁bug鍟?[20:57:30] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛欯浣?璺タ娉曞舰鎬佹€庝箞瑙ｉ攣
+[20:57:32] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氳櫄绌烘墖澶嶆椿涔嬪悗浜虹墿妯″瀷娌′簡
+[20:57:41] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛歔寮曠敤 鐜夌帀鐜嬶細[鍥剧墖]]@鐜夌帀鐜?杩欎箞鎵?[20:57:46] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氫絾鏄繕鍦ㄦ甯告垬鏂?[20:58:12] group:958971920 [reserved2] 宸ュ叿缁熶竴鍙戦€侊細鎴愬姛 1/1 鏉?[20:58:19] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛歔鍥剧墖]
+[20:58:37] group:958971920 [reserved2] 娑堟伅宸插叆鏈锛氬彲浠ヤ簡
+[20:58:55] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛欯浣?璺タ娉曞舰鎬佹€庝箞瑙ｉ攣
+[20:59:26] group:433850751 [reserved2] AI 鍐呴儴杈撳嚭锛氳矾瑗挎硶褰㈡€佹槸銆奌ades銆嬩竴浠ｃ€屼簹褰撲箣鐐€嶏紙Exagryph锛夌殑绗洓褰㈡€侊紝瑙ｉ攣鏉′欢锛氬惉杩囧畽鏂殑閭ｆ瀵硅瘽 ZeusRevealsLuciferAspect01銆傚畽鈥?[20:59:31] group:433850751 [reserved2] 娑堟伅宸插叆鏈锛氬潥鎸佷笉鎳堣繖涓€鍧?

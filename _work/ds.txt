@@ -1,0 +1,48 @@
+=== ShieldWeapon 段（L198 起）===
+  198: 	ShieldWeapon =
+  199: 	{
+  200: 		{
+  201: 			Costs = { 1, 1, 1, 1, 1 },
+  202: 			MaxUpgradeLevel = 5,
+  203: 			UpgradeUnequippedId = "ShieldWeapon_Unequipped",
+  204: 			StartsUnlocked = true,
+  205: 			RequiredInvestmentTraitName = "ShieldBaseUpgradeTrait",
+  206: 			Image = "Codex_Portrait_Shield"
+  207: 		},
+  208: 		{
+  209: 			Costs = { 1, 2, 3, 4, 5 },
+  210: 			MaxUpgradeLevel = 5,
+  211: 			TraitName = "ShieldRushBonusProjectileTrait",
+  212: 			EquippedKitAnimation = "WeaponShieldAlt01FloatingIdleOff",
+  213: 			UnequippedKitAnimation = "WeaponShieldAlt01FloatingIdle",
+  214: 			BonusUnequippedKitAnimation = "WeaponShieldAlt01FloatingIdleBonus",
+  215: 			BonusEquippedKitAnimation = "WeaponShieldAlt01FloatingIdleOffBonus",
+  216: 			Image = "Codex_Portrait_ShieldAlt01"
+  217: 		},
+  218: 		{
+  219: 			Costs = { 2, 2, 3, 4, 5 },
+  220: 			MaxUpgradeLevel = 5,
+  221: 			TraitName = "ShieldTwoShieldTrait",
+  222: 			EquippedKitAnimation = "WeaponShieldAlt02FloatingIdleOff",
+  223: 			UnequippedKitAnimation = "WeaponShieldAlt02FloatingIdle",
+  224: 			BonusUnequippedKitAnimation = "WeaponShieldAlt02FloatingIdleBonus",
+  225: 			BonusEquippedKitAnimation = "WeaponShieldAlt02FloatingIdleOffBonus",
+  226: 			Image = "Codex_Portrait_ShieldAlt02"
+  227: 		},
+  228: 		{
+  229: 			Costs = { 3, 3, 3, 3, 3 },
+  230: 			MaxUpgradeLevel = 5,
+  231: 			GameStateRequirements =
+  232: 			{
+  233: 				RequiredTextLines = { "ChaosRevealsBeowulfAspect01" },
+  234: 			},
+  235: 			UnequipFunctionName = "RemoveSelfAmmoLoad",
+  236: 			TraitName = "ShieldLoadAmmoTrait",
+  237: 			EquippedKitAnimation = "WeaponShieldAlt03FloatingIdleOff",
+  238: 			UnequippedKitAnimation = "WeaponShieldAlt03FloatingIdle",
+  239: 			BonusUnequippedKitAnimation = "WeaponShieldAlt03FloatingIdleBonus",
+  240: 			BonusEquippedKitAnimation = "WeaponShieldAlt03FloatingIdleOffBonus",
+  241: 			Image = "Codex_Portrait_ShieldAlt03"
+  242: 		},
+  243: 
+  244: 	},

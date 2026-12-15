@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\HPCT\dsc.py", line 10, in <module>
+    c = open(p, encoding="utf-8", errors="ignore").read()
+        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\hades-kb\\raw\\hades1\\Game\\Text\\zh-CN\\TraitText.zh-CN.sjson'

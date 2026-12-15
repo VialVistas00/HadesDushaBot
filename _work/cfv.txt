@@ -1,0 +1,35 @@
+=== 文件信息 ===
+  路径: D:\hades-kb\raw\hades1\Scripts\LootData.lua
+  大小: 1038.1 KB
+  MD5 : 98c3c1c4afaf41321eecd0a73301672b
+  行数: 20974
+
+=== 前 12 行 ===
+  1: LootData =
+  2: {
+  3: 	BaseSoundPackage =
+  4: 	{
+  5: 		SelectionSound = "/SFX/Menu Sounds/GeneralWhooshMENU",
+  6: 		ConfirmSound = "/SFX/Menu Sounds/GodBoonChoiceConfirm",
+  7: 		DebugOnly = true,
+  8: 	},
+  9: 
+  10: 	BaseLoot =
+  11: 	{
+  12: 		UsePromptOffsetX = 75,
+
+=== 后 6 行 ===
+  20969: 				RequiredMinBiomeDepth = 3,
+  20970: 			}
+  20971: 		},
+  20972: 	},
+  20973: }
+  20974: 
+
+=== 结构性检查 ===
+  RandomLoot                   出现 0 次
+  LootData =                   出现 1 次
+  WeaponUpgrade                出现 58 次
+  TemporaryBoonRarityTrait     出现 1 次
+  BuffFutureRarity             出现 0 次
+  Eurydice                     出现 11 次

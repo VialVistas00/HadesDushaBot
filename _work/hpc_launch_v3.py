@@ -1,0 +1,20 @@
+﻿import sys, os, time
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+import paramiko
+c = paramiko.SSHClient(); c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+c.connect("10.61.190.8", port=9446, username="cyp", password="xxxx8XXXX", timeout=20, allow_agent=False, look_for_keys=False)
+def run(cmd, t=90):
+    _, o, e = c.exec_command(cmd, timeout=t)
+    return (o.read().decode("utf-8","replace")+e.read().decode("utf-8","replace")).strip()
+sftp = c.open_sftp()
+sftp.put(os.path.join(r"D:\数据文件\项目\Hades杜莎bot\hades-kb\train", "train_v3.jsonl"), "/home/cyp/hades/train/train_v3.jsonl")
+sftp.put(os.path.join(r"D:\数据文件\项目\Hades杜莎bot\_work", "hpc_train_v3.sbatch"), "/home/cyp/hades/sbatch/hades_v3.sbatch")
+sftp.close()
+print("v3 数据与提交脚本已上传")
+print(run("wc -l ~/hades/train/train_v3.jsonl"))
+print("\n=== 提交 v3 ===")
+print("  " + run("cd ~ && sbatch hades/sbatch/hades_v3.sbatch 2>&1"))
+time.sleep(25)
+print(run("squeue -u $USER -o '%.8i %.10j %.8T %.8M'"))
+print(run("cat ~/hades/train/slurm-v3-*.log 2>/dev/null | tail -8"))
+c.close()

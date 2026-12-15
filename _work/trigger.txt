@@ -1,0 +1,37 @@
+=== WeaponUpgradeData.lua L88 ===
+  82: 			BonusUnequippedKitAnimation = "WeaponSpearAlt02FloatingIdleBonus",
+  83: 			BonusEquippedKitAnimation = "WeaponSpearAlt02FloatingIdleOffBonus",
+  84: 			Image = "Codex_Portrait_SpearAlt02"
+  85: 		},
+  86: 		{
+  87: 			Costs = { 3, 3, 3, 3, 3 },
+  88: 			TraitName = "SpearSpinTravel",
+  89: 			MaxUpgradeLevel = 5,
+  90: 			GameStateRequirements =
+  91: 			{
+  92: 				RequiredTextLines = { "AchillesRevealsGuanYuAspect01" },
+  93: 			},
+  94: 			UnequipFunctionName = "RemoveSpearGuanYu",
+  95: 			-- To be replaced
+  96: 			EquippedKitAnimation = "WeaponSpearAlt03FloatingIdleOff",
+  97: 			UnequippedKitAnimation = "WeaponSpearAlt03FloatingIdle",
+  98: 			BonusUnequippedKitAnimation = "WeaponSpearAlt03FloatingIdleBonus",
+  99: 			BonusEquippedKitAnimation = "WeaponSpearAlt03FloatingIdleOffBonus",
+  100: 			Image = "Codex_Portrait_SpearAlt03"
+  101: 		},
+  102: 
+  103: 	},
+  104: 	GunWeapon =
+  105: 	{
+  106: 		{
+  107: 			Costs = { 1, 1, 1, 1, 1 },
+  108: 			MaxUpgradeLevel = 5,
+  109: 			UpgradeUnequippedId = "GunWeapon_Unequipped",
+  110: 			StartsUnlocked = true,
+  111: 			RequiredInvestmentTraitName = "GunBaseUpgradeTrait",
+  112: 			Image = "Codex_Portrait_Gun"
+  113: 		},
+  114: 		{
+  115: 			Costs = { 1, 2, 3, 4, 5 },
+  116: 			MaxUpgradeLevel = 5,
+  117: 			TraitName = "GunGrenadeSelfEmpowerTrait",

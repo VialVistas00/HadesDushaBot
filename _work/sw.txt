@@ -1,0 +1,27 @@
+=======================================================
+group:433850751
+  wakeConfig 键: ['mode', 'infinite', 'sleepUntil', 'triggers', 'batchWindowMs', 'lastWakeAt', 'wakeCount', 'noActionCount', 'confirmedAt', 'confirmedBy']
+  mode: diving
+  infinite: True
+  triggers: {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}
+  lastWakeReason: atMention
+  unread: 8
+=======================================================
+group:958971920
+  wakeConfig 键: ['mode', 'infinite', 'sleepUntil', 'triggers', 'batchWindowMs', 'lastWakeAt', 'wakeCount', 'noActionCount', 'confirmedAt', 'confirmedBy']
+  mode: diving
+  infinite: True
+  triggers: {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}
+  lastWakeReason: atMention
+  unread: 30
+=======================================================
+private:2733450423
+  wakeConfig 键: ['mode', 'infinite', 'sleepUntil', 'triggers', 'batchWindowMs', 'lastWakeAt', 'wakeCount', 'noActionCount', 'confirmedAt', 'confirmedBy']
+  mode: diving
+  infinite: True
+  triggers: {"atMention": true, "nameMention": false, "speakerIds": [], "keywords": [], "question": false, "poke": false, "anyMessage": false, "probability": 0}
+  lastWakeReason: bootstrap
+  unread: 0
+
+=======================================================
+paused: False

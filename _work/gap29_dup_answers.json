@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "id": "SuperTemporaryBoonRarityTrait",
+      "title": "欧律狄刻「未来的祝福更稀有」（AddSuperRarityBoost · 3 次）",
+      "kind": "系统机制",
+      "game": "hades1",
+      "aliases": [
+        "SuperTemporaryBoonRarityTrait",
+        "AddSuperRarityBoost",
+        "欧律狄刻未来祝福",
+        "未来的祝福提升稀有度",
+        "BuffFutureRarity",
+        "下几个祝福提升稀有度"
+      ],
+      "description": "欧律狄刻三选项里的「未来的祝福更稀有」（BuffFutureRarity）调用 AddSuperRarityBoost()，而这个函数只做一件事：往身上挂一个 SuperTemporaryBoonRarityTrait（剩余 3 次）。它的 RarityBonus 与纱线完全一致（RareBonus 1 / EpicBonus 0.25 / LegendaryBonus 0.1），所以效果是接下来 3 个祝福每一个都至少稀有，且每个的传说概率 +10 个百分点、史诗 +25 个百分点。它并不走 GetUpgradedRarity —— 那个函数（Common→Rare→Epic→Heroic，Heroic 与 Legendary 返回 nil，即最多提到英雄）属于「把已拥有的祝福提一档」的另一套机制（AddRarityToTraits、欧律狄刻的第一个选项）。两套机制别混。",
+      "flat": [
+        "▸ 触发：EurydiceBuff 的 BuffFutureRarity 分支 → AddSuperRarityBoost()（Interactables.lua:651-659）",
+        "▸ AddSuperRarityBoost 只添加 SuperTemporaryBoonRarityTrait（TraitScripts.lua:2380-2382）",
+        "▸ 剩余次数 3；RarityBonus 同纱线：稀有 +1、史诗 +0.25、传说 +0.1（TraitData.lua:20098-20109）",
+        "▸ 效果：接下来 3 个祝福每个都至少稀有，另加传说 +10、史诗 +25 个百分点",
+        "▸ 与「提一档」区分：GetUpgradedRarity 是 Common→Rare→Epic→Heroic（Heroic/Legendary 返回 nil），用于已拥有祝福升档（UpgradeChoice.lua:610-623）"
+      ],
+      "sources": [
+        "Scripts/Interactables.lua: 649-661（EurydiceBuff：BoonRarity → AddRarityToTraits、BuffFutureRarity → AddSuperRarityBoost）",
+        "Scripts/TraitScripts.lua: 2380-2382（AddSuperRarityBoost 实现）",
+        "Scripts/TraitData.lua: 20098-20110（SuperTemporaryBoonRarityTrait：Cost 70、RarityBonus、RemainingUses = 3）",
+        "Scripts/UpgradeChoice.lua: 600-623（GetRarityValue / GetUpgradedRarity 档位表，Heroic 与 Legendary 不再提升）",
+        "Game/Text/zh-CN/HelpText.zh-CN.sjson: 6126-6130（「你找到的下几个神赐祝福会提升稀有度」+ 剩余次数）"
+      ]
+    }
+  ]
+}

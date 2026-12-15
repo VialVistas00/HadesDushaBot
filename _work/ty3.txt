@@ -1,0 +1,113 @@
+=======================================================
+Q: 纱线加多少
+【阿里阿德涅的纱线到底加多少（正确机制）】  ·  数值数据  ·  HADES1
+
+先说结论：**纱线没有「提升一档 / 提升百分之多少」这种数字**，它是加在抽取稀有度的权重上。
+
+【游戏内原文怎么说】
+纱线的说明只写了一句：
+「你见到的下一个神赐祝福会提升稀有度。」
+（Id = TemporaryBoonRarityTrait）
+
+【代码里实际怎么算】 RoomManager.lua:2748-2762
+每次抽祝福时，先取基础概率，再把纱线的加成加上去：
+
+  rareRoll      = 基础稀有概率 + 1        （RareBonus = 1）
+  epicRoll      = 基础史诗概率 + 0.25     （EpicBonus = 0.25）
+  heroicRoll    = 基础英雄概率 + 0       （没有 HeroicBonus）
+  legendaryRoll = 基础传说概率 + 0.1      （LegendaryBonus = 0.1）
+
+【基础概率是多少】 HeroData.lua:147-158
+BoonData（普通祝福）：
+  稀有 RareChance      = 0.10
+  史诗 EpicChance      = 0.05
+  传说 LegendaryChance = 0.12
+（英雄档 HeroicChance 基础没给，默认 0）
+
+HermesData（赫尔墨斯祝福）更低：
+  稀有 0.06 / 史诗 0.03 / 传说 0.01
+
+【所以实际效果】
+拿普通祝福举例，有纱线时：
+  稀有 0.10 → 1.10
+  史诗 0.05 → 0.30
+  传说 0.12 → 0.22
+稀有变成了压倒性的主力档位。
+
+【剩余次数】
+RemainingUses = 1 —— 只作用于你见到的**下一个**祝福，用掉就没了。
+
+【为什么没有「统一数字」】
+因为稀有度本身是 5 个档位（Common → Rare → Epic → Heroic → Legendary，
+见 UpgradeChoice.l
+
+=======================================================
+Q: 阿里阿德涅的纱线
+  [MISS]
+
+=======================================================
+Q: 稀有度有几档
+【《Hades》祝福稀有度有几档，顺序是什么】  ·  系统机制  ·  HADES1
+
+《Hades》的祝福稀有度共 **5 档**，顺序固定：
+
+  Common（普通）→ Rare（稀有）→ Epic（史诗）→ Heroic（英雄）→ Legendary（传说）
+
+出处：UpgradeChoice.lua:600-603 的稀有度排序表
+```lua
+local rarityOrdering = {"Common", "Rare", "Epic", "Heroic", "Legendary"}
+```
+
+【各档的定位】
+· 普通 Common —— 基础档，数值最低
+· 稀有 Rare —— 常见提升档
+· 史诗 Epic —— 明显强化
+· 英雄 Heroic —— 高稀有，通常要特定条件才出
+· 传说 Legendary —— 最高档，多为神的专属传说祝福
+
+【注意两点】
+1. 同一个祝福在每一档的具体数值是**单独定义的**，没有「升一档 ×1.5」这种通用公式
+2. 部分祝福有最高档限制（RarityLevels），比如只到史诗就到顶了
+
+【和纱线的关系】
+纱线（TemporaryBoonRarityTrait）加的是「抽到某档的概率权重」，
+不是直接把档位往上推一格。
+
+【依据】Scripts/UpgradeChoice.lua:600-603（rarityOrdering）；BoonInfoScreenScripts.lua（RarityLevels 上限判定）
+
+=======================================================
+Q: 祝福出现概率
+【《Hades》祝福各稀有度的基础出现概率】  ·  数值数据  ·  HADES1
+
+祝福的基础稀有度概率（HeroData.lua:147-165）：
+
+【普通祝福 BoonData】
+· 稀有 RareChance      = 0.10（10%）
+· 史诗 EpicChance      = 0.05（5%）
+· 传说 LegendaryChance = 0.12（12%）
+· 替换 ReplaceChance   = 0.1
+· 英雄档基础没给，默认 0
+
+【赫尔墨斯祝福 HermesData】
+· 稀有 = 0.06（6%）
+· 史诗 = 0.03（3%）
+· 传说 = 0.01（1%）
+
+【堆叠升级 StackData / 武器升级 WeaponData】
+· ForceCommon = true —— 强制普通档，不吃稀有度
+
+【房间里会临时覆盖】
+部分房间有 BoonRaritiesOverride，例如：
+  RoomData.lua:321-325 → 传说 0.1 / 史诗 0.25 / 稀有 0.90
+  冥河商店 StoreScripts.lua:173 → 传说 0.1 / 史诗 0.25 / 稀有 1.0
+所以不同房间的出货率不一样。
+
+【虚空之镜还能加成】
+RoomManager.lua:2739-2746 会再叠加：
+· RareBoonDropMetaUpgrade → 提高稀有
+· EpicBoonDropMetaUpgrade → 提高史诗
+· DuoRarityBoonDropMetaUpgrade → 提高传说
+· EpicHeroicBoonMetaUpgrade → 提高英雄
+
+【依据】Scripts/HeroData.lua:147-165；Scripts/RoomData.lua:321-325；Scripts/StoreScripts.lua:173,200,214；Scripts/RoomManager.lua:2739-2746
+

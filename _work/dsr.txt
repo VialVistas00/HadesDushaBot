@@ -1,0 +1,71 @@
+=== Interactables.lua L640-700 ===
+  640: 	if args.TraitName ~= nil then
+  641: 		AddTraitToHero({ TraitData = TraitData[args.TraitName] })
+  642: 	end
+  643: 	if args.LastStand ~= nil then
+  644: 		AddLastStand( args.LastStand )
+  645: 	end
+  646: 	PatroclusPostBuffPresentation( source, args )
+  647: end
+  648: 
+  649: function EurydiceBuff( source, args )
+  650: 	EurydicePreBuffPresentation( source, args )
+  651: 	if args.BoonRarity ~= nil then
+  652: 		AddRarityToTraits( source, { NumTraits = 2 } )
+  653: 	end
+  654: 	if args.StackTraits ~= nil then
+  655: 		AddStackToTraits( source, { NumTraits = 4, NumStacks = 1 } )
+  656: 	end
+  657: 	if args.BuffFutureRarity ~= nil then
+  658: 		AddSuperRarityBoost()
+  659: 	end
+  660: 	EurydicePostBuffPresentation( source, args )
+  661: end
+  662: 
+  663: function HandleThanatosEncounterReward( thanatos, args )
+  664: 	local encounter = CurrentRun.CurrentRoom.Encounter
+  665: 
+  666: 	if (encounter.ThanatosKills or 0) > (encounter.PlayerKills or 0) then
+  667: 		-- Player loss
+  668: 		thread( MarkObjectiveComplete, "ThanatosKills" )
+  669: 		thread( MarkObjectiveFailed, "PlayerKills" )
+  670: 	else
+  671: 		-- Player win
+  672: 		thread( MarkObjectiveFailed, "ThanatosKills" )
+  673: 		thread( MarkObjectiveComplete, "PlayerKills" )
+  674: 		CheckAchievement( { Name = "AchCrushedThanatos", CurrentValue = encounter.PlayerKills - encounter.ThanatosKills })
+  675: 
+  676: 		local consumableId = SpawnObstacle({ Name = "RoomRewardMaxHealthDrop", DestinationId = thanatos.ObjectId, Group = "Standing" })
+  677: 		local cost = 0
+  678: 		local consumable = CreateConsumableItem( consumableId, "RoomRewardMaxHealthDrop", cost )
+  679: 		SetAnimation({ DestinationId = thanatos.ObjectId, Name = "ThanatosTalkDismissal_Return" })
+  680: 		ActivatedObjects[consumable.ObjectId] = consumable
+  681: 		ApplyUpwardForce({ Id = consumableId, Speed = 450 })
+  682: 		local forceAngle = GetAngleBetween({ Id = thanatos.ObjectId, DestinationId = CurrentRun.Hero.ObjectId })
+  683: 		ApplyForce({ Id = consumableId, Speed = 200, Angle = forceAngle, SelfApplied = true })
+  684: 		PlaySound({ Name = "/Leftovers/World Sounds/TrainingMontageWhoosh", Id = consumableId })
+  685: 
+  686: 		if encounter.ThanatosKills == encounter.PlayerKills then
+  687: 			thread( PlayVoiceLines, thanatos.EncounterTiedVoiceLines, nil, thanatos )
+  688: 		else
+  689: 			thread( PlayVoiceLines, thanatos.EncounterLostVoiceLines, nil, thanatos )
+  690: 		end
+  691: 
+  692: 	end
+  693: 
+  694: 	CheckAvailableTextLines( thanatos )
+  695: 	AngleTowardTarget({ Id = thanatos.ObjectId, DestinationId = CurrentRun.Hero.ObjectId })
+  696: 	if thanatos.NextInteractLines ~= nil then
+  697: 		UseableOn({ Id = thanatos.ObjectId })
+  698: 	else
+  699: 		CheckDistanceTrigger( PresetEventArgs.ThanatosFarewells, thanatos )
+  700: 		ActivatedObjects[thanatos.ObjectId] = nil
+  701: 		wait( 0.2, RoomThreadName )
+
+=== AddSuperRarityBoost / SuperRarityBoost 全库搜索 ===
+
+--- Interactables.lua (1 处) ---
+  L658: AddSuperRarityBoost()
+
+--- TraitScripts.lua (1 处) ---
+  L2380: function AddSuperRarityBoost()

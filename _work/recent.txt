@@ -1,0 +1,41 @@
+=== 最近 30 条工具调用 ===
+  05:23:06 mcp__onebot__qq_wait_for_messages {"key":"group:433850751","timeoutMs":300000,"token":"***"}
+  05:23:41 mcp__onebot__qq_wait_for_messages {"key":"group:433850751","timeoutMs":300000,"token":"***"}
+  05:24:00 mcp__onebot__qq_mark_read {"key":"group:433850751","throughSeq":356,"token":"***"}
+  05:24:07 mcp__onebot__qq_mark_read {"key":"group:433850751","throughSeq":357,"token":"***"}
+  05:28:35 mcp__hades-kb__hades_search {"game":"hades1","limit":20,"query":"鐩?浠ｈ揪缃楁柉 閿ゅ瓙 鍗囩骇 绮夌鎵撳嚮 Daedalus Hammer Shield"}
+  05:28:36 mcp__hades-kb__hades_code {"game":"hades1","identifier":"ShieldHammerUpgrades","lines":50}
+  05:28:39 mcp__hades-kb__hades_code {"game":"hades1","identifier":"ShieldWeapon_Hammer","lines":30}
+  05:28:42 mcp__hades-kb__hades_search {"game":"hades1","limit":20,"query":"Aegis 閿ゅ瓙 鍗囩骇 鍒楄〃 绮夌鎵撳嚮 鐩?寮瑰皠 ShieldWeapon HammerUpg
+  05:28:44 mcp__hades-kb__hades_search {"game":"hades1","limit":20,"query":"Shield 閿ゅ瓙 鍗囩骇鍚嶇ū Charged Shot 寮瑰皠 Dread Flight Explo
+  05:28:46 mcp__hades-kb__hades_search {"game":"hades1","limit":20,"query":"ShieldBaseUpgradeTrait ShieldRushProjectileTrait Shie
+  05:28:49 mcp__hades-kb__hades_code {"game":"hades1","identifier":"ShieldBaseUpgradeTrait","lines":40}
+  05:28:50 mcp__hades-kb__hades_code {"game":"hades1","identifier":"WeaponUpgradeData","lines":30}
+  05:28:53 mcp__hades-kb__hades_search {"game":"hades1","limit":20,"query":"Daedalus Hammer upgrade 鐩?Aegis 寮哄寲 鍐插嚮娉?鎶曟幏 澶氭 鍥炴棆 
+  05:28:55 mcp__hades-kb__hades_search {"game":"hades1","limit":20,"query":"ShieldTackleTrait ShieldRushTrait Daedalus 鐩?鍐插嚮 钃勫姏 
+  05:29:00 mcp__onebot__qq_wait_for_messages {"key":"group:433850751","timeoutMs":300000,"token":"***"}
+  05:30:02 mcp__onebot__qq_mark_read {"key":"group:433850751","throughSeq":367,"token":"***"}
+  05:38:15 mcp__onebot__qq_wait_for_messages {"key":"group:433850751","timeoutMs":300000,"token":"***"}
+  05:38:37 mcp__hades-kb__hades_search {"game":"hades1","limit":10,"query":"璐濆ゥ姝﹀か 褰㈡€?鐜╂硶 鍐叉挒 鐩剧墝 鎶曟幏 Beowulf 浼ゅ"}
+  05:38:43 mcp__onebot__qq_wait_for_messages {"key":"group:433850751","timeoutMs":300000,"token":"***"}
+  05:39:45 mcp__onebot__qq_mark_read {"key":"group:433850751","throughSeq":375,"token":"***"}
+  05:39:53 mcp__onebot__qq_wait_for_messages {"key":"group:433850751","timeoutMs":300000,"token":"***"}
+  05:48:58 mcp__onebot__qq_wait_for_messages {"key":"group:433850751","timeoutMs":300000,"token":"***"}
+  05:50:00 mcp__onebot__qq_mark_read {"key":"group:433850751","throughSeq":385,"token":"***"}
+
+=== bridge 日志最近 15 行 ===
+13:46:59 [bridge] 连接 DSH 事件流…
+13:46:59 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+13:46:59 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+13:46:59 [bridge] 机器人昵称: 杜莎
+13:46:59 [bridge] DSH 已就绪（模式: reserved2）
+13:46:59 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器
+13:48:49 [bridge] [reserved2] 计划唤醒 group:433850751（atMention），3s 后发送
+13:48:52 [bridge] [reserved2] 唤醒 group:433850751（atMention）
+13:48:53 [bridge] 已设置会话模型 qqb-g-433850751-d8b104b9b4fbe297c9df6498c2d8b907 -> deepseek/deepseek-flash (off)
+13:48:57 [bridge] [reserved2] 工具统一发送 group:433850751: 成功 1/1 条
+13:48:57 [bridge] [reserved2] 已安排回复检查唤醒 group:433850751，45s 后检查
+13:50:00 [bridge] [reserved2] 控制台/工具标记 group:433850751 未读已读：10 条，已确认下一次唤醒配置
+13:50:02 [bridge] 工具已发送消息，跳过自动转发 (group:433850751)
+13:50:09 [bridge] [reserved2] 计划唤醒 group:433850751（atMention），3s 后发送
+13:50:12 [bridge] [reserved2] 唤醒 group:433850751（atMention）

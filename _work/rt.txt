@@ -1,0 +1,19 @@
+﻿=== 状态 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== MCP 进程 ===
+  C:\Users\HPCT\tools\python\python.exe D:\hades-kb\tools\hades_kb_mcp.py
+  "C:\Program Files\nodejs\node.exe" C:\qq-bridge\src\mcp-onebot-safe.js
+
+=== bridge 日志 ===
+20:30:55 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:30:55 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:30:55 [bridge] 连接 DSH 事件流…
+20:30:55 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:30:55 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:30:55 [bridge] 机器人昵称: 杜莎
+20:30:55 [bridge] DSH 已就绪（模式: reserved2）
+20:30:55 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器

@@ -1,0 +1,8 @@
+[OK] �ϲ� 9 �������ļ�
+  �������Ŀ 47 ��
+  hades1: +45 ������ 268 ��
+  hades2: +31 ������ 592 ��
+
+=== 检查 merge_faq 的 MANAGED_KINDS ===
+  L19: MANAGED_KINDS = {"社区常识", "好感事件", "路线解锁", "系统机制"}
+  L28: for rid in [k for k, v in lib[g].items() if v.get("kind") in MANAGED_KINDS]:

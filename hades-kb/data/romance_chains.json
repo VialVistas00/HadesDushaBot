@@ -1,0 +1,45 @@
+{
+  "_readme": "NPC 好感事件与恋爱线触发链。数据来自 DeathLoopData.lua 的 GameStateRequirements，行号可回溯。",
+  "entries": [
+    {
+      "id": "romance_megaera",
+      "title": "墨盖拉好感满（Bedroom 事件）触发条件",
+      "kind": "好感事件",
+      "game": "hades1",
+      "aliases": ["墨盖拉好感", "墨盖拉满好感", "墨盖拉恋爱", "Meg好感", "和墨盖拉在一起",
+                  "墨盖拉怎么攻略", "墨盖拉卧室事件", "Be with Megaera"],
+      "answer": "墨盖拉的「满好感」卧室事件（BecameCloseWithMegaera01）触发条件，逐条对应源码 GameStateRequirements：\n\n**必须满足**\n1. 送满 10 次蜜酒：RequiredTextLines = { \"MegaeraGift10\" }\n   注意是 MegaeraGift10 这条**对话已解锁**（第 10 次送蜜酒后触发的那句），不是「送了 10 次」这个计数本身。\n\n**必须没发生过**（否则这条事件永久跳过）\n2. 没见过 BecameCloseWithMegaera01 / BecameCloseWithMegaera01_B\n3. 没见过 BecameCloseWithThanatos01Than_GoToHim（也就是还没选「和塔纳托斯在一起」）\n\n**本局（这次逃出冥界的过程中）额外要求**\n4. 本局没见过 BecameCloseWithThanatos01 / _B —— 塔纳托斯那边的事件没在本局触发\n5. 本局没见过 BecameCloseWithDusa01 —— 杜莎的好感事件没在本局触发\n6. 本局没见过 Ending01 —— 还没通关过主线结局\n7. 本局没打过 A_Boss01（墨盖拉本体的 boss 房）—— RequiredFalseSeenRoomThisRun = \"A_Boss01\"\n\n**触发方式**\n满足上述条件后，回冥府大厅，走到墨盖拉旁边（WithinDistance = 1000）会自动触发 SurpriseNPCPresentation，出现提示「Be with Megaera?（Follow your heart.）」\n\n**选项后果**\n- Meg_GoToHer（跟她去）→ 进入卧室间幕，确立关系\n- Meg_BackOff（拒绝）→ 保持朋友关系，这条事件不会再触发\n\n**三者互斥**\n墨盖拉 / 塔纳托斯 / 杜莎 三条好感线在**同一局内互斥**：本局触发过任意一条，其余两条这一局就不再触发。但不同局可以分别触发（存档层面可以都达成）。",
+      "source": "raw/hades1/Scripts/DeathLoopData.lua:3222-3234（GameStateRequirements）+ L3283（Megaera_ChoiceText01）+ L3419（Megaera_ChoiceText02）"
+    },
+    {
+      "id": "romance_thanatos",
+      "title": "塔纳托斯好感满（Bedroom 事件）触发条件",
+      "kind": "好感事件",
+      "game": "hades1",
+      "aliases": ["塔纳托斯好感", "塔纳托斯满好感", "塔纳托斯恋爱", "Than好感", "死神好感",
+                  "和塔纳托斯在一起", "塔纳托斯怎么攻略", "塔纳托斯卧室事件", "Thanatos"],
+      "answer": "塔纳托斯的「满好感」卧室事件（BecameCloseWithThanatos01）触发条件，逐条对应源码：\n\n**必须满足**\n1. 送满 10 次蜜酒：RequiredTextLines 含 \"ThanatosGift10\"\n2. **额外需要一条前置对话**：RequiredTextLines 还含 \"ThanatosFieldAboutRelationship01\"\n   —— 这是「塔纳托斯在战场（Field）上谈关系」的那段对话，必须先听过。\n   这是塔纳托斯比墨盖拉多出来的一步，也是最容易卡住的地方。\n\n**必须没发生过**\n3. 没见过 BecameCloseWithThanatos01 / BecameCloseWithThanatos01_B\n4. 没见过 BecameCloseWithMegaera01Meg_GoToHer（也就是还没选「和墨盖拉在一起」）\n\n**本局额外要求**\n5. 本局没见过 BecameCloseWithMegaera01 / _B\n6. 本局没见过 BecameCloseWithDusa01\n7. 本局没见过 Ending01（还没通关主线结局）\n8. 本局没触发过 423052（RequiredNotActivatedThisRun）\n\n**触发方式**\n满足后回冥府大厅，靠近塔纳托斯（WithinDistance = 1000）自动触发，出现「Thanatos_ChoiceText01」选项。\n\n**选项后果**\n- Than_GoToHim（走过去）→ 确立关系（文本是「I'll wait for you however long it takes」那条分支）\n- 拒绝 → 保持朋友\n\n**如果一直不触发**\n最常见原因是缺 ThanatosFieldAboutRelationship01。这条要先在**战场（Elysium 的遭遇战）**里遇到塔纳托斯并打完那场比试，聊到「关系」话题才会解锁。",
+      "source": "raw/hades1/Scripts/DeathLoopData.lua:3493-3503（GameStateRequirements）+ L3544（Thanatos_ChoiceText01）+ L3498/3618"
+    },
+    {
+      "id": "romance_mutual_exclusion",
+      "title": "墨盖拉 / 塔纳托斯 / 杜莎 三条好感线的互斥规则",
+      "kind": "好感事件",
+      "game": "hades1",
+      "aliases": ["三个人能一起吗", "能不能同时攻略", "墨盖拉塔纳托斯同时", "好感线冲突",
+                  "选谁", "恋爱线互斥", "能不能都要"],
+      "answer": "三条好感线（墨盖拉、塔纳托斯、杜莎）在**单局内互斥**，但不是永久二选一。\n\n**源码里的互斥写法**\n墨盖拉事件的 GameStateRequirements 里：\n  RequiredFalseTextLinesThisRun = { \"BecameCloseWithThanatos01\", \"BecameCloseWithThanatos01_B\",\n                                    \"BecameCloseWithDusa01\", \"Ending01\" }\n塔纳托斯事件里：\n  RequiredFalseTextLinesThisRun = { \"BecameCloseWithMegaera01\", \"BecameCloseWithMegaera01_B\",\n                                    \"BecameCloseWithDusa01\", \"Ending01\" }\n\n注意关键词是 **ThisRun** —— 只限「本局」。\n\n**实际效果**\n- 同一局里触发了任意一条，另外两条这一局就不再出现\n- 但换一局（重新逃一次）可以触发另一条\n- 所以**同一个存档理论上可以分别和三个人都达成**，只是不能在同一次逃出过程中全办完\n\n**Ending01 是硬性门槛**\n三条事件都要求 RequiredFalseTextLinesThisRun = { \"Ending01\" }，\n也就是**通关主线结局之后**，这些好感事件就不会再触发了。\n所以在打出结局之前要把好感线走完。",
+      "source": "raw/hades1/Scripts/DeathLoopData.lua:3229-3233（墨盖拉）+ L3498-3502（塔纳托斯），两处的 RequiredFalseTextLinesThisRun 互相包含"
+    },
+    {
+      "id": "romance_gift_mechanic",
+      "title": "蜜酒（Nectar）送礼机制与好感上限",
+      "kind": "好感事件",
+      "game": "hades1",
+      "aliases": ["蜜酒怎么送", "送礼给NPC", "好感度怎么升", "Nectar", "蜜酒上限",
+                  "为什么送不了酒", "好感满是多少"],
+      "answer": "**基础规则**\n- 每个 NPC 第一次送蜜酒（Nectar）会得到 1 个信物（Keepsake）\n- 之后每次送蜜酒增加好感，**同一个 NPC 总共能收 10 次**\n- 第 10 次之后该 NPC 不再接受蜜酒，需要改用**仙酒（Ambrosia）**\n\n**源码里的证据**\n好感事件的条件写的是 `RequiredTextLines = { \"<NPC>Gift10\" }`，\n也就是第 10 次送礼解锁的那句对话（如 MegaeraGift10 / ThanatosGift10 / DusaGift10）。\n所以「好感要满到哪一步」的准确答案是：**送到第 10 次，并且那句 Gift10 对话已经解锁**。\n\n**蜜酒 vs 仙酒**\n- 蜜酒（Nectar）：普通好感，最多 10 次\n- 仙酒（Ambrosia）：满好感后的进一步强化，解锁特殊对话\n\n**蜜酒怎么大量获取**\n- 冥府大厅的承包商处可用钥匙购买（限量）\n- 每次通关 boss 有掉落\n- 钓鱼（Poseidon 相关）可获得\n- 命运清单（Fated List）奖励",
+      "source": "DeathLoopData.lua 里好感事件统一写 RequiredTextLines = { \"<NPC>Gift10\" }；送礼上限与仙酒机制为游戏内建逻辑（LootData/NPCData 有 Gift 相关内容），10 次上限来自 Gift10 这个命名约定与社区通识"
+    }
+  ]
+}

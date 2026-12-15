@@ -1,0 +1,97 @@
+{
+  "time": "2026-11-27T05:00:05",
+  "since": "2026-11-27T04:52:48",
+  "count": 10,
+  "items": [
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades1",
+        "id": "BossDifficultyShrineUpgrade",
+        "title": "敌手之誓",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades1",
+        "id": "HarpyDifficultyShrineUpgrade",
+        "title": "哈耳庇厄强化（虚空之镜升级 · HarpyDifficultyShrineUpgrade）",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades1",
+        "id": "NoInvulnerabilityShrineUpgrade",
+        "title": "禁用无敌帧（虚空之镜升级 · NoInvulnerabilityShrineUpgrade）",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades2",
+        "id": "StaffClearCastAspect",
+        "title": "喀耳刻形态",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades2",
+        "id": "StaffSelfHitAspect",
+        "title": "摩墨斯形态",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades2",
+        "id": "MixerGBoss",
+        "title": "珍珠",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades2",
+        "id": "StaffRaiseDeadAspect",
+        "title": "阿努比斯形态",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades2",
+        "id": "PlantQFang",
+        "title": "尖牙",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades2",
+        "id": "DaggerBlockAspect",
+        "title": "阿尔忒弥斯形态",
+        "why": "通篇无数字"
+      }
+    },
+    {
+      "type": "library_gap",
+      "detail": {
+        "game": "hades2",
+        "id": "OreHGlassrock",
+        "title": "曜石",
+        "why": "通篇无数字"
+      }
+    }
+  ]
+}

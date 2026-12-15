@@ -1,0 +1,93 @@
+=== LootData.lua L8130-8220 ===
+  8130: 			DionysusPostEpilogue03 =
+  8131: 			{
+  8132: 				PlayOnce = true,
+  8133: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8134: 				RequiredTextLines = { "DionysusPostEpilogue02" },
+  8135: 				{ Cue = "/VO/Dionysus_0219",
+  8136: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8137: 					Text = "Zag, I cannot believe your mom's Persephone, that's something else, I got to tell you, man! I never took her for the sort to be all into 
+  8138: 			},
+  8139: 
+  8140: 			DionysusAboutKeepsake01 =
+  8141: 			{
+  8142: 				PlayOnce = true,
+  8143: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8144: 				RequiredTrait = "ForceDionysusBoonTrait",
+  8145: 
+  8146: 				{ Cue = "/VO/Dionysus_0185",
+  8147: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8148: 					Text = "Say, isn't that the Overflowing Cup I handed down to you, I'm glad you like it, man! I guess it's overflowing still, because I figure oth
+  8149: 			},
+  8150: 
+  8151: 			DionysusAboutNectar01 =
+  8152: 			{
+  8153: 				PlayOnce = true,
+  8154: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8155: 				RequiredLifetimeResourcesSpentMin = { GiftPoints = 60 },
+  8156: 				RequiredMinAnyTextLines = { TextLines = { "CerberusGift01", "ZeusGift01", "PoseidonGift01", "AthenaGift01", "AphroditeGift01", "AresGift01", "Arte
+  8157: 				RequiredTextLines = { "DionysusGift04" },
+  8158: 				{ Cue = "/VO/Dionysus_0186",
+  8159: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8160: 					Text = "You, man, must be mates with just about {#DialogueItalicFormat}everybody {#PreviousFormat}down there, by now, yeah? Doling out Nectars le
+  8161: 			},
+  8162: 			DionysusAboutNectar02 =
+  8163: 			{
+  8164: 				PlayOnce = true,
+  8165: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8166: 				RequiredResourcesMin = { GiftPoints = 25 },
+  8167: 				RequiredTextLines = { "DionysusGift02" },
+  8168: 				{ Cue = "/VO/Dionysus_0187",
+  8169: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8170: 					Text = "Say, let me just point out you've got a lot of Nectar on you, man! Oh, I can tell, I like the stuff a lot, myself, but even I don't pack 
+  8171: 			},
+  8172: 
+  8173: 			DionysusAboutAmbrosia01 =
+  8174: 			{
+  8175: 				PlayOnce = true,
+  8176: 				RequiredTextLines = { "DionysusFirstPickUp", "DionysusGift01" },
+  8177: 				RequiredFalseTextLines = { "DionysusAboutAmbrosia02" },
+  8178: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8179: 				RequiredResourcesMin = { SuperGiftPoints = 1 },
+  8180: 				{ Cue = "/VO/Dionysus_0183",
+  8181: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8182: 					Text = "Say, man, if I'm not mistaken, I think you got yourself a bottle of Ambrosia, there? I'd no idea you could get that stuff downstairs! Do 
+  8183: 			},
+  8184: 			DionysusAboutAmbrosia02 =
+  8185: 			{
+  8186: 				PlayOnce = true,
+  8187: 				RequiredTextLines = { "DionysusGift03", "DionysusAboutAmbrosia04" },
+  8188: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8189: 				MinRunsSinceAnyTextLines = { TextLines = { "DionysusAboutAmbrosia01", "DionysusAboutAmbrosia02", "DionysusAboutAmbrosia03", "DionysusAboutAmbrosia
+  8190: 				RequiredResourcesMin = { SuperGiftPoints = 5 },
+  8191: 				{ Cue = "/VO/Dionysus_0184",
+  8192: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8193: 					Text = "Well, would you just look at yourself, Zag! You are like a walking stockpile of Ambrosia, aren't you? Taking the best care of it, at that
+  8194: 			},
+  8195: 			DionysusAboutAmbrosia03 =
+  8196: 			{
+  8197: 				PlayOnce = true,
+  8198: 				RequiredAnyTextLines = { "DionysusAboutAmbrosia01", "DionysusAboutAmbrosia02", "DionysusAboutAmbrosia04" },
+  8199: 				RequiredTextLines = { "DionysusGift06" },
+  8200: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8201: 				RequiredLifetimeResourcesSpentMin = { SuperGiftPoints = 10 },
+  8202: 				RequiredMinAnyTextLines = { TextLines = { "CerberusGift07", "ZeusGift07", "PoseidonGift07", "AthenaGift07", "AphroditeGift07", "AresGift07", "Arte
+  8203: 				MinRunsSinceAnyTextLines = { TextLines = { "DionysusAboutAmbrosia01", "DionysusAboutAmbrosia02", "DionysusAboutAmbrosia03", "DionysusAboutAmbrosia
+  8204: 				{ Cue = "/VO/Dionysus_0188",
+  8205: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8206: 					Text = "Zag, turns out I am quite the judge of character, and you, man, have an {#DialogueItalicFormat}awful {#PreviousFormat}lot of it, I mean, 
+  8207: 			},
+  8208: 			DionysusAboutAmbrosia04 =
+  8209: 			{
+  8210: 				PlayOnce = true,
+  8211: 				RequiredTextLines = { "DionysusAboutAmbrosia02" },
+  8212: 				PreEventFunctionName = "BoonInteractPresentation", PreEventFunctionArgs = { PickupWait = 1.0, },
+  8213: 				RequiredLifetimeResourcesGainedMin = { SuperGiftPoints = 15 },
+  8214: 				MinRunsSinceAnyTextLines = { TextLines = { "DionysusAboutAmbrosia01", "DionysusAboutAmbrosia02", "DionysusAboutAmbrosia03", "DionysusAboutAmbrosia
+  8215: 				RequiredTextLines = { "DionysusGift03" },
+  8216: 				{ Cue = "/VO/Dionysus_0189",
+  8217: 					StartSound = "/Leftovers/World Sounds/MapZoomInShort", UseEventEndSound = true,
+  8218: 					Text = "You got to let me in on something, Zag, how did you gather up so much Ambrosia, there? I mean, sometimes I think the stuff is plentiful u
+  8219: 			},
+  8220: 			DionysusAboutGifting01 =
+  8221: 			{

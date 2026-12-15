@@ -1,0 +1,47 @@
+{
+  "entries": [
+    {
+      "id": "RewardStoreOverrides",
+      "title": "RewardStoreOverrides（赏金包内部字段，不是独立试炼）",
+      "kind": "赏金",
+      "game": "hades2",
+      "aliases": [
+        "RewardStoreOverrides",
+        "奖励商店覆盖",
+        "赏金奖励商店"
+      ],
+      "description": "这不是一个可以接的试炼，而是每个赏金包（PackageBounty*）内部的一个字段：用来覆盖该试炼里商店卖什么。它在 BountyData.lua 里出现 13 次以上（第 90、388、691、898、1114、1280、1717、2031、2251、2580、2813、3113、3310 行…），每处都挂在某个 PackageBounty 下面。所以「RewardStoreOverrides」本身没有难度、没有奖励、也没有解锁条件 —— 想查具体试炼，请按 PackageBounty 的名字问（如「海盐试炼」「原初试炼」）。",
+      "flat": [
+        "▸ 性质：赏金包内部字段（不是独立试炼条目）",
+        "▸ 出现位置：BountyData.lua 第 90 / 388 / 691 / 898 / 1114 / 1280 / 1717 / 2031 / 2251 / 2580 / 2813 / 3113 / 3310 行",
+        "▸ 作用：覆盖该试炼里商店售卖的物品",
+        "▸ 想查具体试炼请按 PackageBounty 名（如 PackageBountyOceanus「海盐试炼」）"
+      ],
+      "sources": [
+        "Scripts/BountyData.lua: 90, 388, 691, 898, 1114, 1280, 1717, 2031, 2251, 2580, 2813, 3113, 3310（各赏金包内的 RewardStoreOverrides 字段）"
+      ]
+    },
+    {
+      "id": "RandomMetaUpgradeCostTotal",
+      "title": "RandomMetaUpgradeCostTotal（随机升级预算 = 30，不是试炼名）",
+      "kind": "赏金",
+      "game": "hades2",
+      "aliases": [
+        "RandomMetaUpgradeCostTotal",
+        "随机升级预算",
+        "随机虚空升级"
+      ],
+      "description": "这也不是试炼，而是赏金包里的一个数值字段：RandomMetaUpgradeCostTotal = 30，表示该试炼会给「随机虚空升级」多少预算（点数上限）。BountyLogic.lua:681 判断 bountyData.RandomMetaUpgradeCostTotal ~= nil，然后第 701 行把这个值当 budget 用来随机发升级。BountyData.lua 里出现在第 5586、5620、5650、5685 行，值都是 30。",
+      "flat": [
+        "▸ 性质：赏金包内部数值字段，不是试炼条目",
+        "▸ 数值：RandomMetaUpgradeCostTotal = 30（随机虚空升级的预算点数）",
+        "▸ 消费点：BountyLogic.lua:681、701（拿这个值当 budget 随机发升级）",
+        "▸ 定义位置：BountyData.lua 第 5586 / 5620 / 5650 / 5685 行"
+      ],
+      "sources": [
+        "Scripts/BountyData.lua: 5586, 5620, 5650, 5685（RandomMetaUpgradeCostTotal = 30）",
+        "Scripts/BountyLogic.lua: 681（字段判空）、701（local budget = bountyData.RandomMetaUpgradeCostTotal）"
+      ]
+    }
+  ]
+}

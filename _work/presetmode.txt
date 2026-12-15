@@ -1,0 +1,31 @@
+﻿=== modePreset 函数 ===
+  3152:   function modePreset(key, mode, cfg) {
+  3153:     if (mode === 'closed-agent') {
+  3154:       const chosen = resolvePresetName(closedAgentPreset);
+  3155:       if (!chosen) log('⚠️ 无法确定 closed-agent 的 preset（DSH preset 清单未知），将按 DSH 默认 preset 建会话');
+  3156:       return chosen || undefined;
+  3157:     }
+  3158:     // 二代仿真模式优先使用 socialV2.agentPreset；未配置时回退到默认聊天预设。
+  3159:     // 非 closed-agent 一律 strict：宁可建不出会话，也不给群聊套上带本地工具的默认 preset。
+  3160:     const wanted = mode === 'reserved2' ? (cfg.socialV2?.agentPreset || cfg.agentPreset) : cfg.agentPreset;
+  3161:     return resolvePresetName(wanted, { strict: true }) || undefined;
+  3162:   }
+  3163: 
+  3164:   /** 判断一个会话 key 是否仍被当前模式/白名单允许（供唤醒调度与 HTTP 路由共用）。 */
+  3165:   function isSessionAllowedInCurrentMode(key) {
+  3166:     const m = /^(group|private):(\d+)$/.exec(key);
+  3167:     if (!m) return false;
+  3168:     return modeAllowed(key, m[1], Number(m[2]), cfg, currentMode);
+  3169:   }
+  3170: 
+  3171:   function sessionPolicy(key) {
+  3172:     return JSON.stringify([currentMode, modePreset(key, currentMode, cfg) ?? '', currentMode === 'closed-agent' ? cfg.ownerQQ : null]);
+  3173:   }
+  3174: 
+  3175:   function isCurrentSession(key, sessionId) {
+  3176:     return isSessionAllowedInCurrentMode(key) && state.sessions[key] === sessionId
+  3177:       && state.sessionPolicies[key] === sessionPolicy(key);
+  3178:   }
+  3179: 
+  3180:   /**
+  3181:    * 让 DSH 停下一个已经不再属于桥接的会话：先清队列再取消在途 turn，最后归档。

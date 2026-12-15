@@ -1,0 +1,76 @@
+[OK] 纱线               -> 【阿里阿德涅的纱线：效果机制（提一档稀有度）】  ·  数值数据  ·  HADES1
+[OK] 阿里阿德涅的纱线         -> 【阿里阿德涅的纱线：效果机制（提一档稀有度）】  ·  数值数据  ·  HADES1
+[OK] 纱线加多少            -> 【阿里阿德涅的纱线：效果机制（提一档稀有度）】  ·  数值数据  ·  HADES1
+[OK] 提一档              -> 【《Hades》祝福稀有度「提一档」是怎么实现的】  ·  系统机制  ·  HADES1
+[OK] 两种纱线             -> 【纱线有两种：井里的普通纱线 vs 欧律狄刻的强化纱线】  ·  数值数据  ·  HADES1
+[OK] 强化纱线             -> 【纱线有两种：井里的普通纱线 vs 欧律狄刻的强化纱线】  ·  数值数据  ·  HADES1
+
+=======================================================
+完整输出：纱线
+=======================================================
+【阿里阿德涅的纱线：效果机制（提一档稀有度）】  ·  数值数据  ·  HADES1
+
+【先说清楚：纱线不是加概率，是直接提一档】
+
+之前有些说法（包括把 RarityBonus 当加成数值）都是错的。
+真实机制在 TraitScripts.lua:2380：
+
+```lua
+function AddSuperRarityBoost()
+    AddTraitToHero({ TraitName = "SuperTemporaryBoonRarityTrait" })
+end
+```
+
+它只做一件事 —— 给你挂上 SuperTemporaryBoonRarityTrait 这个状态，
+和 RoomManager 里的抽卡权重（RarityBonus）**没有关系**。
+
+【「提一档」具体怎么执行的】 UpgradeChoice.lua:610-623
+```lua
+function GetUpgradedRarity( baseRarity )
+    local rarityTable =
+    {
+        Common = "Rare",
+        Rare   = "Epic",
+        Epic   = "Heroic",
+    }
+    ...
+    return rarityTable[baseRarity]
+end
+```
+
+就是这么一张映射表，把抽到的档位往上推一格：
+
+  普通 Common  → 稀有 Rare
+  稀有 Rare    → 史诗 Epic
+  史诗 Epic    → 英雄 Heroic
+  英雄 Heroic  → 无映射（到顶了，返回 nil）
+
+【为什么给不出「高多少百分比」的数字】
+因为**不存在这样一个统一数字**。
+稀有度提升改变的是「用哪一档的参数去计算这个祝福的效果」，
+而每个祝福在每一档的数值是**各写各的**，写在 TraitData 里，
+没有「稀有 = 普通 × N」这种通用倍率。
+
+所以正确的回答是：
+· 机制上：确实提一档
+· 数值上：要看具体是哪个祝福、从哪一档提到哪一档
+
+【两个容易搞混的东西】
+
+1. TemporaryBoonRarityTrait（普通纱线，70 块）
+   有 RarityBonus = { RareBonus = 1, EpicBonus = 0.25, LegendaryBonus = 0.1 }
+   这是**商店里井里卖的那个**，走的是 RoomManager 的抽卡权重加算。
+
+2. SuperTemporaryBoonRarityTrait（欧律狄刻给的）
+   走 AddSuperRarityBoost → GetUpgradedRarity，是真的提一档。
+   RemainingUses = 3（三次）。
+
+这两个不是同一个东西，之前被我混成一谈了。
+
+【出处】
+· Interactables.lua:658 —— 欧律狄刻的 BuffFutureRarity 调 AddSuperRarityBoost
+· TraitScripts.lua:2380-2382 —— AddSuperRarityBoost 实现
+· UpgradeChoice.lua:610-623 —— GetUpgradedRarity 映射表
+· TraitData.lua:20083 / 20098 —— 两种纱线的定义
+
+【依据】Scripts/Interactables.lua:649-661（EurydiceBuff, BuffFutureRarity 分支）；Scripts/TraitScripts.lua:2380-2382（AddSuperRarityBoost）；Scripts/UpgradeChoice.lua:610-623（GetUpgradedRarity 的 rarityTable）；Scripts/TraitData.lua:20083-20110（两种 Trait 定义）

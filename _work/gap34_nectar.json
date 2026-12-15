@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "id": "Nectar_h1",
+      "title": "蜜酒（Nectar / GiftPoints）—— Hades I 的送礼资源",
+      "kind": "资源",
+      "game": "hades1",
+      "tier": "A",
+      "aliases": [
+        "蜜酒",
+        "蜜酒怎么获得",
+        "蜜酒哪里拿",
+        "蜜酒怎么刷",
+        "蜜酒有什么用",
+        "蜜酒是什么",
+        "Nectar",
+        "nectar",
+        "GiftPoints",
+        "GiftDrop",
+        "送人的酒"
+      ],
+      "description": "蜜酒是《Hades I》的送礼资源（内部名 GiftPoints，英文 Nectar），送给冥府众人提升好感、换信物全靠它。源码里能查证的来源有两条：一是悬赏结算 —— BadgeData.lua 里多项悬赏给 GiftPoints ×5；二是房间奖励类型之一 GiftDrop（图鉴 CodexData.lua:1675 有 GiftDrop 条目，说明它会作为地图奖励出现），另有装饰品 GiftDropRunProgress 专门增强它的掉落。具体哪几个房间必出、掉落权重是多少，写在引擎侧，脚本里没有写死。注意：《Hades II》的 Nectar 中文叫「蜜露」（同为 GiftPoints），不是一代的蜜酒。",
+      "flat": [
+        "▸ 悬赏奖励：BadgeData.lua 多项悬赏结算给 GiftPoints ×5",
+        "▸ 房间奖励：GiftDrop 是奖励类型之一（CodexData.lua:1675 图鉴条目）",
+        "▸ 增强：装饰品 GiftDropRunProgress 提高蜜酒掉落（ConditionalItemData.lua:488）",
+        "▸ 掉落房间与权重在引擎侧，脚本无写死数值",
+        "▸ 用途：送 NPC 提升好感 / 换信物（见「蜜酒送礼机制」条目）",
+        "▸ 别混：Hades II 的 Nectar 叫「蜜露」"
+      ],
+      "sources": [
+        "Scripts/BadgeData.lua: 70, 126, 182, 238, 294, 350, 406, 462, 518（悬赏奖励 GiftPoints ×5）",
+        "Scripts/CodexData.lua: 1675-1693（GiftDrop 图鉴条目，UnlockThreshold 1/20/50）",
+        "Scripts/ConditionalItemData.lua: 488-492（GiftDropRunProgress）、1116（ResourceName = GiftPoints）"
+      ]
+    }
+  ]
+}

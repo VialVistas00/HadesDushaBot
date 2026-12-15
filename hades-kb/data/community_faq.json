@@ -1,0 +1,236 @@
+{
+  "_readme": "人工补充的社区黑话与常识条目。游戏源文件里查不到、但玩家会问的内容放这里。每条都会被灌进 recipe_lib 的一个特殊分类，供 hades_recipe 检索。",
+  "_schema": {
+    "id": "唯一 id，建议用 slang_ 前缀",
+    "title": "标准名称（回答时首行展示）",
+    "aliases": [
+      "玩家可能输入的各种叫法"
+    ],
+    "answer": "完整回答正文，可多行",
+    "source": "依据来源说明（人工整理时写清楚推断依据）",
+    "game": "hades1 / hades2 / both"
+  },
+  "entries": [
+    {
+      "id": "slang_shield4",
+      "title": "盾4 = 混沌之盾第四形态「贝奥武夫形态」",
+      "aliases": [
+        "盾4",
+        "盾四",
+        "盾的第四形态",
+        "混沌之盾4",
+        "埃癸斯4"
+      ],
+      "answer": "「盾4」指《Hades》一代混沌之盾（埃癸斯）的第四个形态：贝奥武夫形态（英文 Aspect of Beowulf）。\n\n解锁条件：\n1. 已解锁的武器形态总数 ≥ 5 个（任何武器都算）\n2. 在承包商处买过「委托日志」\n3. 打开过武器形态界面\n4. 至少通关一次（去过冥府大厅）\n5. 听过卡俄斯揭示该形态的对话 ChaosRevealsBeowulfAspect01\n\n该形态把盾变成投掷蓄力型，扔出去后用神力召回。",
+      "source": "形态数据来自 WeaponUpgradeData.lua（ShieldLoadAmmoTrait）+ HelpText.zh-CN.sjson（形态中文名）；解锁链来自解锁条件图。",
+      "game": "hades1"
+    },
+    {
+      "id": "slang_spear4",
+      "title": "矛4 = 永恒之矛第四形态「关羽形态」",
+      "aliases": [
+        "矛4",
+        "矛四",
+        "枪4",
+        "永恒之矛4",
+        "瓦拉塔4"
+      ],
+      "answer": "「矛4」指永恒之矛（瓦拉塔）的第四个形态：关羽形态（Aspect of Guan Yu）。\n\n解锁条件：\n1. 已解锁的武器形态总数 ≥ 5 个\n2. 承包商处买过「委托日志」\n3. 打开过武器形态界面\n4. 至少通关一次回冥府大厅\n5. 听过阿喀琉斯的对话 AchillesRevealsGuanYuAspect01\n\n该形态牺牲最大生命换取「生命窃取」，普攻带生命回复。",
+      "source": "WeaponUpgradeData.lua（SpearSpinTravel）+ HelpText.zh-CN.sjson + NPCData.lua 对话条件链。",
+      "game": "hades1"
+    },
+    {
+      "id": "slang_sword4",
+      "title": "剑4 = 冥界之刃第四形态「亚瑟形态」",
+      "aliases": [
+        "剑4",
+        "剑四",
+        "刀4",
+        "冥界之刃4",
+        "斯第格思4"
+      ],
+      "answer": "「剑4」指冥界之刃（斯第格思）的第四个形态：亚瑟形态（Aspect of Arthur）。\n\n解锁条件：\n1. 已解锁的武器形态总数 ≥ 5 个\n2. 承包商处买过「委托日志」\n3. 打开过武器形态界面\n4. 至少通关一次回冥府大厅\n5. 听过倪克斯揭示该形态的对话 NyxRevealsArthurAspect01\n\n该形态把剑变成大剑，攻速慢但伤害高，特殊技可布置神圣结界。",
+      "source": "WeaponUpgradeData.lua（SwordConsecrationTrait）+ HelpText.zh-CN.sjson + 解锁条件图。",
+      "game": "hades1"
+    },
+    {
+      "id": "slang_bow4",
+      "title": "弓4 = 索心弓第四形态「罗摩形态」",
+      "aliases": [
+        "弓4",
+        "弓四",
+        "索心弓4",
+        "科罗纳赫特4",
+        "月石之弓4"
+      ],
+      "answer": "「弓4」指索心弓（科罗纳赫特）的第四个形态：罗摩形态（Aspect of Rama）。\n\n解锁条件：\n1. 已解锁的武器形态总数 ≥ 5 个\n2. 承包商处买过「委托日志」\n3. 打开过武器形态界面\n4. 至少通关一次回冥府大厅\n5. 听过阿尔忒弥斯揭示该形态的对话 ArtemisRevealsRamaAspect01\n\n该形态把单发箭变成三箭扇形，命中后产生回弹。",
+      "source": "WeaponUpgradeData.lua（BowBondTrait）+ HelpText.zh-CN.sjson + 解锁条件图。",
+      "game": "hades1"
+    },
+    {
+      "id": "slang_fist4",
+      "title": "拳4 = 双子之拳第四形态「吉尔伽美什形态」",
+      "aliases": [
+        "拳4",
+        "拳四",
+        "双子之拳4",
+        "玛尔封4",
+        "马尔丰4"
+      ],
+      "answer": "「拳4」指双子之拳（玛尔封）的第四个形态：吉尔伽美什形态（Aspect of Gilgamesh）。\n\n解锁条件：\n1. 已解锁的武器形态总数 ≥ 5 个\n2. 承包商处买过「委托日志」\n3. 打开过武器形态界面\n4. 至少通关一次回冥府大厅\n5. 听过哈迪斯揭示该形态的对话 HadesRevealsGilgameshAspect01\n\n该形态把拳套变成双爪，攻击范围扩大，可触发「致残」效果。",
+      "source": "WeaponUpgradeData.lua（FistDetonateTrait）+ HelpText.zh-CN.sjson + 解锁条件图。",
+      "game": "hades1"
+    },
+    {
+      "id": "slang_gun4",
+      "title": "炮4 = 狮鹫坚炮第四形态「路西法形态」",
+      "aliases": [
+        "炮4",
+        "炮四",
+        "枪4",
+        "狮鹫坚炮4",
+        "伊格瑞菲4",
+        "亚当之炮4"
+      ],
+      "answer": "「炮4」指狮鹫坚炮（伊格瑞菲）的第四个形态：路西法形态（Aspect of Lucifer）。\n\n解锁条件：\n1. 已解锁的武器形态总数 ≥ 5 个\n2. 承包商处买过「委托日志」\n3. 打开过武器形态界面\n4. 至少通关一次回冥府大厅\n5. 听过宙斯揭示该形态的对话 ZeusRevealsLuciferAspect01\n\n该形态发射持续激光，装填后威力提升，可布置地狱烈焰。",
+      "source": "WeaponUpgradeData.lua（GunLoadedGrenadeTrait）+ HelpText.zh-CN.sjson + 解锁条件图。",
+      "game": "hades1"
+    },
+    {
+      "id": "faq_save_path_h1",
+      "title": "《Hades》存档文件在哪里",
+      "aliases": [
+        "hades存档",
+        "哈迪斯存档位置",
+        "存档文件在哪",
+        "存档路径",
+        "save文件",
+        "哈迪斯存档",
+        "哈迪斯存档在哪",
+        "哈迪斯存档文件",
+        "hades存档在哪",
+        "hades存档位置",
+        "存档在哪",
+        "存档文件在哪里",
+        "存档文件位置"
+      ],
+      "answer": "《Hades》的存档由引擎管理，不在游戏安装目录里，路径是：\n\nWindows：\n  C:\\Users\\<用户名>\\Documents\\Saved Games\\Hades\\\n\nMac：\n  ~/Library/Application Support/Supergiant Games/Hades/\n\n关键文件：\n  Profile1.sav ~ Profile4.sav  —— 四个存档槽\n  TempHeat.sav                —— 热力记录\n  ContentSettings.sav         —— 内容设置\n\n说明：游戏 Lua 脚本里只有 SaveProfile() 这类调用，真正的读写路径由引擎（C#/XNA 层）决定，所以在 Scripts 目录里搜不到完整路径。",
+      "source": "游戏 Scripts/DeathLoop.lua 里有 SaveProfile 调用但无路径常量，路径由引擎层决定。这是社区公认的官方位置，游戏内无文本记载。",
+      "game": "hades1"
+    },
+    {
+      "id": "faq_save_path_h2",
+      "title": "《Hades II》存档文件在哪里",
+      "aliases": [
+        "hades2存档",
+        "哈迪斯2存档位置",
+        "hadesii存档",
+        "二代存档",
+        "哈迪斯2存档",
+        "哈迪斯2存档在哪",
+        "hades2存档在哪",
+        "hades2存档位置",
+        "二代存档在哪"
+      ],
+      "answer": "《Hades II》的存档位置：\n\nWindows（正式版）：\n  C:\\Users\\<用户名>\\Documents\\Saved Games\\Hades II\\\n\n若开过 Steam 云同步，本地文件可能被替换为云端版本。\n\n注意：二代存档格式与一代不通用，不能直接把一代存档放进二代目录。",
+      "source": "游戏 Scripts 里同样只有 SaveProfile 调用；路径由引擎层决定，游戏内无文本记载。",
+      "game": "hades2"
+    },
+    {
+      "id": "faq_cross_save",
+      "title": "Hades 存档迁移 / Steam 云同步",
+      "aliases": [
+        "存档迁移",
+        "存档转steam",
+        "跨平台存档",
+        "crosssave",
+        "云存档",
+        "存档同步",
+        "存档怎么迁移",
+        "存档怎么转移",
+        "怎么同步存档",
+        "存档怎么弄到steam",
+        "存档能转平台吗"
+      ],
+      "answer": "《Hades》支持跨平台云存档（Cross-Save）：\n\n1. 在游戏主菜单选「Cross-Save」\n2. 绑定 Supergiant 账号（邮箱注册）\n3. 绑定后存档自动上传/下载\n\n平台支持：Steam、Epic、Switch、Xbox（含 Game Pass）。\n\n游戏内文本里有这些提示条目可佐证：\n  CloudSaveMessage_StorageConflict —— 跨存档冲突提示\n  CloudSaves_LinkOnlyOnePlease_Steam —— 已连接提示\n\n手动迁移（不用云同步）：把 Profile1.sav 等文件复制到目标机器的 Saved Games\\Hades\\ 目录即可。",
+      "source": "HelpText.zh-CN.sjson 里有 CloudSaveMessage_* / CloudSaves_LinkOnlyOnePlease_Steam 条目；具体操作流程为社区通识，游戏内无完整步骤说明。",
+      "game": "hades1"
+    },
+    {
+      "id": "faq_xbox_save",
+      "title": "Xbox 版 Hades 存档在哪",
+      "aliases": [
+        "xbox存档",
+        "xbox版存档",
+        "主机存档",
+        "gamepass存档",
+        "xbox版哈迪斯存档",
+        "xbox存档在哪",
+        "xbox存档位置",
+        "xbox版存档在哪",
+        "xbox版存档位置",
+        "主机版存档",
+        "主机存档在哪"
+      ],
+      "answer": "Xbox / Game Pass 版的存档是沙盒化的，不能直接访问文件：\n\n路径（只读，需要特殊权限）：\n  %LOCALAPPDATA%\\Packages\\SupergiantGamesLLC.Hades_<发行商ID>\\SystemAppData\\wgs\\\n\n实操建议：不要手动搬 Xbox 版存档，用游戏内的 Cross-Save 功能：\n1. 主菜单 → Cross-Save\n2. 绑定 Supergiant 账号\n3. 在另一平台登录同一账号即可同步\n\n这是官方唯一推荐的跨平台方案。",
+      "source": "UWP 应用沙盒机制（非游戏文本内容）；Cross-Save 功能有游戏内条目佐证（CloudSaveMessage_*）。",
+      "game": "hades1"
+    },
+    {
+      "id": "faq_meet_hades_h2",
+      "title": "《Hades II》怎么才能见到哈迪斯（老爹）",
+      "aliases": [
+        "见到老爹",
+        "见哈迪斯",
+        "hades2老爹",
+        "怎么见到父亲",
+        "哈迪斯2见父亲",
+        "见到哈迪斯",
+        "怎么见到哈迪斯",
+        "哈迪斯在哪",
+        "老爹在哪",
+        "怎么遇到哈迪斯",
+        "什么时候能见到哈迪斯"
+      ],
+      "answer": "《Hades II》里哈迪斯（老爹）被克罗诺斯囚禁，不能一开局就见。见到他需要推进主线：\n\n1. **先通关一次**：从埃费拉城出发，一路打到时间泰坦克罗诺斯，击败他\n2. **通关后回冥府**：剧情会把哈迪斯解救出来，此后他出现在冥界的十字路口/冥府区域\n3. **后续对话**：见他之后才能解锁一系列家庭对话与剧情线\n\n注意区分：游戏早期的「冥府」区域能见到的是倪克斯、哈迪斯之影等，老爹本体要等主线推进。\n\n如果指的是「怎么在游戏里遇到他作为 NPC」，那就是通关克罗诺斯之后的剧情安排。",
+      "source": "RoomData*.lua 里有 BiomeA~BiomeQ 的区域数据与推进顺序；具体剧情节点为社区通识（游戏文本是台词，不含流程说明）。",
+      "game": "hades2"
+    },
+    {
+      "id": "slang_void_fan",
+      "title": "「虚空宝扇」是什么",
+      "aliases": [
+        "虚空宝扇",
+        "宝扇",
+        "虚空扇"
+      ],
+      "answer": "「虚空宝扇」不是游戏里的官方名称，是玩家对**塞勒涅（Selene）的月相祝福**里某个形态的俗称。\n\n在《Hades II》里，塞勒涅给的是「月相」类技能，玩家按其效果形状起了外号。\n\n要准确定位，请说明：\n- 是哪一代（一代没有塞勒涅）\n- 是不是指某个具体祝福（比如「满月」「新月」形态）\n\n我在资料库里按官方名能查到的更多。",
+      "source": "在全部 199 个 zh-CN 文本文件里搜「宝扇」零命中，确认不是官方名；「虚空」相关官方条目是 MixerQBoss=虚空之眼（玄象砂类资源）。",
+      "game": "hades2"
+    },
+    {
+      "id": "slang_black_soul",
+      "title": "「黑魂」是什么",
+      "aliases": [
+        "黑魂",
+        "黑伤",
+        "黑暗伤害"
+      ],
+      "answer": "「黑魂」通常是玩家对**黑暗系伤害/资源**的口语叫法，具体指哪个要看语境：\n\n1. **黑暗（Darkness）**：一代的元货币，用来在冥河之镜买永久强化\n2. **冥界之魂 / 魂类伤害**：二代里与「虚空之眼」（MixerQBoss）相关的法术资源\n3. 有时玩家也用「黑魂」指某个用黑暗元素的祝福\n\n资料库里的官方相关条目：\n- 一代：Darkness（黑暗）—— 冥河之镜货币\n- 二代：Mixer6Common = 黑暗（主要用于涉及虚空与深渊的咒语）\n- 二代：MixerQBoss = 虚空之眼（主要用于涉及天灾与疯狂的咒语）\n\n你想问的是哪一种？说下是一代还是二代、在哪个界面看到的，我能查得更准。",
+      "source": "zh-CN 文本里搜「黑魂」零命中；「黑暗」对应 Mixer6Common，「虚空之眼」对应 MixerQBoss（均来自 HelpText/LootData）。",
+      "game": "both"
+    },
+    {
+      "id": "slang_gray_vanish",
+      "title": "「灰飞烟灭」是什么效果",
+      "aliases": [
+        "灰飞烟灭",
+        "烟消云散",
+        "灰飞"
+      ],
+      "answer": "「灰飞烟灭」在游戏里**不是技能名**，而是台词里的修辞。相关资料库能查到的：\n\n- 一代阿喀琉斯、得墨忒尔的对话里出现过这个词（只是形容消灭敌人）\n- 二代克罗诺斯、普罗米修斯、俄耳甫斯的台词里也有\n\n如果你是在说某个**具体机制**，请描述一下场景，可能是：\n1. **克罗诺斯的「时间掠夺」**——场地上的黑色球体被吸取后范围扩大\n2. **提丰的毁灭技能**——把人击落\n3. 某个 boss 的秒杀机制\n\n玩家群里常说的「灰飞烟灭」更可能指**被 boss 一击清空血量**，这属于战斗机制而非祝福效果。告诉我具体是哪场 boss 战，我查对应的遭遇数据。",
+      "source": "搜「灰飞烟灭」命中 8 处，全是对话台词（Skelly_0003 / Demeter_0025 / Chronos_1077 / Prometheus_0085 等），无技能条目。",
+      "game": "both"
+    }
+  ]
+}

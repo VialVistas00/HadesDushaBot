@@ -1,0 +1,45 @@
+# 发布副本规则：受保护的基线保持一致。同步前复核 diff 与秘密信息。
+
+# 大型模型与索引（在 Release 资源包）
+hades-kb/models/
+hades-kb/index/
+hades-kb/raw/
+
+# 工作区参考与打包快照
+_ref/
+_work/from-aliyun/
+_work/deploy_vec.tar
+_work/hades-kb.tar.gz
+_work/qq-bridge.tar.gz
+_work/preset-pack.tar.gz
+_work/scripts/
+_work/vm-scripts/
+
+# 缓存、临时文件与会话状态
+node_modules/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+*.tmp
+*.log
+_work/vm-logs/
+_work/*.out
+_work/*.err
+
+# 历史/临时凭据文件
+.env
+.env.*
+*.key
+*.pem
+*.p12
+hosts.yml
+*credentials*
+**/.git/
+**/.git-credentials
+**/config.json
+*secret*
+*token*
+*.bak
+*.bak-*
+*.snapshot

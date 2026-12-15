@@ -1,0 +1,41 @@
+=== config.json 顶层键 ===
+  dsh
+  role
+  onebot
+  ownerQQ
+  sessionCwd
+  workspaceTitle
+  allow
+  deny
+  ignore
+  allowAllWhenEmpty
+  ackMessage
+  sendDelayMs
+  questionTimeoutMs
+  consolePort
+  consoleToken
+  security
+  socialV2
+  agentPreset
+  mode
+
+=== token 相关值（脱敏）===
+  consoleToken = ***  len=0
+
+=== bridge 里 x-agent-token 的校验逻辑 ===
+  L3622:     // 二代会话级隔离：MCP 工具调用时若带 x-agent-token，则必须匹配该会话的 agentToken。
+  L3642:      * `if (x-agent-token && !agentTokenOk(key, token))` 把关的是「这个令牌能不能动这个
+  L3809:       // 各端点用 `if (x-agent-token && !agentTokenOk(...))` 做会话绑定校验，但那个写法在
+  L3823:       // `if (x-agent-token && …)`，放进来就等于退化成管理端全权（confused deputy）。
+  L3825:         const agentToken = req.headers['x-agent-token'];
+  L3866:         if (req.headers['x-agent-token'] === '') {
+  L3871:         if (!closedAgentMedia && socialV2.paused && req.headers['x-agent-token'] && (url.pathname.startsWith('/api/socialV2/') || url.pathname.startsW
+  L3876:         if (!closedAgentMedia && cfg.socialV2?.enabled === false && req.headers['x-agent-token'] && (url.pathname.startsWith('/api/socialV2/') || url.
+  L3881:         if (req.headers['x-agent-token'] && url.pathname.startsWith('/api/socialV2/') && currentMode !== 'reserved2' && !closedAgentMedia) {
+  L3889:         if (req.headers['x-agent-token'] && (adminOnlyV2Paths.includes(url.pathname) || (url.pathname === '/api/socialV2/feedback' && req.method === '
+  L3894:         if (req.headers['x-agent-token'] && (url.pathname === '/api/stickers' || url.pathname.startsWith('/api/stickers/'))) {
+  L3898:         // agent token 默认拒绝：MCP 的 v2 工具同时携带 x-console-token 与 x-agent-token，
+  L3901:         if (req.headers['x-agent-token']) {
+  L3949:           // （旧只读工具的模式探测）不带 x-agent-token，但它同样**绝不能**拿到管理端字段
+  L3952:           if (req.headers['x-agent-token'] || req.headers['x-agent-call'] !== undefined) {
+  L5177:           if (req.headers['x-agent-token'] && !agentTokenOk(key, req.headers['x-agent-token'])) { sendJson({ ok: false, error: 'agent token 无效' }, 403

@@ -1,0 +1,26 @@
+﻿=== socialV2.wake 实际值 ===
+{
+    "defaultMode":  "diving",
+    "preSleepWaitEnabled":  false,
+    "recommendedDefaultInfinite":  true,
+    "recommendedAtMention":  true,
+    "recommendedNameMention":  false,
+    "recommendedQuestion":  false,
+    "recommendedPoke":  false,
+    "recommendedProbability":  0,
+    "recommendedKeywords":  [
+
+                            ],
+    "batchWindowMs":  3000,
+    "maxWakePerMinute":  2,
+    "maxWakePerHour":  30,
+    "noActionLimit":  2
+}
+
+=== 桥接代码里 defaultWakeConfigV2 的判定 ===
+  atMention   = recommendedAtMention   !== false  -> True
+  nameMention = recommendedNameMention !== false  -> False
+  question    = recommendedQuestion    !== false  -> False
+  poke        = recommendedPoke        !== false  -> False
+  probability = 0
+  keywords    = 

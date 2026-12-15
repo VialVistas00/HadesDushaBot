@@ -1,0 +1,44 @@
+backup_done
+
+=== 1) gen_recipes.py ===
+Traceback (most recent call last):
+  File "D:\hades-kb\tools\gen_recipes.py", line 470, in <module>
+    main()
+    ~~~~^^
+  File "D:\hades-kb\tools\gen_recipes.py", line 380, in main
+    g = Gen()
+  File "D:\hades-kb\tools\gen_recipes.py", line 141, in __init__
+    self.graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+
+=== 2) clean_recipe_junk.py ===
+[OK] �������
+  hades1: ɾ�� 0 �������� 218 ��
+  hades2: ɾ�� 0 �������� 557 ��
+
+=== 3) fix_weapon_names.py ===
+[OK] ���� weapon �ֶ� 0 ��
+[!] ���������� ID ����Ŀ 0 ����
+
+=== 4) translate_raw_fields.py ===
+[OK] ���� flat �� 0 �����漰 0 ����Ŀ
+
+=== 5) translate_batch2.py ===
+[OK] �ڶ������� 0 ��
+[OK] ɾ����������Ŀ 0 ��
+  hades1: 218 ��
+  hades2: 557 ��
+
+=== 6) fix_bare_titles.py ===
+[OK] �� ID �������� 0 ��
+[!] ��δ��� 0 ����
+
+=== 7) fix_unnamed.py ===
+[OK] ���� 0 ������������Ŀ
+  hades1: 218 ��
+  hades2: 557 ��
+
+=== 8) merge_faq.py ===
+[OK] �ϲ� 6 �������ļ�
+  �������Ŀ 46 ��
+  hades1: +15 ������ 218 ��
+  hades2: +31 ������ 557 ��

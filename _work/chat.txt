@@ -1,0 +1,17 @@
+﻿=== 所有「工具统一发送」记录（谁在什么时候发了话）===
+[20:35:21] group:958971920 [reserved2] 工具统一发送：成功 1/1 条
+[20:58:12] group:958971920 [reserved2] 工具统一发送：成功 1/1 条
+[21:04:32] group:433850751 [reserved2] 工具统一发送：成功 1/1 条
+
+=== bridge.out 里所有「工具统一发送」===
+21:04:32 [bridge] [reserved2] 工具统一发送 group:433850751: 成功 1/1 条
+21:05:34 [bridge] 工具已发送消息，跳过自动转发 (group:433850751)
+
+=== 触发原因统计（bootstrap 是启动自检，不是闲聊）===
+  21:02:21 [bridge] [reserved2] 计划唤醒 group:433850751（bootstrap），3s 后发送
+  21:02:24 [bridge] [reserved2] 唤醒 group:433850751（bootstrap）
+  21:02:59 [bridge] [reserved2] 计划唤醒 group:958971920（bootstrap），3s 后发送
+  21:03:02 [bridge] [reserved2] 唤醒 group:958971920（bootstrap）
+  21:04:32 [bridge] [reserved2] 已安排回复检查唤醒 group:433850751，45s 后检查
+  21:05:49 [bridge] [reserved2] 计划唤醒 group:433850751（atMention），3s 后发送
+  21:05:52 [bridge] [reserved2] 唤醒 group:433850751（atMention）

@@ -1,0 +1,41 @@
+{
+  "_readme": "纱线效果的最终修正版。关键：AddSuperRarityBoost 只是挂 SuperTemporaryBoonRarityTrait，真正的『提一档』由 GetUpgradedRarity 的映射表实现，与 RarityBonus 权重无关。",
+  "entries": [
+    {
+      "id": "sys_rarity_upgrade",
+      "title": "《Hades》祝福稀有度「提一档」是怎么实现的",
+      "kind": "系统机制",
+      "game": "hades1",
+      "aliases": [
+        "提一档",
+        "升一档稀有度",
+        "稀有度提升",
+        "GetUpgradedRarity",
+        "稀有度怎么升",
+        "祝福升档",
+        "稀有度进阶",
+        "稀有度换算"
+      ],
+      "answer": "《Hades》里「提升稀有度」用的是**一档一档往上推**的映射表，不是百分比加成。\n\n【映射表】 UpgradeChoice.lua:610-623\n```lua\nfunction GetUpgradedRarity( baseRarity )\n    local rarityTable =\n    {\n        Common = \"Rare\",\n        Rare   = \"Epic\",\n        Epic   = \"Heroic\",\n    }\n    return rarityTable[baseRarity]\nend\n```\n\n普通 → 稀有 → 史诗 → 英雄\n英雄再往上没有映射（返回 nil），也就是到顶了。\n\n【五档顺序】 UpgradeChoice.lua:605-608\nCommon（普通）→ Rare（稀有）→ Epic（史诗）→ Heroic（英雄）→ Legendary（传说）\n\n注意映射表只写到 Heroic，Legendary（传说）不在自动升档范围内 ——\n传说一般是神的专属祝福，不能靠升档得到。\n\n【哪些东西会用这个】\n· 欧律狄刻的「提升后续稀有度」奖励 → AddSuperRarityBoost\n· 祝福升级类消耗品\n· 部分事件奖励\n\n【为什么没有统一倍率】\n每个祝福在每一档的具体数值是单独写在 TraitData 里的。\n例如某个祝福：\n  普通档 +20%\n  稀有档 +30%\n  史诗档 +40%\n这些是各写各的数字，没有「稀有 = 普通 × 1.5」这种公式。\n所以「提一档等于加多少」必须具体到某个祝福才能回答。",
+      "source": "Scripts/UpgradeChoice.lua:605-623（rarityOrdering + GetUpgradedRarity）；Scripts/TraitScripts.lua:2380（AddSuperRarityBoost）"
+    },
+    {
+      "id": "val_yarn_two_kinds",
+      "title": "纱线有两种：井里的普通纱线 vs 欧律狄刻的强化纱线",
+      "kind": "数值数据",
+      "game": "hades1",
+      "aliases": [
+        "两种纱线",
+        "纱线区别",
+        "强化纱线",
+        "普通纱线",
+        "TemporaryBoonRarityTrait",
+        "SuperTemporaryBoonRarityTrait",
+        "欧律狄刻纱线",
+        "井里纱线"
+      ],
+      "answer": "游戏里有**两种**纱线，效果机制完全不同，经常被混为一谈。\n\n【一、TemporaryBoonRarityTrait —— 井里卖的普通纱线】\n· 价格：70\n· 来源：卡戎之井（商店）\n· 可用次数：1（只作用于下一个祝福）\n· 机制：**加权**\n```lua\nRarityBonus =\n{\n    RareBonus = 1,\n    EpicBonus = 0.25,\n    LegendaryBonus = 0.1,\n}\n```\n这些数加到 RoomManager.lua:2748-2762 的 rareRoll / epicRoll / legendaryRoll 上，\n也就是提高「抽到那一档的概率权重」。\n\n【二、SuperTemporaryBoonRarityTrait —— 欧律狄刻给的强化纱线】\n· 来源：欧律狄刻的祝福（选「提升后续稀有度」那项）\n· 可用次数：3\n· 机制：**真·提一档**\n```lua\nfunction AddSuperRarityBoost()\n    AddTraitToHero({ TraitName = \"SuperTemporaryBoonRarityTrait\" })\nend\n```\n走的是 GetUpgradedRarity 的映射表（普通→稀有→史诗→英雄）。\n\n【怎么区分】\n· 井里花 70 买的、只能用 1 次 → 加权型\n· 欧律狄刻给的、能用 3 次 → 提档型\n\n【共同点】\n两者都只影响「你接下来遇到的祝福」，不是永久 buff。",
+      "source": "Scripts/TraitData.lua:20083-20096（TemporaryBoonRarityTrait，Cost=70，RemainingUses=1）；Scripts/TraitData.lua:20098-20110（SuperTemporaryBoonRarityTrait，RemainingUses=3）；Scripts/Interactables.lua:657-659（欧律狄刻调用）；Scripts/RoomManager.lua:2748-2762（加权）；Scripts/UpgradeChoice.lua:610-623（提档）"
+    }
+  ]
+}

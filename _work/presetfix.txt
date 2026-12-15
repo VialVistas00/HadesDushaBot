@@ -1,0 +1,17 @@
+﻿agentPreset = hades-qa
+socialV2.agentPreset = 
+mode = 
+socialV2.wake.recommendedAtMention = True
+socialV2.wake.recommendedNameMention = False
+socialV2.wake.recommendedQuestion = False
+
+=== 重启日志 ===
+[bridge] 检测到过期锁文件（PID 不存在或为空），删除后重试…
+20:15:13 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:15:13 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:15:13 [bridge] 连接 DSH 事件流…
+20:15:13 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:15:13 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:15:13 [bridge] 机器人昵称: 杜莎
+20:15:13 [bridge] DSH 已就绪（模式: reserved2）
+20:15:13 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器

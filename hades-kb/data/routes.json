@@ -1,0 +1,46 @@
+{
+  "_readme": "Hades II 路线解锁与关键系统。数据全部来自源码，每个结论都能回溯行号。",
+  "entries": [
+    {
+      "id": "route_surface_unlock",
+      "title": "《Hades II》怎么解锁地表（奥林匹斯山）路线",
+      "kind": "路线解锁",
+      "game": "hades2",
+      "aliases": ["地表路线怎么解锁", "怎么去地表", "奥林匹斯山怎么去", "地表门打不开",
+                  "通往地表的路", "地表路线", "上地表", "神仙山怎么去", "AltRunDoor",
+                  "畅通无阻", "地表门锁着", "怎么去奥林匹斯"],
+      "answer": "地表（奥林匹斯山）路线的门，在冥府起点的**第二个门**。解锁只需要买一个坩埚咒语。\n\n**【核心条件】\n在赫卡忒的坩埚（Cauldron / CriticalItemShop）里，购买名为「畅通无阻」的咒语。\n内部 ID：WorldUpgradeAltRunDoor\n游戏内描述：「获得穿过【受护屏障】的能力，比如拦在通往地表之路的那道……」\n\n**【购买所需材料】\n· 摩吕草（PlantFMoly）× 3\n· 玄象砂（MixerFBoss）× 1\n· 暗影（MixerShadow）× 1\n\n**【前置条件】\n必须先听过以下两条对话之一（才会在坩埚里出现这一项）：\n· HecateAboutHermes01（赫卡忒谈赫尔墨斯）\n· HecateBossAboutHermes02（击败赫卡忒后谈赫尔墨斯）\n\n**【买到之后】\n地表门的判定逻辑（DeathLoopData.lua:6955-6961）：\n  必须满足：PathTrue = { GameState.WorldUpgrades.WorldUpgradeAltRunDoor }\n  同时满足：NamedRequirementsFalse = { SurfaceRouteLockedByTyphonKill }\n\n**【一个容易误会的点】\n买到「畅通无阻」之后，如果同时满足「击败过堤丰」且「还没到真结局」，\n地表门会**再次上锁**（叫 SurfaceRouteLockedByTyphonKill）。\n这是剧情设计，不是 bug —— 那段时间塞勒涅会离队。\n打完真结局（ReachedTrueEnding）之后自动解锁。",
+      "source": "raw/hades2/Scripts/WorldUpgradeData.lua 里 WorldUpgradeAltRunDoor 定义（含 Cost 与 GameStateRequirements）；raw/hades2/Scripts/DeathLoopData.lua:6919-6968（锁定门 558268 与解锁门 555784 的 SetupGameStateRequirements）；raw/hades2/Scripts/RequirementsData.lua:3250-3258（SurfaceRouteLockedByTyphonKill 定义）；HelpText.zh-CN.sjson:5880-5882（中文名与描述）"
+    },
+    {
+      "id": "route_surface_locked_by_typhon",
+      "title": "地表门为什么又被锁了（SurfaceRouteLockedByTyphonKill）",
+      "kind": "路线解锁",
+      "game": "hades2",
+      "aliases": ["地表门又锁了", "为什么去不了地表", "地表路线被锁", "SurfaceRouteLockedByTyphonKill",
+                  "打完堤丰去不了地表", "地表锁了", "塞勒涅不见了"],
+      "answer": "这是**设计上的第二次上锁**，不是 bug。\n\n**【判定逻辑】**（RequirementsData.lua:3250-3258）\nSurfaceRouteLockedByTyphonKill 成立 = 同时满足：\n1. TyphonDefeatedWithStormStop = true —— 用「停风暴」咒语击败过堤丰\n2. ReachedTrueEnding = false —— 还没打通真结局\n\n**【什么时候会触发这个状态】**\n必须先在坩埚买到另一个咒语「停息风暴」（WorldUpgradeStormStop），\n然后用它真正击败堤丰（CheckTyphonReward 函数会设置 TyphonDefeatedWithStormStop = true）。\n没买「停息风暴」的话，击败堤丰不会置这个标记。\n\n**【影响】\n· 地表门重新变成「前往地表？」（锁定文本）\n· 塞勒涅在这段时间不在队伍里（SpellDropRequirements 里显式写了 NamedRequirementsFalse）\n\n**【怎么解除】\n打通真结局（ReachedTrueEnding = true）后自动解除。",
+      "source": "raw/hades2/Scripts/RequirementsData.lua:3250-3258（定义）+ L1352（塞勒涅缺席）；raw/hades2/Scripts/PresentationBiomeQ.lua:2400-2422（CheckTyphonReward 写入 TyphonDefeatedWithStormStop）；raw/hades2/Scripts/DeathLoopData.lua:6937-6940（门的上锁条件）"
+    },
+    {
+      "id": "worldupgrade_storm_stop",
+      "title": "「停息风暴」咒语怎么获得（WorldUpgradeStormStop）",
+      "kind": "路线解锁",
+      "game": "hades2",
+      "aliases": ["停息风暴", "WorldUpgradeStormStop", "风暴怎么停", "堤丰怎么打",
+                  "怎么打堤丰", "停风暴", "StormStop"],
+      "answer": "「停息风暴」是打通真结局线的关键咒语，在赫卡忒的坩埚购买。\n\n**【购买材料】**\n· 玄象砂（MixerIBoss）× 1\n· 虚空之眼（MixerQBoss）× 4\n· 哈迪斯之矛点（HadesSpearPoints）× 1\n\n**【出现条件】**（满足其一即可）\n· 听过对话 HecateAboutStormStop01（赫卡忒谈停息风暴）\n· 或者 StoryResetCount ≥ 1（做过一次故事重置的话，开局直接可见）\n\n**【买到之后有什么用】**\n用它击败堤丰，才会把 TyphonDefeatedWithStormStop 置为 true。\n注意：没用这个咒语的话，即使击败堤丰也不会置位，也就推不动真结局线。\n\n**【和相关系统的关系】**\n买到并击败堤丰之后，地表门会暂时上锁（见 SurfaceRouteLockedByTyphonKill 那条），\n直到打通真结局才恢复。",
+      "source": "raw/hades2/Scripts/WorldUpgradeData.lua 里 WorldUpgradeStormStop 定义（Cost + GameStateRequirements）；raw/hades2/Scripts/PresentationBiomeQ.lua:2400-2420（CheckTyphonReward 里检查 WorldUpgradeStormStop）"
+    },
+    {
+      "id": "route_underworld_vs_surface",
+      "title": "《Hades II》两条主线路线怎么选（冥界 vs 地表）",
+      "kind": "路线解锁",
+      "game": "hades2",
+      "aliases": ["两条路线怎么选", "冥界还是地表", "怎么切换路线", "地下和地表",
+                  "岔路口选哪边", "往上走还是往下走", "路线选择"],
+      "answer": "《Hades II》从冥府起点（十字路口）出去，有两个门：\n\n**【门 1：冥界路线（往下）】**\n门的对象 ID 420947，起点 Biome = \"F\"\n一开始就有，不需要解锁。\n路线：埃费拉城 → 冥界各层 → 最终是克罗诺斯\n\n**【门 2：地表路线（往上，奥林匹斯山）】**\n门的对象 ID 555784（解锁后）/ 558268（锁定时）\n起点 Biome = \"N\"\n需要先买坩埚咒语「畅通无阻」（WorldUpgradeAltRunDoor）\n路线：地表 → 奥林匹斯山 → 最终是堤丰\n\n**【怎么选】**\n两个门都在起点区域，走过去按交互键即可。哪个先做没有强制顺序，\n但真结局线需要两条路线都推进（要打克罗诺斯，也要用「停息风暴」打堤丰）。",
+      "source": "raw/hades2/Scripts/DeathLoopData.lua:6882-6916（冥界门 420947，StartingBiome=F）+ L6919-6968（地表门 555784/558268，StartingBiome=N）"
+    }
+  ]
+}

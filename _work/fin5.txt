@@ -1,0 +1,13 @@
+  YAML_OK entries=6
+
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== MCP 进程 ===
+  hades-kb
+  onebot
+
+=== 对话数据 ===
+  dialogs.json = 1496.5KB

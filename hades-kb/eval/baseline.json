@@ -1,0 +1,2084 @@
+{
+ "at": "2026-11-27T10:40:51",
+ "total": 162,
+ "answer_hit": 26,
+ "mine_hit": 144,
+ "by_layer": {
+  "L2-numeric": {
+   "n": 100,
+   "a": 15,
+   "m": 99
+  },
+  "L3-real": {
+   "n": 22,
+   "a": 4,
+   "m": 18
+  },
+  "L5-unlock": {
+   "n": 40,
+   "a": 7,
+   "m": 27
+  }
+ },
+ "details": [
+  {
+   "id": "L2-001",
+   "layer": "L2-numeric",
+   "question": "阿里阿德涅的纱线的价格是多少",
+   "keys": [
+    "70.0",
+    "70"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-002",
+   "layer": "L2-numeric",
+   "question": "幽灵洋葱效果有多强",
+   "keys": [
+    "50.0",
+    "50"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-003",
+   "layer": "L2-numeric",
+   "question": "雅典娜之援的加成是多少",
+   "keys": [
+    "1.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-004",
+   "layer": "L2-numeric",
+   "question": "阿瑞斯之援要多少冥币",
+   "keys": [
+    "25",
+    "25.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-005",
+   "layer": "L2-numeric",
+   "question": "轰鸣之环持续多久",
+   "keys": [
+    "0.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-006",
+   "layer": "L2-numeric",
+   "question": "阿喀琉斯形态的加成是多少",
+   "keys": [
+    "0.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-007",
+   "layer": "L2-numeric",
+   "question": "神圣复仇加多少",
+   "keys": [
+    "2",
+    "2.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-008",
+   "layer": "L2-numeric",
+   "question": "叱咤风云的冷却时间",
+   "keys": [
+    "0.25"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-009",
+   "layer": "L2-numeric",
+   "question": "阿努比斯形态效果有多强",
+   "keys": [
+    "1.1"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-010",
+   "layer": "L2-numeric",
+   "question": "摩莉甘形态造成多少伤害",
+   "keys": [
+    "20.0",
+    "20"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-011",
+   "layer": "L2-numeric",
+   "question": "美狄亚形态效果有多强",
+   "keys": [
+    "1.3"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-012",
+   "layer": "L2-numeric",
+   "question": "海拉形态效果有多强",
+   "keys": [
+    "0.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-013",
+   "layer": "L2-numeric",
+   "question": "苏帕伊形态加多少",
+   "keys": [
+    "0.9"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-014",
+   "layer": "L2-numeric",
+   "question": "涅伽尔形态效果有多强",
+   "keys": [
+    "21",
+    "21.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-015",
+   "layer": "L2-numeric",
+   "question": "心灵屏障冷却多久",
+   "keys": [
+    "3",
+    "3.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-016",
+   "layer": "L2-numeric",
+   "question": "危险爆破造成多少伤害",
+   "keys": [
+    "20.0",
+    "20"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-017",
+   "layer": "L2-numeric",
+   "question": "长明蓄力时间",
+   "keys": [
+    "0.1"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-018",
+   "layer": "L2-numeric",
+   "question": "迪奥尼索司之援要多少冥币",
+   "keys": [
+    "25",
+    "25.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-019",
+   "layer": "L2-numeric",
+   "question": "充能投枪效果有多强",
+   "keys": [
+    "0.8"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-020",
+   "layer": "L2-numeric",
+   "question": "阿弗洛狄忒之援提升多少",
+   "keys": [
+    "5",
+    "5.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-021",
+   "layer": "L2-numeric",
+   "question": "极速砍杀持续多久",
+   "keys": [
+    "0.12"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-022",
+   "layer": "L2-numeric",
+   "question": "护体涂层加多少",
+   "keys": [
+    "100.0",
+    "100"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-023",
+   "layer": "L2-numeric",
+   "question": "完美无瑕效果有多强",
+   "keys": [
+    "1.1",
+    "1.10"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-024",
+   "layer": "L2-numeric",
+   "question": "热力奔行的冷却时间",
+   "keys": [
+    "0.2"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-025",
+   "layer": "L2-numeric",
+   "question": "匿踪寻仇加多少",
+   "keys": [
+    "1.7"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-026",
+   "layer": "L2-numeric",
+   "question": "湿婆形态提升多少",
+   "keys": [
+    "2",
+    "2.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-027",
+   "layer": "L2-numeric",
+   "question": "仓促混沌的伤害数值",
+   "keys": [
+    "500.0",
+    "500"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-028",
+   "layer": "L2-numeric",
+   "question": "宙斯之援买要多少钱",
+   "keys": [
+    "25",
+    "25.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-029",
+   "layer": "L2-numeric",
+   "question": "纯净的加成是多少",
+   "keys": [
+    "50.0",
+    "50"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-030",
+   "layer": "L2-numeric",
+   "question": "冥界碎片效果有多强",
+   "keys": [
+    "6.0",
+    "6"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-031",
+   "layer": "L2-numeric",
+   "question": "伴偶菲迪持续多久",
+   "keys": [
+    "30.0",
+    "30"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-032",
+   "layer": "L2-numeric",
+   "question": "塔罗斯形态加多少",
+   "keys": [
+    "0.10",
+    "0.1"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-033",
+   "layer": "L2-numeric",
+   "question": "闪避#Echo1闪避#Prev#Echo2闪避提升多少",
+   "keys": [
+    "0.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-034",
+   "layer": "L2-numeric",
+   "question": "破浪奔行冷却多久",
+   "keys": [
+    "0.05"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-035",
+   "layer": "L2-numeric",
+   "question": "厄里斯的手环的价格是多少",
+   "keys": [
+    "30.0",
+    "30"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-036",
+   "layer": "L2-numeric",
+   "question": "洪水汇流加多少",
+   "keys": [
+    "4",
+    "4.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-037",
+   "layer": "L2-numeric",
+   "question": "哈迪斯之援提升多少",
+   "keys": [
+    "1.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-038",
+   "layer": "L2-numeric",
+   "question": "蓄势待发的持续时间",
+   "keys": [
+    "0.2"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-039",
+   "layer": "L2-numeric",
+   "question": "倪克斯形态效果有多强",
+   "keys": [
+    "0.15"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-040",
+   "layer": "L2-numeric",
+   "question": "关羽形态提升多少",
+   "keys": [
+    "0.3"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-041",
+   "layer": "L2-numeric",
+   "question": "杀阵射击的冷却时间",
+   "keys": [
+    "2",
+    "2.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-042",
+   "layer": "L2-numeric",
+   "question": "涅墨西斯的徽证买要多少钱",
+   "keys": [
+    "60",
+    "60.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-043",
+   "layer": "L2-numeric",
+   "question": "巨象火箭效果有多强",
+   "keys": [
+    "30.0",
+    "30"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-044",
+   "layer": "L2-numeric",
+   "question": "神圣冲刺的持续时间",
+   "keys": [
+    "0.175",
+    "0.17"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-045",
+   "layer": "L2-numeric",
+   "question": "防御架势效果有多强",
+   "keys": [
+    "10.0",
+    "10"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-046",
+   "layer": "L2-numeric",
+   "question": "有氧汇流加多少",
+   "keys": [
+    "4",
+    "4.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-047",
+   "layer": "L2-numeric",
+   "question": "麻痹混沌的冷却时间",
+   "keys": [
+    "1.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-048",
+   "layer": "L2-numeric",
+   "question": "伊克西翁之光买要多少钱",
+   "keys": [
+    "55",
+    "55.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-049",
+   "layer": "L2-numeric",
+   "question": "燃焰焦炭的加成是多少",
+   "keys": [
+    "60",
+    "60.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-050",
+   "layer": "L2-numeric",
+   "question": "冰雪之环持续多久",
+   "keys": [
+    "0.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-051",
+   "layer": "L2-numeric",
+   "question": "暗影扑杀加多少",
+   "keys": [
+    "0.10",
+    "0.1"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-052",
+   "layer": "L2-numeric",
+   "question": "浪潮绝技加多少",
+   "keys": [
+    "25",
+    "25.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-053",
+   "layer": "L2-numeric",
+   "question": "火力支援冷却多久",
+   "keys": [
+    "0.167",
+    "0.17"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-054",
+   "layer": "L2-numeric",
+   "question": "阿尔忒弥斯之援买要多少钱",
+   "keys": [
+    "20.0",
+    "20"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-055",
+   "layer": "L2-numeric",
+   "question": "收割神锋效果有多强",
+   "keys": [
+    "15.0",
+    "15"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-056",
+   "layer": "L2-numeric",
+   "question": "波塞冬的骄傲的持续时间",
+   "keys": [
+    "10.0",
+    "10"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-057",
+   "layer": "L2-numeric",
+   "question": "十步一人提升多少",
+   "keys": [
+    "0.01"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-058",
+   "layer": "L2-numeric",
+   "question": "阿尔忒弥斯形态效果有多强",
+   "keys": [
+    "0.80",
+    "0.8"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-059",
+   "layer": "L2-numeric",
+   "question": "电掣奔行的冷却时间",
+   "keys": [
+    "0.35"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-060",
+   "layer": "L2-numeric",
+   "question": "阿特拉斯穗带要多少冥币",
+   "keys": [
+    "20.0",
+    "20"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-061",
+   "layer": "L2-numeric",
+   "question": "近身透射加多少",
+   "keys": [
+    "2.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-062",
+   "layer": "L2-numeric",
+   "question": "光芒盛宴的持续时间",
+   "keys": [
+    "5",
+    "5.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-063",
+   "layer": "L2-numeric",
+   "question": "安保系统加多少",
+   "keys": [
+    "75",
+    "75.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-064",
+   "layer": "L2-numeric",
+   "question": "结缘奔行的冷却时间",
+   "keys": [
+    "0.2"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-065",
+   "layer": "L2-numeric",
+   "question": "波塞冬之援的价格是多少",
+   "keys": [
+    "25",
+    "25.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-066",
+   "layer": "L2-numeric",
+   "question": "纵情忘忧的加成是多少",
+   "keys": [
+    "50.0",
+    "50"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-067",
+   "layer": "L2-numeric",
+   "question": "至高无上加多少",
+   "keys": [
+    "178",
+    "178.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-068",
+   "layer": "L2-numeric",
+   "question": "贯力飞矛冷却多久",
+   "keys": [
+    "0.5"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-069",
+   "layer": "L2-numeric",
+   "question": "拉米亚之眼买要多少钱",
+   "keys": [
+    "25",
+    "25.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-070",
+   "layer": "L2-numeric",
+   "question": "凹陷之石提升多少",
+   "keys": [
+    "0.25"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-071",
+   "layer": "L2-numeric",
+   "question": "罗摩形态效果有多强",
+   "keys": [
+    "0.3"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-072",
+   "layer": "L2-numeric",
+   "question": "翻江倒海的冷却时间",
+   "keys": [
+    "0.75"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-073",
+   "layer": "L2-numeric",
+   "question": "枯骨之诱要多少冥币",
+   "keys": [
+    "60",
+    "60.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-074",
+   "layer": "L2-numeric",
+   "question": "心旷神怡的加成是多少",
+   "keys": [
+    "1.15"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-075",
+   "layer": "L2-numeric",
+   "question": "赤诚如火效果有多强",
+   "keys": [
+    "0.3"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-076",
+   "layer": "L2-numeric",
+   "question": "浪潮打击冷却多久",
+   "keys": [
+    "0.12"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-077",
+   "layer": "L2-numeric",
+   "question": "冥河之抚要多少冥币",
+   "keys": [
+    "55",
+    "55.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-078",
+   "layer": "L2-numeric",
+   "question": "炫目之光的加成是多少",
+   "keys": [
+    "0.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-079",
+   "layer": "L2-numeric",
+   "question": "耀眼惩戒冷却多久",
+   "keys": [
+    "0.15"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-080",
+   "layer": "L2-numeric",
+   "question": "奇美拉肉干要多少冥币",
+   "keys": [
+    "35",
+    "35.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-081",
+   "layer": "L2-numeric",
+   "question": "反射的加成是多少",
+   "keys": [
+    "0.01"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-082",
+   "layer": "L2-numeric",
+   "question": "爆裂决意的冷却时间",
+   "keys": [
+    "0.02"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-083",
+   "layer": "L2-numeric",
+   "question": "火焰战车卸任买要多少钱",
+   "keys": [
+    "75",
+    "75.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-084",
+   "layer": "L2-numeric",
+   "question": "冥府零钱包提升多少",
+   "keys": [
+    "100.0",
+    "100"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-085",
+   "layer": "L2-numeric",
+   "question": "宝藏追踪器的价格是多少",
+   "keys": [
+    "50.0",
+    "50"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-086",
+   "layer": "L2-numeric",
+   "question": "骤然弹雨加多少",
+   "keys": [
+    "0.80",
+    "0.8"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-087",
+   "layer": "L2-numeric",
+   "question": "九头蛇轻饮买要多少钱",
+   "keys": [
+    "45",
+    "45.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-088",
+   "layer": "L2-numeric",
+   "question": "魅影烙印的加成是多少",
+   "keys": [
+    "2",
+    "2.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-089",
+   "layer": "L2-numeric",
+   "question": "塔罗斯的钉子买要多少钱",
+   "keys": [
+    "65.0",
+    "65"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-090",
+   "layer": "L2-numeric",
+   "question": "祝祷呢喃加多少",
+   "keys": [
+    "0.3"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-091",
+   "layer": "L2-numeric",
+   "question": "得墨忒尔之援的价格是多少",
+   "keys": [
+    "25",
+    "25.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-092",
+   "layer": "L2-numeric",
+   "question": "增幅回旋加多少",
+   "keys": [
+    "0.25"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-093",
+   "layer": "L2-numeric",
+   "question": "普罗米修斯之石要多少冥币",
+   "keys": [
+    "50.0",
+    "50"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-094",
+   "layer": "L2-numeric",
+   "question": "遥远的记忆的加成是多少",
+   "keys": [
+    "1.1"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-095",
+   "layer": "L2-numeric",
+   "question": "库克罗普斯肉干买要多少钱",
+   "keys": [
+    "40",
+    "40.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-096",
+   "layer": "L2-numeric",
+   "question": "爆裂装填提升多少",
+   "keys": [
+    "100.0",
+    "100"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-097",
+   "layer": "L2-numeric",
+   "question": "燃烧灵液要多少冥币",
+   "keys": [
+    "10.0",
+    "10"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-098",
+   "layer": "L2-numeric",
+   "question": "索命追猎加多少",
+   "keys": [
+    "20.0",
+    "20"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-099",
+   "layer": "L2-numeric",
+   "question": "自动收回的加成是多少",
+   "keys": [
+    "100.0",
+    "100"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L2-100",
+   "layer": "L2-numeric",
+   "question": "冰川极寒的加成是多少",
+   "keys": [
+    "2",
+    "2.0"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-001",
+   "layer": "L3-real",
+   "question": "巨象火箭是啥数值",
+   "keys": [
+    "30.0",
+    "30"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-002",
+   "layer": "L3-real",
+   "question": "问下麻痹混沌多少",
+   "keys": [
+    "1.5"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-003",
+   "layer": "L3-real",
+   "question": "自动收回到底加多少啊",
+   "keys": [
+    "100.0",
+    "100"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-004",
+   "layer": "L3-real",
+   "question": "波塞冬之援到底加多少啊",
+   "keys": [
+    "25",
+    "25.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-005",
+   "layer": "L3-real",
+   "question": "心灵屏障到底加多少啊",
+   "keys": [
+    "3.0",
+    "3"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-006",
+   "layer": "L3-real",
+   "question": "防御架势提升多少来着",
+   "keys": [
+    "10.0",
+    "10"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-007",
+   "layer": "L3-real",
+   "question": "关羽形态提升多少来着",
+   "keys": [
+    "0.3"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-008",
+   "layer": "L3-real",
+   "question": "破浪奔行到底加多少啊",
+   "keys": [
+    "0.05"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-009",
+   "layer": "L3-real",
+   "question": "普罗米修斯之石是啥数值",
+   "keys": [
+    "50.0",
+    "50"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-010",
+   "layer": "L3-real",
+   "question": "安保系统是啥数值",
+   "keys": [
+    "75",
+    "75.0"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-011",
+   "layer": "L3-real",
+   "question": "问下完美无瑕多少",
+   "keys": [
+    "1.10",
+    "1.1"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-012",
+   "layer": "L3-real",
+   "question": "充能投枪提升多少来着",
+   "keys": [
+    "0.8"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-013",
+   "layer": "L3-real",
+   "question": "问下摩莉甘形态多少",
+   "keys": [
+    "20.0",
+    "20"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-014",
+   "layer": "L3-real",
+   "question": "死亡风格座椅怎么才能搞到",
+   "keys": [
+    "Ending01",
+    "ThanatosGift04",
+    "ThanatosGift03",
+    "HadesAboutOlympianReunionQuest01A",
+    "ThanatosGift05"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-015",
+   "layer": "L3-real",
+   "question": "想拿扎格列欧斯形态要怎么弄",
+   "keys": [
+    "扎格列欧斯形态"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-016",
+   "layer": "L3-real",
+   "question": "暗夜形态怎么才能搞到",
+   "keys": [
+    "HecateBossGrantsWeaponUpgradeSystem01",
+    "HecateGrantsWeaponUpgradeSystem01"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-017",
+   "layer": "L3-real",
+   "question": "蒙福有方怎么才能搞到",
+   "keys": [],
+   "answer_hit": null,
+   "mine_hit": null,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-018",
+   "layer": "L3-real",
+   "question": "贝奥武夫形态解锁条件是什么",
+   "keys": [
+    "ChaosRevealsBeowulfAspect01"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-019",
+   "layer": "L3-real",
+   "question": "赫尔墨斯怎么才能搞到",
+   "keys": [
+    "HermesGift08B",
+    "HermesGift08",
+    "HermesAboutPlume02"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-020",
+   "layer": "L3-real",
+   "question": "扎格列欧斯形态怎么才能搞到",
+   "keys": [
+    "扎格列欧斯形态"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-021",
+   "layer": "L3-real",
+   "question": "月之结界怎么才能搞到",
+   "keys": [],
+   "answer_hit": null,
+   "mine_hit": null,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L3-022",
+   "layer": "L3-real",
+   "question": "亚瑟形态怎么才能搞到",
+   "keys": [
+    "ZagreusHome_2027",
+    "AchillesAboutAchillesAspect01",
+    "AchillesRevealsGuanYuAspect01",
+    "NyxRevealsArthurAspect01",
+    "PersephoneMeeting09",
+    "AchillesAboutChironAspect01"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-001",
+   "layer": "L5-unlock",
+   "question": "路西法形态需要什么条件",
+   "keys": [
+    "ZeusRevealsLuciferAspect01"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-002",
+   "layer": "L5-unlock",
+   "question": "暗夜之母画像怎么解锁",
+   "keys": [
+    "InPartnerConversation",
+    "HadesAboutOlympianReunionQuest01A"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-003",
+   "layer": "L5-unlock",
+   "question": "敌手之誓怎么获得",
+   "keys": [
+    "已见到提西福涅",
+    "已见到阿勒克图"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-004",
+   "layer": "L5-unlock",
+   "question": "赫菲斯托斯怎么解锁",
+   "keys": [
+    "HephaestusGift07"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": true,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-005",
+   "layer": "L5-unlock",
+   "question": "喀耳刻形态怎么获得",
+   "keys": [
+    "暗夜形态"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": true
+  },
+  {
+   "id": "L5-006",
+   "layer": "L5-unlock",
+   "question": "祝福洞悉怎么才能拿到",
+   "keys": [
+    "HermesGift01",
+    "PoseidonGift01",
+    "HephaestusGift01",
+    "ChaosGift01",
+    "AphroditeGift01",
+    "HeraGift01"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": true
+  },
+  {
+   "id": "L5-007",
+   "layer": "L5-unlock",
+   "question": "扎格列欧斯形态怎么获得",
+   "keys": [
+    "扎格列欧斯形态"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-008",
+   "layer": "L5-unlock",
+   "question": "中等规模掠夺需要什么条件",
+   "keys": [],
+   "answer_hit": null,
+   "mine_hit": null,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-009",
+   "layer": "L5-unlock",
+   "question": "卡戎怎么获得",
+   "keys": [
+    "CharonGift08"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-010",
+   "layer": "L5-unlock",
+   "question": "命定干预怎么才能拿到",
+   "keys": [
+    "命定干预"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-011",
+   "layer": "L5-unlock",
+   "question": "扎格列欧斯形态的解锁条件",
+   "keys": [
+    "扎格列欧斯形态"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-012",
+   "layer": "L5-unlock",
+   "question": "低级储钱罐的解锁条件",
+   "keys": [],
+   "answer_hit": null,
+   "mine_hit": null,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-013",
+   "layer": "L5-unlock",
+   "question": "赫尔墨斯怎么解锁",
+   "keys": [
+    "HermesGift08B",
+    "HermesGift08",
+    "HermesAboutPlume02"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-014",
+   "layer": "L5-unlock",
+   "question": "翻修温泉怎么才能拿到",
+   "keys": [
+    "招来毁灭"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-015",
+   "layer": "L5-unlock",
+   "question": "扎格列欧斯形态需要什么条件",
+   "keys": [
+    "扎格列欧斯形态"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-016",
+   "layer": "L5-unlock",
+   "question": "公主肖像画怎么解锁",
+   "keys": [
+    "InPartnerConversation",
+    "HadesAboutOlympianReunionQuest01A"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-017",
+   "layer": "L5-unlock",
+   "question": "阿波罗怎么解锁",
+   "keys": [
+    "ApolloGift07"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": true,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-018",
+   "layer": "L5-unlock",
+   "question": "暗夜形态怎么才能拿到",
+   "keys": [
+    "HecateBossGrantsWeaponUpgradeSystem01",
+    "HecateGrantsWeaponUpgradeSystem01"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": true
+  },
+  {
+   "id": "L5-019",
+   "layer": "L5-unlock",
+   "question": "亚瑟形态怎么获得",
+   "keys": [
+    "ZagreusHome_2027",
+    "AchillesAboutAchillesAspect01",
+    "AchillesRevealsGuanYuAspect01",
+    "NyxRevealsArthurAspect01",
+    "PersephoneMeeting09",
+    "AchillesAboutChironAspect01"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-020",
+   "layer": "L5-unlock",
+   "question": "复仇女神画像怎么才能拿到",
+   "keys": [
+    "HadesAboutOlympianReunionQuest01A",
+    "A_Boss02",
+    "InPartnerConversation",
+    "A_Boss03"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-021",
+   "layer": "L5-unlock",
+   "question": "赫卡忒怎么获得",
+   "keys": [
+    "HecateBathHouseEpilogue01"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-022",
+   "layer": "L5-unlock",
+   "question": "大梦再醒怎么才能拿到",
+   "keys": [
+    "MedeaGrantsHypnosSpell01"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-023",
+   "layer": "L5-unlock",
+   "question": "贝奥武夫形态需要什么条件",
+   "keys": [
+    "ChaosRevealsBeowulfAspect01"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-024",
+   "layer": "L5-unlock",
+   "question": "至福乐土荣誉石窟怎么解锁",
+   "keys": [
+    "C_Intro"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-025",
+   "layer": "L5-unlock",
+   "question": "宙斯怎么才能拿到",
+   "keys": [
+    "ZeusAboutRumors01",
+    "ZeusGift07"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-026",
+   "layer": "L5-unlock",
+   "question": "元素卜筮怎么才能拿到",
+   "keys": [],
+   "answer_hit": null,
+   "mine_hit": null,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-027",
+   "layer": "L5-unlock",
+   "question": "扎格列欧斯形态怎么才能拿到",
+   "keys": [
+    "扎格列欧斯形态"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-028",
+   "layer": "L5-unlock",
+   "question": "冥器主题背景怎么解锁",
+   "keys": [
+    "InPartnerConversation",
+    "HadesAboutOlympianReunionQuest01A"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-029",
+   "layer": "L5-unlock",
+   "question": "杜莎怎么获得",
+   "keys": [
+    "DusaGift05_Alt",
+    "DusaLoungeRenovationQuest02",
+    "DusaLoungeRenovationQuest03",
+    "与圣殿承包商合作，翻新休息室。",
+    "Cosmetic_LoungeRugC",
+    "PersephoneMeeting08"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-030",
+   "layer": "L5-unlock",
+   "question": "月之结界怎么获得",
+   "keys": [],
+   "answer_hit": null,
+   "mine_hit": null,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-031",
+   "layer": "L5-unlock",
+   "question": "扎格列欧斯形态怎么获得",
+   "keys": [
+    "扎格列欧斯形态"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-032",
+   "layer": "L5-unlock",
+   "question": "漂亮的躺椅怎么解锁",
+   "keys": [
+    "InPartnerConversation",
+    "HadesAboutOlympianReunionQuest01A"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-033",
+   "layer": "L5-unlock",
+   "question": "倪克斯怎么获得",
+   "keys": [
+    "NyxChaosReunionQuestComplete",
+    "设法让倪克斯与卡俄斯重聚",
+    "NyxGift08",
+    "NyxGift07",
+    "NyxGift09",
+    "ChaosAboutNyx06"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-034",
+   "layer": "L5-unlock",
+   "question": "魔物解离的解锁条件",
+   "keys": [
+    "HecateAboutStormStop01"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": true,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-035",
+   "layer": "L5-unlock",
+   "question": "扎格列欧斯形态怎么才能拿到",
+   "keys": [
+    "扎格列欧斯形态"
+   ],
+   "answer_hit": true,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-036",
+   "layer": "L5-unlock",
+   "question": "死亡风格座椅怎么获得",
+   "keys": [
+    "Ending01",
+    "ThanatosGift04",
+    "ThanatosGift03",
+    "HadesAboutOlympianReunionQuest01A",
+    "ThanatosGift05"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-037",
+   "layer": "L5-unlock",
+   "question": "西西弗斯的解锁条件",
+   "keys": [
+    "SisyphusGift07_A",
+    "SisyphusGift08_B",
+    "SisyphusGift09_A",
+    "设法赦免西西弗斯",
+    "MegaeraGift10",
+    "SisyphusGift08_A"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-038",
+   "layer": "L5-unlock",
+   "question": "蒙福有方的解锁条件",
+   "keys": [],
+   "answer_hit": null,
+   "mine_hit": null,
+   "answer_penalty": true,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-039",
+   "layer": "L5-unlock",
+   "question": "关羽形态怎么才能拿到",
+   "keys": [
+    "AchillesAboutAchillesAspect01",
+    "AchillesRevealsGuanYuAspect01",
+    "PersephoneMeeting09",
+    "AchillesAboutChironAspect01",
+    "AchillesMiscMeeting02",
+    "AchillesAboutWeaponEnchantments01"
+   ],
+   "answer_hit": false,
+   "mine_hit": false,
+   "answer_penalty": false,
+   "mine_penalty": false
+  },
+  {
+   "id": "L5-040",
+   "layer": "L5-unlock",
+   "question": "桌游专用桌需要什么条件",
+   "keys": [
+    "InPartnerConversation",
+    "HadesAboutOlympianReunionQuest01A"
+   ],
+   "answer_hit": false,
+   "mine_hit": true,
+   "answer_penalty": false,
+   "mine_penalty": false
+  }
+ ]
+}

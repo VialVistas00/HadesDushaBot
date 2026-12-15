@@ -1,0 +1,20 @@
+﻿=== 1. 桥接实际使用的 provider / model ===
+  dsh.provider = packyapi
+  dsh.model    = deepseek-v4-flash
+  dsh.baseUrl  = http://127.0.0.1:3080
+  dsh.authToken(前8位) = REDACTED_PLACEHOLDER
+
+=== 2. DSH profile 里配置了哪些 provider ===
+  L29: providers:
+  provider: packyapi  (L30)
+
+=== 3. 已保存的 API key（凭据存储）===
+  DEEPSEEK_API_KEY: sk-PLACEHOLDER
+  PACKYAPI_API_KEY: sk-PLACEHOLDER
+
+=== 4. 最近的 token 用量记录（哪个 provider 在花） ===
+  {"k":"turn","t":1795612854533,"sid":"qqb-g-433850751-d8b104b9b4fbe297c9df6498c2d8b907","key":"group:433850751","seq":266,"turn":6,"step":2,"retry":0,"model":"deepseek-v4-flash","provider":"packyapi","b":{"cacheMiss":1176
+  {"k":"turn","t":1795612863998,"sid":"qqb-g-433850751-d8b104b9b4fbe297c9df6498c2d8b907","key":"group:433850751","seq":271,"turn":6,"step":3,"retry":0,"model":"deepseek-v4-flash","provider":"packyapi","b":{"cacheMiss":872,
+  {"k":"base","t":1795612927142,"sid":"qqb-g-958971920-9baea23e70e7a3e0d125f6ac34aa5b00","key":"group:958971920","seq":22,"model":"deepseek-v4-flash","provider":"packyapi","b":{"cacheMiss":2839,"cacheHit":27392,"cacheWrite
+  {"k":"base","t":1795612927170,"sid":"qqb-g-433850751-d8b104b9b4fbe297c9df6498c2d8b907","key":"group:433850751","seq":279,"model":"deepseek-v4-flash","provider":"packyapi","b":{"cacheMiss":69393,"cacheHit":1876736,"cacheW
+  {"k":"turn","t":1795615097805,"sid":"qqb-g-433850751-d8b104b9b4fbe297c9df6498c2d8b907","key":"group:433850751","seq":288,"turn":7,"step":1,"retry":0,"model":"deepseek-v4-flash","provider":"packyapi","b":{"cacheMiss":3387

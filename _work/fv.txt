@@ -1,0 +1,25 @@
+YAML_OK entries=6
+
+=== 服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 人格关键规则 ===
+  L22: 【第一件事：按问题类型选对工具（选错等于没查）】
+  L159: 【用 NPC 的原话回答，不要报内部代码名】
+  L187: 【答不上来时怎么处理（六类，实测总结）】
+
+=== 唤醒状态 ===
+  group:433850751
+    mode=diving  atMention=True  nameMention=False  question=False  anyMessage=False
+  group:958971920
+    mode=diving  atMention=True  nameMention=False  question=False  anyMessage=False
+
+=== 库规模 ===
+  hades1= 251 hades2= 593
+
+=== 桥接进程 ===
+  hades-kb
+  onebot

@@ -1,0 +1,18 @@
+﻿=== tool-restrict.log ===
+2026-11-25T12:01:54.958Z restrict mode=inventory hidden=3 absent=80 failed=0
+
+=== dshweb.out 全文 ===
+(node:34756) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `DeepSeek Harness --trace-deprecation ...` to show where the warning was created)
+dsh web: http://127.0.0.1:3080/?token=un1vvwPubqvoS8LmyLIiIanESOUsWtgD0eVD-9lwFV8
+
+=== bridge.out 前 15 行 ===
+[bridge] 检测到过期锁文件（PID 不存在或为空），删除后重试…
+20:02:32 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:02:32 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:02:32 [bridge] 连接 DSH 事件流…
+20:02:32 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:02:32 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:02:32 [bridge] 机器人昵称: 杜莎
+20:02:32 [bridge] DSH 已就绪（模式: chat）
+20:02:32 [bridge] [sticker] 已同步 QQ 收藏表情 15 个（本地库 15 条，via ws）

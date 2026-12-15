@@ -1,0 +1,3 @@
+indent_fixed
+  L217 now: [      7. mcp__hades-kb__hades_stats —— 库规模，一般不用。]
+  YAML_OK entries=6

@@ -1,0 +1,45 @@
+﻿=== 1. 四个任务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== 2. 端口 ===
+  8137 = LISTEN
+  3080 = LISTEN
+  3000 = LISTEN
+  3001 = LISTEN
+  3100 = LISTEN
+
+=== 3. bridge 日志（最近 30 行）===
+[bridge] 检测到过期锁文件（PID 不存在或为空），删除后重试…
+20:21:45 [bridge] 桥接已启动。按 Ctrl+C 退出。
+20:21:45 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+20:21:45 [bridge] 连接 DSH 事件流…
+20:21:45 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+20:21:45 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+20:21:45 [bridge] 机器人昵称: 杜莎
+20:21:45 [bridge] DSH 已就绪（模式: reserved2）
+20:21:45 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器
+20:24:20 [bridge] [reserved2] 计划唤醒 group:958971920（atMention），3s 后发送
+20:24:23 [bridge] [reserved2] 唤醒 group:958971920（atMention）
+20:24:23 [bridge] 设置会话模型失败 qqb-g-958971920-202d39907abbe82ce97d2b548b25917b（reasoningEffort=off，第 1/2 次）: session.selectModel failed: session/model-unavailable: provider "packyapi" model "deepseek-v4-flash" does not support reasoning effort "off"
+20:24:23 [bridge] 已设置会话模型 qqb-g-958971920-202d39907abbe82ce97d2b548b25917b -> packyapi/deepseek-v4-flash (默认)
+20:24:31 [bridge] [reserved2] group:958971920 未设置唤醒条件，发送提醒 (1/2)
+20:24:31 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): @太鼓之达人 关羽形态是永恒之矛的隐藏形态，解锁关键是触发阿喀琉斯的相关对话。前置条件：先在承包商那儿买「委托日志」，打开过武器形态界面，已解锁的武器形态总数≥
+20:24:39 [bridge] [reserved2] group:958971920 连续 2 次唤醒无行动，重置唤醒配置
+20:24:39 [bridge] [reserved2] group:958971920 连续未设置唤醒条件，已重置为默认唤醒配置
+20:24:39 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): 回答完毕，收尾：保持潜水状态（无限，@ 触发），本条已读，不追加发言。
+20:25:19 [bridge] [reserved2] 计划唤醒 group:958971920（atMention），3s 后发送
+20:25:22 [bridge] [reserved2] 唤醒 group:958971920（atMention）
+20:25:29 [bridge] [reserved2] group:958971920 连续未设置唤醒条件，已重置为默认唤醒配置
+20:25:29 [bridge] [reserved2] AI 内部输出（不自动转发）(group:958971920): @做人一地肝胆做人何惧艰险～ 这题超纲了，我只负责《Hades》和《Hades II》的资料，群主牛子这种问题我查不到也不猜。（顺便，之前那位问的「阿卡那牌怎么
+
+=== 4. 当前模式 ===
+  mode = reserved2
+  socialV2.enabled = True
+  socialV2.agentPreset = hades-qa
+  atMention = True
+  allow.groups = 433850751,958971920
+  allow.private = 2733450423
+  allowAllWhenEmpty = False

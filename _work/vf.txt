@@ -1,0 +1,53 @@
+=== ATONLY-FIX 标记位置 ===
+  L4582:           // [ATONLY-FIX] final gate: enforce at-mention only no matter what the model sends
+  L5431:               // [ATONLY-FIX] obey pickWakeTriggersV2 unconditionally
+  L5450:             // [ATONLY-FIX] removed anyMessage=true (bypassed at-mention lock)
+
+=== 修复后的 triggers 段 ===
+  L5429:             triggers: {
+  L5430:               // 只带已知字段（见 WAKE_TRIGGER_KEYS 的说明）；未知键一律丢弃。
+  L5431:               // [ATONLY-FIX] obey pickWakeTriggersV2 unconditionally
+  L5432:               ...pickWakeTriggersV2(inputTriggers, current.triggers),
+  L5433:               keywords: nextKeywords
+  L5434:             },
+  L5435:             // 全局 wake.batchWindowMs 是唯一权威值：AI 不显式传该字段时跟随全局，
+  L5436:             // 不再沿用会话里的旧值（否则旧值会被永久钉死，改全局配置也不生效）。
+  L5437:             batchWindowMs: Number.isFinite(Number(input.batchWindowMs)) && Number(input.batchWindowMs) >= 1000
+  L5438:               ? Math.min(3600000, Math.round(Number(input.batchWindowMs)))
+  L5439:               : (Number(cfg.socialV2?.wake?.batchWindowMs) >= 1000
+  L5440:                 ? Math.min(3600000, Math.round(Number(cfg.socialV2.wake.batchWindowMs)))
+  L5441:                 : current.batchWindowMs)
+  L5442:           };
+  L5443:           // 从 active 切回 diving 时，若 AI 没显式保留 anyMessage，则清除，避免“潜水=每条都唤醒”的语义矛盾。
+  L5444:           if (next.mode === 'diving' && !('anyMessage' in inputTriggers)) {
+  L5445:             next.triggers.anyMessage = false;
+  L5446:           }
+  L5447:           if (next.mode === 'active') {
+  L5448:             next.infinite = true;
+  L5449:             next.sleepUntil = null;
+  L5450:             // [ATONLY-FIX] removed anyMessage=true (bypassed at-mention lock)
+  L5451:           }
+  L5452:           if (typeof input.infinite === 'boolean' && next.mode !== 'active') next.infinite = input.infinite;
+  L5453:           if (next.infinite) {
+  L5454:             next.sleepUntil = null;
+  L5455:           } else if (input.sleepUntil) {
+  L5456:             const d = new Date(String(input.sleepUntil));
+  L5457:             if (!Number.isNaN(d.getTime())) next.sleepUntil = d.toISOString();
+  L5458:           } else if (Number.isFinite(Number(input.sleepMs))) {
+  L5459:             let ms = Math.max(0, Math.round(Number(input.sleepMs)));
+  L5460:             const minMs = Math.max(0, Number(cfg.socialV2?.wake?.sleepMinMs) || 0);
+  L5461:             const maxMs = Number(cfg.socialV2?.wake?.sleepMaxMs) || 0;
+  L5462:             if (ms < minMs) ms = minMs;
+  L5463:             if (maxMs > 0 && ms > maxMs) ms = maxMs;
+  L5464:             next.sleepUntil = new Date(Date.now() + ms).toISOString();
+  L5465:           } else if (!next.sleepUntil && !next.infinite) {
+  L5466:             // 既没有无限也没有时间：使用推荐默认有限时长
+  L5467:             const recMin = Number(cfg.socialV2?.wake?.recommendedSleepMinMs) || 300000;
+  L5468:             const recMax = Number(cfg.socialV2?.wake?.recommendedSleepMaxMs) || 7200000;
+  L5469:             const ms = recMin + Math.random() * Math.max(0, recMax - recMin);
+  L5470:             next.sleepUntil = new Date(Date.now() + Math.round(ms)).toISOString();
+  L5471:           }
+  L5472:           // 对有限 sleepUntil 也做 min/max clamp，防止绕过 sleepMaxMs
+  L5473:           if (!next.infinite && next.sleepUntil) {
+  L5474:             const maxMs = Number(cfg.socialV2?.wake?.sleepMaxMs) || 0;
+  L5475:             const minMs = Math.max(0, Number(cfg.socialV2?.wake?.sleepMinMs) || 0);

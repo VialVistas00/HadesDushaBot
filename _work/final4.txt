@@ -1,0 +1,11 @@
+=== 最终库规模 ===
+hades1= 218 hades2= 557
+
+=== 残留原始字段名检查 ===
+  ���� 0 ��
+
+=== 重启服务 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running

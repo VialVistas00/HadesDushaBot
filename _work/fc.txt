@@ -1,0 +1,45 @@
+=== L9030-9070 强制收口函数 ===
+  L9030:   function pickWakeTriggersV2(source, fallback = {}) {
+  L9031:     const out = {};
+  L9032:     const src = source && typeof source === 'object' ? source : {};
+  L9033:     const fb = fallback && typeof fallback === 'object' ? fallback : {};
+  L9034:     for (const name of WAKE_TRIGGER_KEYS) {
+  L9035:       const value = Object.prototype.hasOwnProperty.call(src, name) ? src[name] : fb[name];
+  L9036:       if (value !== undefined) out[name] = value;
+  L9037:     }
+  L9038:     // 强制收口：Hades 资料机器人只应在被 @ 时开口。
+  L9039:     // 模型调用 qq_set_wake_config 时经常自作主张把 nameMention / question 打开
+  L9040:     // （实测 2026-11-25：一次唤醒后 triggers 变成 atMention:true, nameMention:true,
+  L9041:     // question:true，随后开始对群友闲聊插话）。配置层关掉不够，这里做最后一道闸。
+  L9042:     const w = cfg.socialV2?.wake ?? {};
+  L9043:     if (w.recommendedNameMention === false) out.nameMention = false;
+  L9044:     if (w.recommendedQuestion === false) out.question = false;
+  L9045:     if (w.recommendedPoke === false) out.poke = false;
+  L9046:     if (w.recommendedAtMention === true) out.atMention = true;
+  L9047:     if (Array.isArray(w.recommendedKeywords) && w.recommendedKeywords.length === 0) out.keywords = [];
+  L9048:     if (Number(w.recommendedProbability) === 0) out.probability = 0;
+  L9049:     out.anyMessage = false;
+  L9050:     return out;
+  L9051:   }
+  L9052: 
+  L9053:   function defaultWakeConfigV2() {
+  L9054:     const w = cfg.socialV2?.wake ?? {};
+  L9055:     const defaultMode = w.defaultMode === 'active' ? 'active' : 'diving';
+  L9056:     const defaultInfinite = w.recommendedDefaultInfinite !== false;
+  L9057:     const recMin = Number(w.recommendedSleepMinMs) || 300000;
+  L9058:     const recMax = Number(w.recommendedSleepMaxMs) || 7200000;
+  L9059:     let finiteMs = recMin + Math.random() * Math.max(0, recMax - recMin);
+  L9060:     const hardMin = Math.max(0, Number(w.sleepMinMs) || 0);
+  L9061:     const hardMax = Number(w.sleepMaxMs) || 0;
+  L9062:     if (hardMin > 0 && finiteMs < hardMin) finiteMs = hardMin;
+  L9063:     if (hardMax > 0 && finiteMs > hardMax) finiteMs = hardMax;
+  L9064:     return {
+  L9065:       mode: defaultMode,
+  L9066:       infinite: defaultInfinite,
+  L9067:       sleepUntil: defaultInfinite ? null : new Date(Date.now() + Math.round(finiteMs)).toISOString(),
+  L9068:       triggers: {
+  L9069:         atMention: w.recommendedAtMention !== false,
+  L9070:         nameMention: w.recommendedNameMention !== false,
+  L9071:         speakerIds: [],
+
+=== 该函数被调用的位置 ===

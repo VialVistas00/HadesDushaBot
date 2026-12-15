@@ -1,0 +1,29 @@
+﻿=== 找 wakePrompt / 唤醒投递的核心函数 ===
+  L3299: const result = await deliverPrompt(key, item.promptText, { farewell: item.farewell, silent: item.silent, media: item.media ?? [], wakeReason: item.wakeReason });
+  L4914: const result = await deliverPrompt(key, promptText, { silent: true });
+  L9885: async function deliverPromptNow(key, promptText, opts = {}) {
+  L9972: function deliverPrompt(key, promptText, opts = {}) {
+  L10018: deliverPrompt(key, promptText, { farewell, media: media ?? [] }).catch((error) => log(`社交投递异常 ${key}: ${error?.message ?? error}`));
+  L11391: const result = await deliverPrompt(key, promptText, { wakeReason: reason });
+  L12031: await deliverPrompt(key, promptText, { media: mediaList });
+  L12052: const result = await deliverPrompt(key, promptText, { media: mediaList });
+  L12524: deliverPrompt(key, buildWakeReminderPromptV2(key)).then((result) => {
+
+=== 找含「唤醒」的提示构造 ===
+  L888: includeInPrompt: true,     // 是否在 qq_get_prompt / 唤醒提示里附带表情摘要与策略
+  L1062: // 同一次唤醒内 buildWakePromptV2 会跑两次，这个窗口内的重复构建沿用上次判定（0 = 关闭去重）
+  L3818: // 本来就**没有**会话令牌（令牌只在 reserved2 的唤醒提示里下发），而 qq_send_group_message
+  L5585: // 内容只在该会话**首次唤醒**（bootstrap）时注入一次，见 buildWakePromptV2。
+  L9925: promptText = buildWakePromptV2(key, opts.wakeReason);
+  L9926: wakeSnapshot = buildWakeSnapshotV2(key);
+  L10391: // 同一次唤醒里 buildWakePromptV2 可能被调用两次（投递 + 复核），
+  L11117: function buildWakeSnapshotV2(key) {
+  L11196: function buildWakePromptV2(key, reason) {
+  L11202: log(`[role] 唤醒提示词：${rolePick.full ? `全量角色卡（${rolePick.text.length} 字符）` : '一行提醒'}「${roleState.role}」`);
+  L11257: // 时间感放在 base 的最末尾：紧接着就是【唤醒】原因与行动指令，位置最显眼。
+  L11269: return `${base}【唤醒】${key}\n原因：你设置的有限潜水时间已到；在你规定的时间内没有任何一项条件被触发，只是因为时间到了所以你被唤醒。\n你可以查看消息，或继续设置新的唤醒条件。`;
+  L11278: return `${base}【唤醒】${key}\n原因：有人拍了一拍（可能拍了你，也可能拍了别人）。\n先看未读/最近消息里的 [拍一拍] 事件：如果是拍你，可以自然回应一句，也可以用 qq_send_poke 回一个拍一拍；如果是拍别
+  L11280: return `${base}【唤醒】${key}\n原因：${reason}${triggeredLine}\n【行动前】先判断：群里在聊什么？热闹还是冷清？有没有人直接找你？对方说完了吗？你有没有真正想说的？\n如果群聊正热但没人叫你，
+  L11283: function buildWakeReminderPromptV2(key) {
+  L11381: const promptText = buildWakePromptV2(key, reason);
+  L12524: deliverPrompt(key, buildWakeReminderPromptV2(key)).then((result) => {

@@ -1,0 +1,32 @@
+=== 形态解锁判定相关 ===
+
+WeaponEnchantment:
+   AchievementData.lua (2)
+   AudioData.lua (4)
+   ConsumableData.lua (1)
+   DeathLoopData.lua (1)
+   EnemyData.lua (8)
+   GameStatsScreen.lua (2)
+
+RequiredMinUnlockedWeaponEnchantments:
+   AchievementData.lua (1)
+   EnemyData.lua (3)
+   LootData.lua (1)
+   NPCData.lua (3)
+   QuestData.lua (1)
+   RunManager.lua (2)
+
+WeaponUpgradeScreen:
+   AudioData.lua (3)
+   ConsumableData.lua (2)
+   DeathLoopData.lua (8)
+   EnemyData.lua (4)
+   Interactables.lua (1)
+   NPCData.lua (4)
+
+CanUpgradeWeapon:
+   WeaponUpgradeScripts.lua (12)
+
+
+=== WeaponUpgradeScreen 解锁逻辑 ===
+  候选: WeaponData.lua

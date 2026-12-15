@@ -1,0 +1,21 @@
+=== SuperTemporaryBoonRarityTrait 全库搜索 ===
+
+--- TraitData.lua (1 处) ---
+  L20098: SuperTemporaryBoonRarityTrait =
+
+--- TraitScripts.lua (1 处) ---
+  L2381: AddTraitToHero({ TraitName = "SuperTemporaryBoonRarityTrait" })
+
+
+=== GetUpgradedRarity 完整实现 ===
+  610: function GetUpgradedRarity( baseRarity )
+  611: 	local rarityTable =
+  612: 	{
+  613: 		Common = "Rare",
+  614: 		Rare = "Epic",
+  615: 		Epic = "Heroic",
+  616: 	}
+  617: 
+  618: 	if HasHeroTraitValue("ReplaceUpgradedRarityTable") then
+  619: 		rarityTable = GetHeroTraitValues("ReplaceUpgradedRarityTable")[1]
+  620: 	end

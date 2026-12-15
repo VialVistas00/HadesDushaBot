@@ -1,0 +1,26 @@
+﻿  node --check: 
+  exit = 0
+
+=== 状态 ===
+  HadesKB = Running
+  NeroNet = Ready
+  DshWeb = Running
+  QqBridge = Running
+
+=== MCP ===
+  C:\Users\HPCT\tools\python\python.exe D:\hades-kb\tools\hades_kb_mcp.py
+  "C:\Program Files\nodejs\node.exe" C:\qq-bridge\src\mcp-onebot-safe.js
+
+=== 日志 ===
+[bridge] 检测到过期锁文件（PID 不存在或为空），删除后重试…
+21:01:53 [bridge] 桥接已启动。按 Ctrl+C 退出。
+21:01:53 [bridge] 控制台未配置 consoleToken，已自动生成并保存到 state/console-token
+21:01:53 [bridge] 连接 DSH 事件流…
+21:01:53 [bridge] 本地控制台已启动：http://127.0.0.1:3100
+21:01:53 [bridge] OneBot 已连接：ws://127.0.0.1:3001/
+21:01:53 [bridge] 机器人昵称: 杜莎
+21:01:53 [bridge] DSH 已就绪（模式: reserved2）
+21:01:53 [bridge] 桥接模式已确定为 reserved2，恢复有限睡眠定时器
+21:02:21 [bridge] [reserved2] 计划唤醒 group:433850751（bootstrap），3s 后发送
+21:02:24 [bridge] [reserved2] 唤醒 group:433850751（bootstrap）
+21:02:25 [bridge] 会话 group:433850751 已挂载 preset hades-qa

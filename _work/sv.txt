@@ -1,0 +1,33 @@
+=== TraitData.lua 数值字段统计 ===
+  RarityBonus: 13 处
+  Cost =: 39 处
+  RemainingUses: 43 处
+  Multiplier: 1812 处
+  Value =: 3612 处
+
+=== 所有带 RarityBonus 的 Trait ===
+  ForceZeusBoonTrait (L19260): RequiredGod = "ZeusUpgrade", RareBonus = { BaseValue = 0.1
+  ForceDemeterBoonTrait (L19295): RequiredGod = "DemeterUpgrade", RareBonus = { BaseValue = 0.1
+  ForceArtemisBoonTrait (L19330): RequiredGod = "ArtemisUpgrade", RareBonus = { BaseValue = 0.1
+  ForceAphroditeBoonTrait (L19365): RequiredGod = "AphroditeUpgrade", RareBonus = { BaseValue = 0.1
+  ForceAresBoonTrait (L19400): RequiredGod = "AresUpgrade", RareBonus = { BaseValue = 0.1
+  ForceAthenaBoonTrait (L19435): RequiredGod = "AthenaUpgrade", RareBonus = { BaseValue = 0.1
+  ForceDionysusBoonTrait (L19470): RequiredGod = "DionysusUpgrade", RareBonus = { BaseValue = 0.1
+  ForcePoseidonBoonTrait (L19505): RequiredGod = "PoseidonUpgrade", RareBonus = { BaseValue = 0.1
+  TemporaryBoonRarityTrait (L20083): RareBonus = 1, EpicBonus = 0.25, LegendaryBonus = 0.1,
+  SuperTemporaryBoonRarityTrait (L20098): RareBonus = 1, EpicBonus = 0.25, LegendaryBonus = 0.1,
+  ChaosBlessingBoonRarityTrait (L42873): RareBonus = { BaseMin = 0.11, BaseMax = 0.20,
+  合计 11 个
+
+=== 配方库里收录了哪些 Trait 数值 ===
+  命中 0 / 11
+    ForceZeusBoonTrait -> 缺
+    ForceDemeterBoonTrait -> 缺
+    ForceArtemisBoonTrait -> 缺
+    ForceAphroditeBoonTrait -> 缺
+    ForceAresBoonTrait -> 缺
+    ForceAthenaBoonTrait -> 缺
+    ForceDionysusBoonTrait -> 缺
+    ForcePoseidonBoonTrait -> 缺
+    TemporaryBoonRarityTrait -> 缺
+    SuperTemporaryBoonRarityTrait -> 缺

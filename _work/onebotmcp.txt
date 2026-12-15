@@ -1,0 +1,30 @@
+﻿=== qq-bridge 里的 onebot MCP 文件 ===
+  src\mcp-host-server.js  4859B
+  src\mcp-onebot-safe.js  89429B
+  src\mcp-snowluma-safe.js  90738B
+  src\mcp-web-search-safe.js  5571B
+  src\onebot-config.js  2668B
+  src\onebot-conn.js  9822B
+  src\onebot-ws-client.js  18822B
+  scripts\check-onebot-status.mjs  2894B
+  scripts\patch-onebot-sdk.mjs  140B
+  scripts\probe-onebot-heartbeat.mjs  3460B
+  scripts\test-audit-security-mcp.mjs  16758B
+  scripts\test-issue-followup-mcp.mjs  13239B
+  scripts\test-mcp-exec.mjs  1867B
+  scripts\test-mcp-host.mjs  1027B
+  scripts\test-mcp-safe.mjs  5236B
+  scripts\test-mcp-servers-stdio.mjs  1857B
+  scripts\test-mcp-web-search.mjs  1698B
+  scripts\test-onebot-conn.mjs  6875B
+  scripts\test-onebot-connection.mjs  1949B
+  scripts\test-onebot-upstream-health.mjs  8734B
+
+=== 是否已有 mcp-onebot-safe.js ===
+  exists = True
+
+=== setup-dsh.mjs 是否存在（它会安装 onebot MCP）===
+  exists = True
+
+=== profile patch 里是否已有 mcp-onebot ===
+  mcp-onebot 出现次数 = 0

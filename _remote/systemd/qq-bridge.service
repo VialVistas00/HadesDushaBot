@@ -1,0 +1,21 @@
+[Unit]
+Description=qq-bridge (QQ <-> DSH bridge)
+After=dsh-web.service neronet.service
+Wants=dsh-web.service neronet.service
+
+[Service]
+Type=simple
+User=root
+Environment=HOME=/root
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=/root/qq-bridge
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 60); do curl -sf --max-time 3 http://127.0.0.1:5100/status 2>/dev/null | grep -q "\"ready\":true" && exit 0; sleep 3; done; exit 0'
+ExecStartPre=-/bin/rm -f /root/qq-bridge/state/bridge.lock
+ExecStart=/usr/bin/node /root/qq-bridge/src/bridge.js
+Restart=always
+RestartSec=15
+TimeoutStartSec=300
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

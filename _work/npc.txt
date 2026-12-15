@@ -1,0 +1,50 @@
+=== NPCData.lua L7510 ===
+  7507: 				OnQueuedFunctionName = "CheckDistanceTriggerThread",
+  7508: 				OnQueuedFunctionArgs = PresetEventArgs.AchillesGreeting,
+  7509: 			},
+  7510: 			AchillesRevealsGuanYuAspect01 =
+  7511: 			{
+  7512: 				Priority = true,
+  7513: 				PlayOnce = true,
+  7514: 				UseableOffSource = true,
+  7515: 				InitialGiftableOffSource = true,
+  7516: 				StatusAnimation = "StatusIconWantsToTalkImportant",
+  7517: 				RequiredCosmetics = { "QuestLog" },
+  7518: 				RequiredScreenViewed = "WeaponUpgradeScreen",
+  7519: 				RequiredMinUnlockedWeaponEnchantments = 5,
+  7520: 				RequiredSeenRooms = { "D_Boss01" },
+  7521: 				RequiredAnyTextLines = { "AchillesMiscMeeting02", "AchillesMiscMeeting04", "AchillesMiscMeeting04_B", "AchillesAboutWeaponEnch
+  7522: 				RequiredFalseTextLinesThisRun = { "PersephoneMeeting08", "PersephoneMeeting09" },
+  7523: 				RequiredFalseFlags = { "InFlashback" },
+  7524: 				EndVoiceLines =
+  7525: 				{
+  7526: 					PreLineWait = 0.5,
+  7527: 					UsePlayerSource = true,
+  7528: 					-- I see you through the eyes of the crimson phoenix...
+  7529: 					{ Cue = "/VO/ZagreusHome_2024" },
+  7530: 				},
+  7531: 				{ Cue = "/VO/Achilles_0166",
+  7532: 					Text = "As you may know, lad, I've a connection to the weapons that you use, having once wielded one of them myself. Of cours
+  7533: 				{ Cue = "/VO/ZagreusHome_2022", Portrait = "Portrait_Zag_Defiant_01", Speaker = "CharProtag",
+  7534: 					PreLineAnim = "ZagreusTalkDenialStart", PreLineAnimTarget = "Hero",
+  7535: 					PostLineAnim = "ZagreusTalkDenialReturnToIdle", PostLineAnimTarget = "Hero",
+  7536: 					Text = "What, you mean a vision from Varatha the Eternal Spear? That's... out of the ordinary, and also a bit concerning. So,
+  7537: 				{ Cue = "/VO/Achilles_0167",
+  7538: 					Text = "Well... I saw a great, bearded warrior. Bigger than me, pitch-black hair. Bearing an aspect of Varatha unlike any wit
+  7539: 				{ Cue = "/VO/ZagreusHome_2023", Portrait = "Portrait_Zag_Empathetic_01", Speaker = "CharProtag",
+  7540: 					PreLineAnim = "ZagreusInteractionThoughtful", PreLineAnimTarget = "Hero",
+  7541: 					Text = "{#DialogueItalicFormat}I see you through the eyes of the crimson phoenix{#PreviousFormat}... I don't understand. What
+  7542: 				{ Cue = "/VO/Achilles_0168",
+  7543: 					Text = "There's one more thing. This was not my first such vision. Long ago... I saw one of Varatha's other bearers. It was {
+  7544: 				OnQueuedFunctionName = "CheckDistanceTriggerThread",
+  7545: 				OnQueuedFunctionArgs = PresetEventArgs.AchillesGreeting,
+  7546: 			},
+  7547: 
+  7548: 			AchillesRevealsGuanYuAspect02 =
+  7549: 			{
+  7550: 				-- SuperPriority = true,
+  7551: 				Priority = true,
+  7552: 				PlayOnce = true,
+  7553: 				UseableOffSource = true,
+  7554: 				RequiredTextLines = { "AchillesRevealsGuanYuAspect01" },
+

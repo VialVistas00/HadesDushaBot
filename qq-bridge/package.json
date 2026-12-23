@@ -1,9 +1,9 @@
 {
   "name": "qq-bridge",
-  "version": "0.2.2-final",
+  "version": "0.2.2-rc1",
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
-  "description": "Bridge between SnowLuma (OneBot v11 / QQ) and DeepSeek Harness Web API: QQ messages become DSH agent prompts, agent replies go back to QQ. Targets the DSH Cookie-auth / slash-RPC / remote.mux protocol generation, so it deliberately names no DSH version here.",
+  "description": "OneBot v11 to DeepSeek Harness bridge; NeroNet adaptation of qq-bridge.",
   "type": "module",
   "engines": {
     "node": ">=22.13.0"
@@ -53,9 +53,8 @@
     "probe:tools": "node scripts/probe-tools.mjs",
     "probe:protocol": "node scripts/probe-020-protocol.mjs",
     "probe:settings": "node scripts/probe-020-settings.mjs",
-    "probe:heartbeat": "node scripts/probe-snowluma-heartbeat.mjs",
+    "probe:heartbeat": "node scripts/probe-onebot-heartbeat.mjs",
     "scan:tool-names": "node scripts/scan-dsh-tool-names.mjs",
-    "postinstall": "node scripts/patch-snowluma-sdk.mjs",
     "privacy-scan": "node scripts/privacy-scan.mjs",
     "privacy-scan:history": "node scripts/privacy-scan.mjs --tracked-only --history",
     "diagnose:acl": "node scripts/diagnose-acl.mjs",
@@ -66,8 +65,6 @@
     "@deepseek-ai/dsh-host-apiproxy": "0.1.1-rc.2",
     "@deepseek-ai/schemastery": "^3.18.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@snowluma/mcp": "^1.14.20",
-    "@snowluma/sdk": "^1.14.20",
     "js-yaml": "^4.3.2",
     "zod": "^4.6.7"
   }

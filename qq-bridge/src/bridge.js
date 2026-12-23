@@ -3,7 +3,7 @@ import { renderPatch } from '../scripts/build-agent-preset-patches.mjs';
 // QQ ↔ DeepSeek Harness 桥接主程序。
 //
 // 链路：
-//   QQ 消息 → SnowLuma (OneBot v11 WS) → 本进程 → DSH Web API session.prompt
+//   QQ 消息 → OneBot (OneBot v11 WS) → 本进程 → DSH Web API session.prompt
 //   DSH agent 回复/提问/审批 → events.mux 事件流 → 本进程 → send_msg → QQ
 //
 // 用法：node src/bridge.js （先编辑 ../config.json）
@@ -17,17 +17,19 @@ import yaml from 'js-yaml';
 import { extractPresetPrefix, presetPromptBlockers, presetPromptWarnings, renderPresetPromptYaml } from './preset-prompt.js';
 import { GEN1_ROLE_LINE_RE, parseRoleSections, roleCharStats, roleSectionReport, selectRoleText } from './role-card.js';
 import { fileURLToPath } from 'node:url';
-import { SnowLumaWebSocketClient, text } from '@snowluma/sdk';
+// NeroNet adaptation: independent OneBot v11 transport.
+import { OneBotWebSocketClient, text } from './onebot-ws-client.js';
+import { resolveOneBotSection } from './onebot-config.js';
 import { NodeApiClient, unwrap, createTurnCollector, discoverDshLaunchToken } from './dsh-client.js';
 import { discoverDshBaseUrl } from './dsh-endpoint.js';
 import { mdToPlain, splitForQQ, truncateText, truncateTextTail } from './md-to-plain.js';
 import { SENSITIVE_RE } from './sensitive.js';
 import { looksLikeUnfinished } from './v2-wait.js';
 import { compactModelMessage, describeAge, sanitizeUntrustedText } from './qq-model-view.js';
-import { safeFetchBuffer, looksLikeImageBuffer } from './safe-fetch.js';
+import { safeFetchBuffer, looksLikeImageBuffer, configureMediaProxy } from './safe-fetch.js';
 import { normalizeImageForModel } from './media-normalize.js';
 import { AUDIO_EXTS, cleanupTemp, describeAudio, formatBytes, formatDuration, inspectAudio, listAudioFiles, parseTargetKey, processAudioVolume, resolveAudioProcessing, resolveAudioSource, safeJoinLibrary } from './send-voice-lib.js';
-import { discoverSnowLumaConnection, persistSnowLumaEndpoint, persistToken } from './snowluma-conn.js';
+import { discoverOneBotConnection, persistOneBotEndpoint, persistToken } from './onebot-conn.js';
 import { hardenDir, manualDirCommand } from './state-acl.mjs';
 import { extractForwardIds, forwardIdFromData, sanitizeForwardId, formatForwardResponse } from './forward.js';
 import { resolvePriceTable } from './model-prices.js';
@@ -227,7 +229,7 @@ function loadOrCreateConsoleToken() {
  *
  * **Windows 上 `mode: 0o600` 是空操作**（实测：chmod 之后 ACL 不变），文件继承父目录 ACL ——
  * 本机 state/console-token 实测为 `NT AUTHORITY\Authenticated Users:(M)`，也就是任何能登录
- * 这台机器的用户都能读走控制台令牌、Snowluma accessToken、各会话 agentToken 和全部 QQ 聊天记录。
+ * 这台机器的用户都能读走控制台令牌、OneBot accessToken、各会话 agentToken 和全部 QQ 聊天记录。
  * 这里用 icacls 切断 state/ 的继承链，只保留「当前用户 + SYSTEM + Administrators」。
  *
  * ⚠️ 具体实现已抽到 `src/state-acl.mjs`（与 scripts/harden-state-acl.mjs 共用同一份）。
@@ -512,7 +514,7 @@ function isSilentMarker(text) {
 
 // DSH MCP 发送类工具：一旦 AI 在回合里调用过这些工具，说明消息已经由工具发出，
 // 桥接应跳过该回合的自动转发，避免“工具发一条 + 自动转发一条”的重复。
-const SEND_TOOL_RE = /^mcp__snowluma__qq_(send_group_message|send_private_message|reply|send_burst|send_message)$/;
+const SEND_TOOL_RE = /^mcp__onebot__qq_(send_group_message|send_private_message|reply|send_burst|send_message)$/;
 function isSendToolName(name) {
   return SEND_TOOL_RE.test(String(name ?? ''));
 }
@@ -720,7 +722,9 @@ function loadConfig() {
       autoDiscoverPort: true,
       ...(file.dsh ?? {})
     },
-    snowluma: { wsUrl: 'ws://127.0.0.1:3001', accessToken: '', ...(file.snowluma ?? {}) },
+    // NeroNet adaptation: explicit OneBot endpoints/tokens with legacy configuration fallback.
+    // (typeof guard: upstream tests evaluate this function without module imports.)
+    onebot: typeof resolveOneBotSection === 'function' ? resolveOneBotSection(file) : { wsUrl: 'ws://127.0.0.1:3001', accessToken: '', ...(file.onebot ?? {}) },
     // 空 => 每个会话在 state/agents/<key> 下建独立工作目录
     sessionCwd: file.sessionCwd ?? '',
     agentPreset: file.agentPreset ?? 'qq-chat',
@@ -976,7 +980,7 @@ function loadConfig() {
     maxPerHour: 10,
     allowAbsolutePath: false,
     // 音量：默认倍数（1 = 原样）+ 智能音量档位 + ffmpeg 位置（空 = 走 PATH）。
-    // SnowLuma 的 record 段没有增益字段，所以音量必须在本地先调好再发。
+    // OneBot 的 record 段没有增益字段，所以音量必须在本地先调好再发。
     defaultVolume: 1,
     loudness: 'normal',
     ffmpegPath: '',
@@ -1033,6 +1037,12 @@ function loadConfig() {
   // authTokenExplicit 记录「token 是用户填的还是这里猜的」，客户端据此排优先级。
   cfg.dsh.authTokenExplicit = Boolean(cfg.dsh.authToken);
   if (!cfg.dsh.authToken) cfg.dsh.authToken = discoverDshLaunchToken();
+  // NeroNet adaptation: optional proxy for QQ media downloads (`onebot.mediaProxy`); a bad value stops the start with a clear message.
+  // (typeof guard: upstream tests evaluate this function without module imports.)
+  if (typeof configureMediaProxy === 'function') {
+    const mediaProxyInUse = configureMediaProxy(cfg.onebot);
+    if (mediaProxyInUse) console.log(`[bridge] QQ 媒体下载经代理 ${mediaProxyInUse}`);
+  }
 
   // 思考强度可能被手工改成非法值（config.json 是用户可编辑的）。DeepSeek 适配器对非法值
   // 会硬拒绝，若直接透传会让每个会话的 selectModel 每次都失败；这里统一规范化并告警。
@@ -1341,9 +1351,9 @@ async function segmentsToText(segments, options = {}) {
         break;
       }
       case 'json': out.push('[卡片消息]'); break;
-      // markdown：SnowLuma 1.14.9 的线上段落是 `{type:'markdown',data:{content}}`。
+      // markdown：OneBot 1.14.9 的线上段落是 `{type:'markdown',data:{content}}`。
       // 上游 1.14.17+（commit 1934e4e7「include text alongside received markdown」）
-      // 起还会带上 `data.text`。两个形状都读，这样将来升级 SnowLuma 运行时不会退化成
+      // 起还会带上 `data.text`。两个形状都读，这样将来升级 OneBot 运行时不会退化成
       // 字面量 `[markdown]` 被喂给模型。SDK 的 KnownMessageSegment 联合里没有 markdown，
       // 所以段类型是运行时多出来的 —— 这正是 default 分支原来会命中的情况。
       case 'markdown': out.push(String(d.text ?? d.content ?? '[Markdown]')); break;
@@ -1370,7 +1380,7 @@ function sanitizeMediaSummary(value, max = 60) {
 // 从 OneBot 消息段中提取图片/表情元数据（不下载字节，仅记录定位信息）。
 // 供一代自动内联、二代按需工具、控制台/日志使用。
 //
-// 字段必须尽量保留：SnowLuma 收到的 QQ 表情包（收藏/市场表情）是 **image 段 +
+// 字段必须尽量保留：OneBot 收到的 QQ 表情包（收藏/市场表情）是 **image 段 +
 // emoji_id/emoji_package_id/key/url**（实测：sub_type 可能是 0，靠 emoji_id 区分），
 // 部分网关实现则用 mface 段。以前只留 file/url/subType/summary，emoji 字段被丢掉，
 // 一旦 get_image 取不到（市场表情不在网关缓存里），就再也没有其它可用的兜底地址。
@@ -1389,7 +1399,7 @@ function extractMediaFromSegments(segments) {
         kind: 'image',
         file: String(d.file ?? ''),
         url: String(d.url ?? ''),
-        // 线上段落字段是 snake_case 的 `sub_type`（SnowLuma 运行时源码里就这么发）；
+        // 线上段落字段是 snake_case 的 `sub_type`（OneBot 运行时源码里就这么发）；
         // 而 SDK 的类型描述的是**内部元素**、拼作 `subType`。两个都读，别只认一个
         // —— 只读 camelCase 的话这里会永远是空串，而且不会有任何报错。
         subType: (d.sub_type ?? d.subType) != null ? String(d.sub_type ?? d.subType) : '',
@@ -1516,7 +1526,7 @@ async function main() {
     stickerStoreWritable = false;
     log(`⚠️ 表情库读取失败，已降级为「只读不写」（不会覆盖原文件）：${error?.message ?? error}`);
   }
-  let stickerSyncedAt = 0; // 上次从 SnowLuma 拉取收藏表情的时间戳（毫秒）
+  let stickerSyncedAt = 0; // 上次从 OneBot 拉取收藏表情的时间戳（毫秒）
   let lastForcedAgentStickerSync = 0; // AI 强制刷新表情库的最小间隔保护
 
   function stickerEnabled() {
@@ -1528,30 +1538,30 @@ async function main() {
     try { saveStickerStore(STICKER_FILE, stickerEntries); } catch (error) { log('保存表情库失败:', error?.message ?? error); }
   }
 
-  // 从 SnowLuma OneBot 拉取 QQ 账号收藏表情（fetch_custom_face_detail），并合并进本地库。
+  // 从 OneBot OneBot 拉取 QQ 账号收藏表情（fetch_custom_face_detail），并合并进本地库。
   // ── 读接口的 HTTP 兜底：WS 挂了不等于网关挂了 ──────────────────────────────
   //
-  // 为什么要有：`fetch_custom_face_detail` 原来只走 SnowLuma 的 WS action，于是
+  // 为什么要有：`fetch_custom_face_detail` 原来只走 OneBot 的 WS action，于是
   // 「WS 正在重连」这段时间里表情库同步必然失败。日志实测 33 次同步里 16 次失败（≈48%），
-  // 全是 `SnowLuma WebSocket closed before opening`；表现就是操作者说的
+  // 全是 `OneBot WebSocket closed before opening`；表现就是操作者说的
   // 「有时读群友的表情包会失败」——库里没有新收藏 ⇒ qq_get_sticker_image 直接报「找不到表情」。
   //
   // 而**同一个网关的 HTTP 口一直是可用的**（onebotSend 发消息、fetch_ptt_text 转写都直接用它）。
   // 读接口没有理由单点依赖 WS。这里只在 WS 失败时兜底，不改变正常路径的延迟。
   async function onebotHttpAction(action, params = {}, { timeoutMs = 15000 } = {}) {
-    const httpUrl = String(cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+    const httpUrl = String(cfg.onebot?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
     const res = await fetch(`${httpUrl}/${action}`, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        ...(cfg.snowluma?.accessToken ? { authorization: `Bearer ${cfg.snowluma.accessToken}` } : {})
+        ...(cfg.onebot?.accessToken ? { authorization: `Bearer ${cfg.onebot.accessToken}` } : {})
       },
       body: JSON.stringify(params ?? {}),
       signal: AbortSignal.timeout(timeoutMs)
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok || body.status !== 'ok' || body.retcode !== 0) {
-      const hint = res.status === 426 ? '（HTTP 426：snowluma.httpUrl 可能指向了 WebSocket 端口）' : '';
+      const hint = res.status === 426 ? '（HTTP 426：onebot.httpUrl 可能指向了 WebSocket 端口）' : '';
       throw new Error(`OneBot HTTP ${action} 失败: ${body.wording || body.retcode || res.status}${hint}`);
     }
     return body;
@@ -1620,7 +1630,7 @@ async function main() {
 
   // ── 语音发送（把准备好的音频当 QQ 语音条发出） ──────────────────────────────
   //
-  // 链路：本地音频文件 → SnowLuma 的 record 段 → 网关自带 SILK 编码 → QQ 语音条。
+  // 链路：本地音频文件 → OneBot 的 record 段 → 网关自带 SILK 编码 → QQ 语音条。
   // 网关侧事实（v1.14.9 源码确认）：record 段的 file 接受本地路径 / file:// / http(s):// / base64://，
   // 非 SILK 的音频由网关的 native ffmpeg addon 自动转成 NT SILK，所以这里不做预转码。
   //
@@ -1814,11 +1824,11 @@ async function main() {
   }
 
   /**
-   * 底层发送：把音频作为 record 段交给 SnowLuma。
+   * 底层发送：把音频作为 record 段交给 OneBot。
    * guard=true（agent 通道）时，发送前必须通过 captureSendGuard —— 会话/模式/白名单任一变
    * 就放弃发送；guard=false（操作者通道）时不套会话闸门（操作者可能不在任何会话里）。
    *
-   * audio 可传音量设置 { volume, normalize, loudness }：SnowLuma 的 record 段没有增益字段，
+   * audio 可传音量设置 { volume, normalize, loudness }：OneBot 的 record 段没有增益字段，
    * 所以音量必须在本地用 ffmpeg 调好再发（临时文件发完即删）。
    */
   async function sendVoiceV2(key, filePath, { guard = false, audit = true, audio = null } = {}) {
@@ -1862,7 +1872,7 @@ async function main() {
         if (assertSendAllowed) assertSendAllowed();
         // 语音条比图片大、要过一次 SILK 转码，给 60s 预算（与文本/图片共用**同一会话**的
         // 发送链，所以这条语音发完之前，本会话后面的文本会自然排队，不会插队到语音前面）。
-        const httpUrl = String(cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+        const httpUrl = String(cfg.onebot?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
         const action = kind === 'private' ? 'send_private_msg' : 'send_group_msg';
         const params = kind === 'private'
           ? { user_id: Number(id), message: [recordSegment] }
@@ -1871,14 +1881,14 @@ async function main() {
           method: 'POST',
           headers: {
             'content-type': 'application/json',
-            ...(cfg.snowluma?.accessToken ? { authorization: `Bearer ${cfg.snowluma.accessToken}` } : {})
+            ...(cfg.onebot?.accessToken ? { authorization: `Bearer ${cfg.onebot.accessToken}` } : {})
           },
           body: JSON.stringify(params),
           signal: AbortSignal.timeout(60000)
         });
         const body = await res.json().catch(() => ({}));
         if (!res.ok || body.status !== 'ok' || body.retcode !== 0) {
-          const hint = res.status === 426 ? '（HTTP 426：snowluma.httpUrl 可能指向了 WebSocket 端口）' : '';
+          const hint = res.status === 426 ? '（HTTP 426：onebot.httpUrl 可能指向了 WebSocket 端口）' : '';
           throw new Error(`OneBot ${action} 失败: ${body.wording || body.retcode || res.status}${hint}`);
         }
         resolveSend(body.data);
@@ -1944,12 +1954,12 @@ async function main() {
   async function verifyVoiceMessageSent(messageId) {
     if (!messageId) return null;
     try {
-      const httpUrl = String(cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+      const httpUrl = String(cfg.onebot?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
       const res = await fetch(`${httpUrl}/get_msg`, {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          ...(cfg.snowluma?.accessToken ? { authorization: `Bearer ${cfg.snowluma.accessToken}` } : {})
+          ...(cfg.onebot?.accessToken ? { authorization: `Bearer ${cfg.onebot.accessToken}` } : {})
         },
         body: JSON.stringify({ message_id: Number(messageId) }),
         signal: AbortSignal.timeout(30000)
@@ -1992,12 +2002,12 @@ async function main() {
     const wantReadback = readback === true;
     if (wantReadback && sent.messageId) {
       try {
-        const httpUrl = String(cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+        const httpUrl = String(cfg.onebot?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
         const res = await fetch(`${httpUrl}/fetch_ptt_text`, {
           method: 'POST',
           headers: {
             'content-type': 'application/json',
-            ...(cfg.snowluma?.accessToken ? { authorization: `Bearer ${cfg.snowluma.accessToken}` } : {})
+            ...(cfg.onebot?.accessToken ? { authorization: `Bearer ${cfg.onebot.accessToken}` } : {})
           },
           body: JSON.stringify({ message_id: String(sent.messageId) }),
           signal: AbortSignal.timeout(30000)
@@ -2049,7 +2059,7 @@ async function main() {
     segments.push({ type: 'image', data: { file: 'base64://' + image.buffer.toString('base64') } });
     const action = kind === 'private' ? 'send_private_msg' : 'send_group_msg';
     const params = kind === 'private' ? { user_id: Number(id), message: segments } : { group_id: Number(id), message: segments };
-    const httpUrl = String(cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+    const httpUrl = String(cfg.onebot?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
     // 与文本发送共用**同一会话**的发送链，保证“先文字后表情”的真人顺序不被并发工具调用打乱。
     let sendResolve;
     let sendReject;
@@ -2067,14 +2077,14 @@ async function main() {
           method: 'POST',
           headers: {
             'content-type': 'application/json',
-            ...(cfg.snowluma?.accessToken ? { authorization: `Bearer ${cfg.snowluma.accessToken}` } : {})
+            ...(cfg.onebot?.accessToken ? { authorization: `Bearer ${cfg.onebot.accessToken}` } : {})
           },
           body: JSON.stringify(params),
           signal: AbortSignal.timeout(15000)
         });
         const body = await res.json().catch(() => ({}));
         if (!res.ok || body.status !== 'ok' || body.retcode !== 0) {
-          const hint = res.status === 426 ? '（HTTP 426：snowluma.httpUrl 可能指向了 WebSocket 端口，请检查 config.json 的 snowluma.httpUrl 是否为 OneBot HTTP API 地址）' : '';
+          const hint = res.status === 426 ? '（HTTP 426：onebot.httpUrl 可能指向了 WebSocket 端口，请检查 config.json 的 onebot.httpUrl 是否为 OneBot HTTP API 地址）' : '';
           throw new Error(`OneBot ${action} 失败: ${body.wording || body.retcode || res.status}${hint}`);
         }
         sendResolve(body.data);
@@ -2144,7 +2154,7 @@ async function main() {
     const media = mediaList[0];
     let file = '';
     if (media?.kind === 'image') {
-      // 优先取图片字节转 base64，避免 SnowLuma 直接下载聊天图片 URL 失败（带签名/防盗链）。
+      // 优先取图片字节转 base64，避免 OneBot 直接下载聊天图片 URL 失败（带签名/防盗链）。
       // 严禁把消息里的原始 media.url / media.file 直接交给 OneBot 去下载：那会绕过 SSRF/本地文件防护。
       const img = await fetchOneBotImage(media);
       if (img?.buffer) {
@@ -2989,7 +2999,7 @@ async function main() {
   // DSH 重启期间收到的 QQ 消息先入队（不丢），DSH 恢复后按序补投。
   let dshReady = false;
   let dshCheckStarted = false;
-  let snowlumaWatchStarted = false; // SnowLuma 上游健康探测只启动一次（见 startSnowlumaWatch）
+  let onebotWatchStarted = false; // OneBot 上游健康探测只启动一次（见 startOneBotWatch）
   let currentMode = 'chat'; // chat | closed-agent | reserved（仿真模式，由 DSH settings / state/mode.json 驱动）
   let lastMode = currentMode;
   // refreshMode() 是否已经给出过**真实**模式。启动早期 currentMode 只是初始值 'chat'，
@@ -3426,25 +3436,25 @@ async function main() {
     setInterval(checkDsh, 5000);
   }
 
-  // ── SnowLuma 上游健康：**连上了 ≠ 收得到** ──────────────────────────────────
+  // ── OneBot 上游健康：**连上了 ≠ 收得到** ──────────────────────────────────
   //
   // 为什么必须有这一段（这是一个真实存在的、被误诊过的失败形态）：
-  // SnowLuma 用原生组件（`native/snowluma-win32-x64.{dll,node}`）挂进 QQ 客户端进程
+  // OneBot 用原生组件（`native/onebot-win32-x64.{dll,node}`）挂进 QQ 客户端进程
   // 才能拿到消息，它自己的日志里管这层叫 `[Hook]`。这层会退化：
   //     WARN [Hook] receive path stale: ... silentFor=136193ms; reporting good=false
-  // 而 **SnowLuma 进程与它的 OneBot WebSocket 都还活着**。于是桥接这边一切正常：
-  // WebSocket 是通的、`bot.on('open')` 打过「SnowLuma 已连接」，控制台没有任何异常，
+  // 而 **OneBot 进程与它的 OneBot WebSocket 都还活着**。于是桥接这边一切正常：
+  // WebSocket 是通的、`bot.on('open')` 打过「OneBot 已连接」，控制台没有任何异常，
   // 但群里一条消息都不来 —— 运维看到的现象是「接了但没反应」，而**没有任何证据指向
-  // SnowLuma 的 hook**，于是被报成「qq-bridge 注入失败」。
+  // OneBot 的 hook**，于是被报成「qq-bridge 注入失败」。
   //
   // 桥接本身**不可能**造成这种失败：它没有任何原生/注入面（依赖全纯 JS，源码里
-  // 没有 .dll/.node/FFI/进程注入），也不启动、不控制 SnowLuma 与 QQ。它能做、也应该做的
+  // 没有 .dll/.node/FFI/进程注入），也不启动、不控制 OneBot 与 QQ。它能做、也应该做的
   // 是**把这个失败变得可诊断**。
   //
-  // 信号从哪来（**两处都实测核对过 SnowLuma 1.14.9 的运行时源码，别凭直觉改**）：
+  // 信号从哪来（**两处都实测核对过 OneBot 1.14.9 的运行时源码，别凭直觉改**）：
   //
   //   ① **心跳载荷里的 `status.good`** —— 权威信号，且是免费的。
-  //      SnowLuma 每 30s 由**自己的定时器无条件**发一个 heartbeat
+  //      OneBot 每 30s 由**自己的定时器无条件**发一个 heartbeat
   //      （`index.mjs` 的 `HEARTBEAT_INTERVAL = 3e4` / `startHeartbeat()`），
   //      载荷里带 `status: { online, good: online && bridge.receiveHealthy }`。
   //      `receiveHealthy` 是它**对「QQ → hook → 我」这条接收链路**的自评，
@@ -3456,21 +3466,21 @@ async function main() {
   //      ⚠️ **不要用 `get_login_info` 取 good**：它只返回 `{ user_id, nickname }`。
   //      取错字段不会报错（SDK 只校验 status/retcode 信封，不校验 data 载荷），
   //      good 会永远停在 null —— 本文件第一版就是这么写的，等于权威信号整条是死代码。
-  //      `src/mcp-snowluma-safe.js` 的 snowluma_status 工具是对的取法（get_login_info
+  //      `src/mcp-onebot-safe.js` 的 onebot_status 工具是对的取法（get_login_info
   //      拿昵称 + get_status 拿 online/good），可对照。
   //
-  //   ③ `bot_status`（账号会话上下线）—— SnowLuma 1.14.17 起才有，老运行时永不触发，
+  //   ③ `bot_status`（账号会话上下线）—— OneBot 1.14.17 起才有，老运行时永不触发，
   //      所以只是加分项，不能作为唯一依据。
   //
-  //   ④ 「距最近一个事件包的时长」—— 只能证明**SnowLuma 进程与 WS 链路还活着**，
+  //   ④ 「距最近一个事件包的时长」—— 只能证明**OneBot 进程与 WS 链路还活着**，
   //      **不能**证明 hook 收得到 QQ 数据（心跳会一直来）。所以它只作为兜底提示，
   //      阈值取很宽，措辞必须留余地。
-  const SNOWLUMA_STATUS_POLL_MS = 60_000;
-  const SNOWLUMA_SILENCE_WARN_MS = Math.max(60_000, Number(cfg.snowluma?.silenceWarnMs) || 10 * 60_000);
-  const snowlumaHealth = {
-    lastPacketAt: 0,      // 最近一个来自 SnowLuma 的事件包（含 meta/心跳）
+  const ONEBOT_STATUS_POLL_MS = 60_000;
+  const ONEBOT_SILENCE_WARN_MS = Math.max(60_000, Number(cfg.onebot?.silenceWarnMs) || 10 * 60_000);
+  const onebotHealth = {
+    lastPacketAt: 0,      // 最近一个来自 OneBot 的事件包（含 meta/心跳）
     lastPacketKind: '',
-    accountOnline: null,  // bot_status 的 online/offline（需要较新的 SnowLuma 运行时）
+    accountOnline: null,  // bot_status 的 online/offline（需要较新的 OneBot 运行时）
     good: null,           // 接收链路健康度：来自心跳 status.good / get_status.good
     goodSource: '',       // 'heartbeat' | 'get_status' —— 便于诊断"这条判断从哪来"
     goodError: '',
@@ -3479,50 +3489,50 @@ async function main() {
     reason: '',
   };
 
-  /** 记录一次"上游还活着"的证据。任何来自 SnowLuma 的事件包都算（含心跳）。 */
+  /** 记录一次"上游还活着"的证据。任何来自 OneBot 的事件包都算（含心跳）。 */
   function noteUpstreamPacket(kind) {
-    snowlumaHealth.lastPacketAt = Date.now();
-    snowlumaHealth.lastPacketKind = String(kind ?? '');
+    onebotHealth.lastPacketAt = Date.now();
+    onebotHealth.lastPacketKind = String(kind ?? '');
   }
 
   /** 记下一次接收链路健康度。@param good - boolean；非布尔值忽略。 */
   function noteReceiveHealth(good, source) {
     if (typeof good !== 'boolean') return;
-    snowlumaHealth.good = good;
-    snowlumaHealth.goodSource = source;
-    snowlumaHealth.goodError = '';
-    snowlumaHealth.goodCheckedAt = Date.now();
+    onebotHealth.good = good;
+    onebotHealth.goodSource = source;
+    onebotHealth.goodError = '';
+    onebotHealth.goodCheckedAt = Date.now();
   }
 
   /** 供 /api/status 与控制台使用的只读快照。 */
-  function snowlumaHealthSnapshot() {
+  function onebotHealthSnapshot() {
     const now = Date.now();
-    const agoMs = snowlumaHealth.lastPacketAt ? now - snowlumaHealth.lastPacketAt : null;
-    const silent = snowlumaHealth.lastPacketAt > 0 && agoMs > SNOWLUMA_SILENCE_WARN_MS;
-    // 只有 SnowLuma **明确自报** good=false 才算"确认坏了"（接收链路）。
+    const agoMs = onebotHealth.lastPacketAt ? now - onebotHealth.lastPacketAt : null;
+    const silent = onebotHealth.lastPacketAt > 0 && agoMs > ONEBOT_SILENCE_WARN_MS;
+    // 只有 OneBot **明确自报** good=false 才算"确认坏了"（接收链路）。
     // 「静默」只能说明连它的进程/WS 都没动静了 —— 那是**另一个**故障面，措辞必须分开。
-    const confirmed = snowlumaHealth.good === false;
+    const confirmed = onebotHealth.good === false;
     let hint = null;
     if (confirmed) {
-      hint = 'SnowLuma 自报接收链路异常（good=false）：它的 [Hook] 收不到 QQ 客户端的数据，'
-        + '消息进不来。这不是桥接的问题。请查看 SnowLuma 的 logs/snowluma-*.log 里的 [Hook] 行'
-        + '（receive path stale / process enumeration timed out），并考虑升级 SnowLuma。';
+      hint = 'OneBot 自报接收链路异常（good=false）：它的 [Hook] 收不到 QQ 客户端的数据，'
+        + '消息进不来。这不是桥接的问题。请查看 OneBot 的 logs/onebot-*.log 里的 [Hook] 行'
+        + '（receive path stale / process enumeration timed out），并考虑升级 OneBot。';
     } else if (silent) {
       hint = `已连接但 ${Math.round(agoMs / 60000)} 分钟没有收到任何事件包（连 30 秒一次的心跳都没有）。`
-        + '这说明 SnowLuma 的 OneBot 服务/进程本身可能已经卡住或不在了，而不只是收不到 QQ 数据；'
-        + '请直接查看 SnowLuma 的 logs/snowluma-*.log。';
+        + '这说明 OneBot 的 OneBot 服务/进程本身可能已经卡住或不在了，而不只是收不到 QQ 数据；'
+        + '请直接查看 OneBot 的 logs/onebot-*.log。';
     }
     return {
-      // 只读 snowlumaHealth.connected（由 bot 的 open/close 维护），**不要**在这里引用
+      // 只读 onebotHealth.connected（由 bot 的 open/close 维护），**不要**在这里引用
       // `bot`：它在本闭包里声明得晚得多（`const`，TDZ），一旦有人把本函数提前调用就会
       // 抛 "Cannot access 'bot' before initialization"。
-      connected: snowlumaHealth.connected,
-      accountOnline: snowlumaHealth.accountOnline,
-      good: snowlumaHealth.good,
-      goodSource: snowlumaHealth.goodSource || null,
-      goodError: snowlumaHealth.goodError || null,
+      connected: onebotHealth.connected,
+      accountOnline: onebotHealth.accountOnline,
+      good: onebotHealth.good,
+      goodSource: onebotHealth.goodSource || null,
+      goodError: onebotHealth.goodError || null,
       lastPacketAgoMs: agoMs,
-      lastPacketKind: snowlumaHealth.lastPacketKind || null,
+      lastPacketKind: onebotHealth.lastPacketKind || null,
       silent,
       degraded: confirmed || silent,
       hint,
@@ -3530,62 +3540,62 @@ async function main() {
   }
 
   /** 边沿触发地告警/恢复，避免每轮探测都刷一行日志。 */
-  function reportSnowlumaHealth() {
-    const snap = snowlumaHealthSnapshot();
-    if (snap.degraded && !snowlumaHealth.degraded) {
-      snowlumaHealth.degraded = true;
-      snowlumaHealth.reason = snap.hint ?? '';
-      log(`⚠️ SnowLuma 上游不健康：${snap.hint}`);
-      log('   这不是桥接的问题：桥接没有任何原生/注入面，也不控制 SnowLuma 或 QQ。');
-      log('   排查：SnowLuma 的 logs/snowluma-*.log 里搜 [Hook]（看是否有 "receive path stale" 或 "process enumeration timed out"）。');
-    } else if (!snap.degraded && snowlumaHealth.degraded) {
-      snowlumaHealth.degraded = false;
-      snowlumaHealth.reason = '';
-      log('✅ SnowLuma 上游已恢复正常（good≠false 且事件包在流动）');
+  function reportOneBotHealth() {
+    const snap = onebotHealthSnapshot();
+    if (snap.degraded && !onebotHealth.degraded) {
+      onebotHealth.degraded = true;
+      onebotHealth.reason = snap.hint ?? '';
+      log(`⚠️ OneBot 上游不健康：${snap.hint}`);
+      log('   这不是桥接的问题：桥接没有任何原生/注入面，也不控制 OneBot 或 QQ。');
+      log('   排查：OneBot 的 logs/onebot-*.log 里搜 [Hook]（看是否有 "receive path stale" 或 "process enumeration timed out"）。');
+    } else if (!snap.degraded && onebotHealth.degraded) {
+      onebotHealth.degraded = false;
+      onebotHealth.reason = '';
+      log('✅ OneBot 上游已恢复正常（good≠false 且事件包在流动）');
     }
   }
 
   /**
-   * 问一次 SnowLuma 的 `get_status`：账号在不在线、它自评的接收链路是否健康。
+   * 问一次 OneBot 的 `get_status`：账号在不在线、它自评的接收链路是否健康。
    *
    * ⚠️ 必须用 `get_status` —— `get_login_info` 只返回 `{ user_id, nickname }`，
    *    从它身上取 good 会永远拿到 undefined（而且不会报错，见上方长注释）。
    *    这里只是**兜底轮询**：主路径是每 30 秒一次的心跳（免费，见 onEvent）。
    */
-  async function pollSnowlumaStatus() {
-    const httpUrl = String(cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+  async function pollOneBotStatus() {
+    const httpUrl = String(cfg.onebot?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
     try {
       const res = await fetch(`${httpUrl}/get_status`, {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          ...(cfg.snowluma?.accessToken ? { authorization: `Bearer ${cfg.snowluma.accessToken}` } : {}),
+          ...(cfg.onebot?.accessToken ? { authorization: `Bearer ${cfg.onebot.accessToken}` } : {}),
         },
         body: '{}',
         signal: AbortSignal.timeout(8000),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || body.status !== 'ok') {
-        snowlumaHealth.goodError = `HTTP ${res.status}${body?.wording ? ` ${body.wording}` : ''}`;
+        onebotHealth.goodError = `HTTP ${res.status}${body?.wording ? ` ${body.wording}` : ''}`;
       } else {
         noteReceiveHealth(body.data?.good, 'get_status');
-        if (typeof body.data?.online === 'boolean') snowlumaHealth.accountOnline = body.data.online;
+        if (typeof body.data?.online === 'boolean') onebotHealth.accountOnline = body.data.online;
       }
     } catch (error) {
-      snowlumaHealth.goodError = error?.message ?? String(error);
+      onebotHealth.goodError = error?.message ?? String(error);
     }
-    snowlumaHealth.goodCheckedAt = Date.now();
-    reportSnowlumaHealth();
+    onebotHealth.goodCheckedAt = Date.now();
+    reportOneBotHealth();
   }
 
-  function startSnowlumaWatch() {
-    if (snowlumaWatchStarted) return;
-    snowlumaWatchStarted = true;
+  function startOneBotWatch() {
+    if (onebotWatchStarted) return;
+    onebotWatchStarted = true;
     // 首次延后一点，避免与启动时的连接/自愈抢时序
-    setTimeout(() => { void pollSnowlumaStatus(); }, 5000);
-    setInterval(() => { void pollSnowlumaStatus(); }, SNOWLUMA_STATUS_POLL_MS);
+    setTimeout(() => { void pollOneBotStatus(); }, 5000);
+    setInterval(() => { void pollOneBotStatus(); }, ONEBOT_STATUS_POLL_MS);
     // 边沿告警的兜底心跳：主信号（心跳 status.good）到达时会立刻评估，这里只防"心跳也没了"
-    setInterval(reportSnowlumaHealth, 30_000);
+    setInterval(reportOneBotHealth, 30_000);
   }
 
   // ── 本地控制台（独立 Web 面板，不依赖 DSH WebUI） ───────────────────────────
@@ -3798,7 +3808,7 @@ async function main() {
       // 两者都持有，所以「这次请求到底是智能体发的还是管理端发的」必须由请求自己声明。
       // 各端点用 `if (x-agent-token && !agentTokenOk(...))` 做会话绑定校验，但那个写法在
       // **头缺失时整条跳过** —— 而头缺失恰恰是模型没传 token 时的自然结果
-      // （旧版 mcp-snowluma-safe.js 用 `...(token ? {...} : {})` 直接省略了这个头）。
+      // （旧版 mcp-onebot-safe.js 用 `...(token ? {...} : {})` 直接省略了这个头）。
       // 于是「漏传令牌」不是被拒绝，而是**升级成控制台全权**：典型的 confused deputy。
       //
       // 现在 MCP 端一律带上 x-agent-call: 1；带了令牌就必须命中某个活跃会话，
@@ -3961,7 +3971,7 @@ async function main() {
             socialV2Paused: socialV2.paused,
             // 上游健康只给操作者看：它包含网关诊断信息（good/hint），
             // 属于管理侧观测，不该进 QQ 会话里那个受限的智能体视图。
-            snowluma: snowlumaHealthSnapshot(),
+            onebot: onebotHealthSnapshot(),
             activity: readActivityTail(100)
           });
           return;
@@ -5403,11 +5413,6 @@ async function main() {
             triggers: {
               // 只带已知字段（见 WAKE_TRIGGER_KEYS 的说明）；未知键一律丢弃。
               ...pickWakeTriggersV2(inputTriggers, current.triggers),
-              atMention: normalizeTriggerBool('atMention', current.triggers.atMention === true),
-              nameMention: normalizeTriggerBool('nameMention', current.triggers.nameMention === true),
-              question: normalizeTriggerBool('question', current.triggers.question === true),
-              anyMessage: normalizeTriggerBool('anyMessage', current.triggers.anyMessage === true),
-              poke: normalizeTriggerBool('poke', current.triggers.poke === true),
               keywords: nextKeywords
             },
             // 全局 wake.batchWindowMs 是唯一权威值：AI 不显式传该字段时跟随全局，
@@ -5425,7 +5430,7 @@ async function main() {
           if (next.mode === 'active') {
             next.infinite = true;
             next.sleepUntil = null;
-            next.triggers.anyMessage = true;
+            // [ATONLY-FIX-v2] removed: anyMessage=true would bypass at-mention lock
           }
           if (typeof input.infinite === 'boolean' && next.mode !== 'active') next.infinite = input.infinite;
           if (next.infinite) {
@@ -6182,12 +6187,12 @@ async function main() {
             let readbackText = null;
             if (body.readback === true && sent.messageId) {
               try {
-                const httpUrl = String(cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+                const httpUrl = String(cfg.onebot?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
                 const res = await fetch(`${httpUrl}/fetch_ptt_text`, {
                   method: 'POST',
                   headers: {
                     'content-type': 'application/json',
-                    ...(cfg.snowluma?.accessToken ? { authorization: `Bearer ${cfg.snowluma.accessToken}` } : {})
+                    ...(cfg.onebot?.accessToken ? { authorization: `Bearer ${cfg.onebot.accessToken}` } : {})
                   },
                   body: JSON.stringify({ message_id: String(sent.messageId) }),
                   signal: AbortSignal.timeout(30000)
@@ -7858,7 +7863,29 @@ async function main() {
   // 更新 lastAiReplyAt / 活跃调度，实际群里什么都没收到，而且只有一行滚动日志能看出问题。
   const lastSendFailed = new Map(); // key -> true（下一次成功即清除）
 
-  function sendToQQ(key, msg, { ai = false } = {}) {
+  // ── 本地微调模型（hades-dusa）前置路由 ──────────────────────────────
+  // 只负责「这个问题答案是什么」：会先挖游戏源码，再让 7B 用人话组织。
+  // 它不参与唤醒/潜水/工具链，所以必须先于 DSH 判定、命中就自己回掉。
+  async function askLocalHades(question) {
+    try {
+      const response = await fetch('http://127.0.0.1:8090/v1/hades/ask', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question}), signal:AbortSignal.timeout(150000)
+      });
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      const data = await response.json();
+      if (!data.related || !data.searched) return null;
+      if (!(data.evidence_chars > 0) && !['local-advice','unconfirmed'].includes(data.retrieval)) return null;
+      const answer = String(data.answer || '').trim();
+      return answer && !/^(?:SILENT|NO_ANSWER|无资料|不知道)[。.!！]?$/i.test(answer) ? answer : null;
+    } catch (error) {
+      log('Hades local service unavailable: ' + error.message);
+      return null;
+    }
+  }
+
+  function sendToQQ(key, msg, { ai = false, hadesAnswer = false } = {}) {
+    if (currentMode === 'reserved2' && !hadesAnswer) return Promise.resolve();
     let sendChain = sendChainFor(key);
     const assertSendAllowed = captureSendGuard(key, { ai });
     const safeMsg = redactKnownTokensOnly(msg);
@@ -8105,19 +8132,19 @@ async function main() {
     segments.push({ type: 'text', data: { text: escapeCqText(rawMessage) } });
     const action = kind === 'private' ? 'send_private_msg' : 'send_group_msg';
     const params = kind === 'private' ? { user_id: Number(id), message: segments } : { group_id: Number(id), message: segments };
-    const httpUrl = String(cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+    const httpUrl = String(cfg.onebot?.httpUrl || 'http://127.0.0.1:3000').replace(/\/+$/, '');
     const res = await fetch(`${httpUrl}/${action}`, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        ...(cfg.snowluma?.accessToken ? { authorization: `Bearer ${cfg.snowluma.accessToken}` } : {})
+        ...(cfg.onebot?.accessToken ? { authorization: `Bearer ${cfg.onebot.accessToken}` } : {})
       },
       body: JSON.stringify(params),
       signal: AbortSignal.timeout(15000)
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok || body.status !== 'ok' || body.retcode !== 0) {
-      const hint = res.status === 426 ? '（HTTP 426：snowluma.httpUrl 可能指向了 WebSocket 端口，请检查 config.json 的 snowluma.httpUrl 是否为 OneBot HTTP API 地址）' : '';
+      const hint = res.status === 426 ? '（HTTP 426：onebot.httpUrl 可能指向了 WebSocket 端口，请检查 config.json 的 onebot.httpUrl 是否为 OneBot HTTP API 地址）' : '';
       throw new Error(`OneBot ${action} 失败: ${body.wording || body.retcode || res.status}${hint}`);
     }
     return body.data;
@@ -8280,7 +8307,7 @@ async function main() {
   function isSafeLocalMediaPath(filePath) {
     try {
       const real = fs.realpathSync(String(filePath));
-      const homeDir = cfg.snowluma?.homeDir ? String(cfg.snowluma.homeDir) : null;
+      const homeDir = cfg.onebot?.homeDir ? String(cfg.onebot.homeDir) : null;
       if (!homeDir) return false;
       const realHome = fs.realpathSync(homeDir);
       return real === realHome || real.startsWith(realHome + path.sep);
@@ -8335,7 +8362,7 @@ async function main() {
 
   async function fetchOneBotImage(media) {
     // 表情包（市场/收藏表情）优先走 CDN：get_image 对市场表情必然失败
-    // （SnowLuma 缓存里没有该文件），先试 URL 能省一次失败往返，也更可靠。
+    // （OneBot 缓存里没有该文件），先试 URL 能省一次失败往返，也更可靠。
     const emojiId = String(media.emojiId || emojiIdFromFileName(media.file) || '');
     const isSticker = media.kind === 'sticker' || !!emojiId || String(media.subType || '') === '1';
     const label = isSticker ? '表情' : '图片';
@@ -8565,7 +8592,7 @@ async function main() {
   function mediaHintFor(key, messageRef, mediaList) {
     if (!Array.isArray(mediaList) || mediaList.length === 0 || !messageRef) return '';
     if (currentMode === 'reserved2') {
-      return `\n【图片/表情】本条消息包含 ${mediaList.length} 个图片/表情（消息ID=${messageRef}）。如需要查看/识别，请调用 mcp__snowluma__qq_get_message_images，参数 key="${key}", messageId="${messageRef}"。`;
+      return `\n【图片/表情】本条消息包含 ${mediaList.length} 个图片/表情（消息ID=${messageRef}）。如需要查看/识别，请调用 mcp__onebot__qq_get_message_images，参数 key="${key}", messageId="${messageRef}"。`;
     }
     return `\n【图片/表情】本条消息包含 ${mediaList.length} 个图片/表情（消息ID=${messageRef}）。`;
   }
@@ -9025,6 +9052,28 @@ async function main() {
       const value = Object.prototype.hasOwnProperty.call(src, name) ? src[name] : fb[name];
       if (value !== undefined) out[name] = value;
     }
+    // 强制收口：Hades 资料机器人只应在被 @ 时开口。
+    // 模型调用 qq_set_wake_config 时经常自作主张把 nameMention / question 打开
+    // （实测 2026-11-25：一次唤醒后 triggers 变成 atMention:true, nameMention:true,
+    // question:true，随后开始对群友闲聊插话）。配置层关掉不够，这里做最后一道闸。
+    const w = cfg.socialV2?.wake ?? {};
+    if (w.recommendedNameMention === false) out.nameMention = false;
+    if (w.recommendedQuestion === false) out.question = false;
+    if (w.recommendedPoke === false) out.poke = false;
+    if (w.recommendedAtMention === true) out.atMention = true;
+    if (Array.isArray(w.recommendedKeywords) && w.recommendedKeywords.length === 0) out.keywords = [];
+    if (Number(w.recommendedProbability) === 0) out.probability = 0;
+    // [ATONLY-FIX-v2] hard gate: when config says at-mention-only,
+    // force all other triggers off no matter what the model passed in.
+    if (w.recommendedAtMention === true) {
+      out.atMention = true;
+      if (w.recommendedNameMention === false) out.nameMention = false;
+      if (w.recommendedQuestion === false) out.question = false;
+      if (w.recommendedPoke === false) out.poke = false;
+      if (Array.isArray(w.recommendedKeywords) && w.recommendedKeywords.length === 0) out.keywords = [];
+      if (Number(w.recommendedProbability) === 0) out.probability = 0;
+    }
+    out.anyMessage = false;
     return out;
   }
 
@@ -10914,6 +10963,23 @@ async function main() {
   }
 
   function evaluateWakeTriggerV2(key, st, event, kind, textContent, plainContent, quoteTargetIsSelf) {
+    // ── 部署者硬闸（2026-11-25）────────────────────────────────────────────
+    // 规则 1：私聊只接受管理员（ownerQQ），其他任何人私聊都不唤醒。
+    // 规则 2：群聊只有 @ 机器人（或被引用的消息是它自己）才唤醒；
+    //         昵称关键词、问句、拍一拍、概率、指名发言一律不唤醒。
+    // 这两条写在判定函数入口，任何会话级配置都无法覆盖。
+    if (kind === 'private') {
+      const privateUid = String(event?.user_id ?? event?.sender?.user_id ?? '');
+      const ownerUid = String((typeof cfg !== 'undefined' && cfg?.ownerQQ) || '');
+      if (!ownerUid || privateUid !== ownerUid) return null;
+      return 'private';
+    }
+    const _atSelf = Array.isArray(event?.message) && event.message.some((seg) => seg?.type === 'at' && String(seg.data?.qq) === String(event?.self_id ?? ''));
+    if (!(_atSelf || quoteTargetIsSelf)) return null;
+    return 'atMention';
+  }
+
+  function __disabledOriginalTrigger(key, st, event, kind, textContent, plainContent, quoteTargetIsSelf) {
     if (kind === 'private') return 'private';
     const tr = st.wakeConfig?.triggers ?? {};
     if (tr.anyMessage) return 'anyMessage';
@@ -11267,6 +11333,7 @@ async function main() {
   }
 
   async function sendWakePromptV2(key, reason) {
+    if (currentMode === 'reserved2') return;
     if (cfg.socialV2?.enabled === false) return;
     if (currentMode !== 'reserved2' || socialV2.paused) return;
     if (!isSessionAllowedInCurrentMode(key)) {
@@ -11714,6 +11781,15 @@ async function main() {
   }
 
   // QQ 消息 → DSH prompt
+  function hadesQuery(kind, event, owner) {
+    const parts = event.message;
+    if (!Array.isArray(parts) || parts.some(p => !['at','text','reply'].includes(p.type))) return '';
+    if (kind === 'private' ? !owner : !(kind === 'group' && event.self_id &&
+        parts.some(p => p.type === 'at' && String(p.data?.qq) === String(event.self_id)))) return '';
+    const q = parts.filter(p => p.type === 'text').map(p => p.data?.text || '').join('').trim();
+    if (!q || q.length > 300 || q.startsWith('/')) return '';
+    return q;
+  }
   async function handleIncoming(kind, id, event, cfg) {
     const key = convKey(kind, id);
     if (!modeAllowed(key, kind, id, cfg, currentMode)) {
@@ -11724,9 +11800,24 @@ async function main() {
       log(`忽略名单中的发送者消息 ${key}`);
       return;
     }
+    if (currentMode === 'reserved2') {
+      if (socialV2.paused || cfg.socialV2?.enabled === false || shouldBlockSilentReply(key)) return;
+      const question = hadesQuery(kind, event, String(event.user_id) === String(cfg.ownerQQ ?? ''));
+      if (!question) return;
+      const answer = await askLocalHades(question);
+      if (!answer || socialV2.paused || currentMode !== 'reserved2' ||
+          !isSessionAllowedInCurrentMode(key) || shouldBlockSilentReply(key)) return;
+      await sendToQQ(key, answer, { ai: true, hadesAnswer: true });
+      log('[reserved2] Hades only: ' + (lastSendFailed.get(key) ? 'failed' : 'sent'));
+      return;
+    }
     const resolveAtName = async (qq) => {
       // 只有群聊才需要把 @QQ号 解析成群名片/昵称；私聊没有群成员概念
       if (kind !== 'group') return null;
+      // @ 的对象是机器人自己时，要翻译成「你」。
+      // 否则模型看到的是 "@杜莎 关羽怎么解锁"，会把「杜莎」当成另一个聊天对象，
+      // 于是回答"被 @ 的不是我"。这是身份映射问题，不是模型理解问题。
+      if (String(qq) === String(event.self_id ?? '')) return '\u4f60';
       return resolveGroupMemberName(event.group_id, qq);
     };
     const resolveReply = (messageId) => resolveReplyInfo(kind, id, messageId, event.self_id);
@@ -11787,6 +11878,13 @@ async function main() {
       return;
     }
 
+    // NeroNet adaptation (coexistence): with `onebot.ignoreSlashCommands` every message that starts with "/"
+    // belongs to the other OneBot client: it is not handled, not stored as unread and wakes nothing
+    // (also for the owner; the bridge is then managed from its local console).
+    if (cfg.onebot?.ignoreSlashCommands === true && plainContent.startsWith('/')) {
+      log(`共存配置：斜杠命令交给其他 OneBot 客户端处理，桥接忽略 ${key}`);
+      return;
+    }
     // 管理命令：仅管理员（ownerQQ）可用，且由桥接直接执行（硬性，不经过模型）
     if (plainContent.startsWith('/')) {
       if (!isOwner) {
@@ -12010,6 +12108,24 @@ async function main() {
     // 先发的图片要等下载/压缩，后到的纯文本没有这段 await，于是先提交给 DSH ——
     // 模型看到的顺序变成「文本 B 在前、图片 A 在后」，QQ 上的回复顺序/上下文也跟着颠倒。
     // 把「媒体解析 + prompt 提交」一起放进同一条队列项，才能在会话内严格按到达顺序提交。
+    // ── 本地微调模型前置路由 ──────────────────────────────────────
+    // 只接管「明确的游戏知识提问」：有源码证据才回，命中就跳过 DSH。
+    // 这样既能绕开云端偶发的敏感内容误判，也省 token、延迟低。
+    // 注意：direct 是在上面 social 分支的块作用域里定义的，这里拿不到，必须重算。
+    const directHere = isDirectAddress(plainContent, event, kind) || quoteTargetIsSelf;
+    if (directHere) {
+      const localAnswer = await askLocalHades(plainContent);
+      if (localAnswer) {
+        try {
+          await sendToQQ(key, localAnswer, { ai: true });
+          log(`本地模型已直接回复 ${key}：${localAnswer.slice(0, 60)}`);
+          return;
+        } catch (error) {
+          log(`本地模型回复发送失败，转云端：${error?.message ?? error}`);
+        }
+      }
+    }
+
     if (!dshReady) await sendQueueHintOnce(key);
     const result = await deliverPrompt(key, promptText, { media: mediaList });
     if (result?.queued) {
@@ -12168,6 +12284,7 @@ async function main() {
   }
 
   async function handlePokeNotice(event) {
+    if (currentMode === 'reserved2') return;
     if (!event || event.sub_type !== 'poke') return;
     const selfId = event.self_id;
     const groupId = event.group_id ?? event.groupId ?? null;
@@ -12766,10 +12883,10 @@ async function main() {
     }
   }
 
-  // QQ 侧（SnowLuma OneBot WebSocket 客户端）
-  const bot = new SnowLumaWebSocketClient({
-    url: cfg.snowluma.wsUrl,
-    accessToken: cfg.snowluma.accessToken || undefined,
+  // QQ 侧（OneBot OneBot WebSocket 客户端）
+  const bot = new OneBotWebSocketClient({
+    url: cfg.onebot.wsUrl,
+    accessToken: cfg.onebot.wsAccessToken || cfg.onebot.accessToken || undefined,
     reconnect: true
   });
 
@@ -12800,11 +12917,11 @@ async function main() {
     }
   }
 
-  // ── 上游健康：任何事件包都算「SnowLuma 还活着」，心跳还额外带接收链路健康度 ──
+  // ── 上游健康：任何事件包都算「OneBot 还活着」，心跳还额外带接收链路健康度 ──
   // 用 onEvent 挂一个**旁路**订阅（不影响主链路）：
-  //   · 任意事件包 → 记账（证明 SnowLuma 进程 + WS 链路还在）；
+  //   · 任意事件包 → 记账（证明 OneBot 进程 + WS 链路还在）；
   //   · `meta_event/heartbeat` → 读载荷里的 `status.good`。**这是主信号**：
-  //     SnowLuma 每 30 秒无条件发一次心跳，而 good = online && receiveHealthy 是它对
+  //     OneBot 每 30 秒无条件发一次心跳，而 good = online && receiveHealthy 是它对
   //     「QQ → hook → 我」这条接收链路的自评（实测核对过 1.14.9 运行时源码）。
   //     免费、及时，且**不依赖较新的运行时**。
   // 注册失败不影响主链路（不同 SDK 版本的订阅方法可能不同），所以整体包在 try 里。
@@ -12818,40 +12935,40 @@ async function main() {
         // status 未在 SDK 类型里声明（OneBotMetaEvent 只声明 meta_event_type），
         // 但 OneBotBaseEvent 是 JsonObject，读取合法。
         noteReceiveHealth(event.status?.good, 'heartbeat');
-        if (typeof event.status?.online === 'boolean') snowlumaHealth.accountOnline = event.status.online;
-        reportSnowlumaHealth();
+        if (typeof event.status?.online === 'boolean') onebotHealth.accountOnline = event.status.online;
+        reportOneBotHealth();
       }
     });
   } catch (error) {
     log(`（上游事件旁路订阅不可用，健康检测退化：${error?.message ?? error}）`);
   }
 
-  // SnowLuma 1.14.17 起新增 bot_status（账号会话边沿）。老运行时不会发这个事件，
+  // OneBot 1.14.17 起新增 bot_status（账号会话边沿）。老运行时不会发这个事件，
   // 所以它只是加分项：收到就记下来，收不到不影响其它判断。
   try {
     bot.onBotStatus((event) => {
       noteUpstreamPacket('notice/bot_status');
       const sub = String(event?.sub_type ?? '');
-      snowlumaHealth.accountOnline = sub === 'online';
+      onebotHealth.accountOnline = sub === 'online';
       if (sub === 'offline') {
-        log('⚠️ SnowLuma 报告 QQ 账号会话已离线（bot_status: offline）—— QQ 侧掉线或被顶号，'
+        log('⚠️ OneBot 报告 QQ 账号会话已离线（bot_status: offline）—— QQ 侧掉线或被顶号，'
           + '在重新登录之前群里不会有任何消息进来。');
       } else if (sub === 'online') {
-        log('SnowLuma 报告 QQ 账号会话已上线（bot_status: online）');
+        log('OneBot 报告 QQ 账号会话已上线（bot_status: online）');
       }
     });
   } catch (error) {
-    log(`（bot_status 订阅不可用（SnowLuma 运行时较旧？）：${error?.message ?? error}）`);
+    log(`（bot_status 订阅不可用（OneBot 运行时较旧？）：${error?.message ?? error}）`);
   }
 
   bot.on('open', () => {
     // 用实际连接地址（自愈后可能与 config 里的初值不同，别打印过期的那个）
-    const connectedUrl = bot.url ?? cfg.snowluma.wsUrl;
-    snowlumaHealth.connected = true;
-    log(`SnowLuma 已连接：${connectedUrl}`);
-    // 「已连接」只说明与 SnowLuma 的 WebSocket 通了，**不说明 QQ 侧收得到消息** ——
-    // 这个区别见 startSnowlumaWatch 的说明。这里顺手把上游健康快照刷一次。
-    void pollSnowlumaStatus();
+    const connectedUrl = bot.url ?? cfg.onebot.wsUrl;
+    onebotHealth.connected = true;
+    log(`OneBot 已连接：${connectedUrl}`);
+    // 「已连接」只说明与 OneBot 的 WebSocket 通了，**不说明 QQ 侧收得到消息** ——
+    // 这个区别见 startOneBotWatch 的说明。这里顺手把上游健康快照刷一次。
+    void pollOneBotStatus();
     // 读取机器人昵称（用于社交模式"被提到"识别）；重连后也会刷新
     bot.getLoginInfo().then((login) => {
       if (login?.nickname) {
@@ -12867,63 +12984,63 @@ async function main() {
   });
 
   /**
-   * SnowLuma 恢复连接时自愈 accessToken。
+   * OneBot 恢复连接时自愈 accessToken。
    *
-   * 为什么需要：SnowLuma 的 OneBot 配置按账号分文件（config/onebot_<QQ号>.json），
+   * 为什么需要：OneBot 的 OneBot 配置按账号分文件（config/onebot_<QQ号>.json），
    * 每个账号 token 不同。换账号登录后，config.json 里的旧 token 会 401/连不上，
    * 而 SDK 的重连会一直用**构造时**那个 token 无限重试 —— 表现为"桥接活着但收发全废"。
    * 这里在每次重连失败时重新发现当前账号的 token 并热更新，随后自愈。
    */
   /**
    * 应用自愈结果：**HTTP token 与 WS token 是两个不同的值**。
-   *   - cfg.snowluma.accessToken → HTTP 调用（发语音、fetch_ptt_text、get_msg 等）与写回 config.json
+   *   - cfg.onebot.accessToken → HTTP 调用（发语音、fetch_ptt_text、get_msg 等）与写回 config.json
    *   - bot.accessToken          → WebSocket 连接（桥接的主链路，端口 3001）
    * 只修其中一个的话，桥接仍会以 1006 反复重连（实测踩过）。
    */
   async function applyHealedTokens(r) {
-    // ⚠️ 端点跟随是可关的（`snowluma.followDiscoveredEndpoint: false`），默认保持原行为。
+    // ⚠️ 端点跟随是可关的（`onebot.followDiscoveredEndpoint: false`），默认保持原行为。
     //
-    // 为什么需要这个开关：自愈会拿 `discoverSnowLumaConnection()` **发现到的** wsUrl
+    // 为什么需要这个开关：自愈会拿 `discoverOneBotConnection()` **发现到的** wsUrl
     // 覆盖掉配置里的值，并写回 config.json。这在"换了 QQ 账号所以端口变了"的主场景下
     // 是对的（端口确实是 per-account 的），但它**不区分**「用户写的是一个过期值」和
     // 「用户就是要指向别处」。后果：
-    //   · 想跑第二个实例/指向另一份 SnowLuma 安装（多账号、测试、灰度）时，
+    //   · 想跑第二个实例/指向另一份 OneBot 安装（多账号、测试、灰度）时，
     //     它会静默把端点改回去、连到发现到的那一份 —— 表现为"消息发到了另一个账号/群"，
     //     或者"我明明指向了 B 却一直在收 A 的消息"，很难归因；
     //   · 实测踩过：把 wsUrl 指向一个死端口想让它"别连"，启动后仍被改回真实端点并连上。
     // 关掉后仅更新与配置端点一致的 token，不能把另一实例的凭据套到用户指定的地址。
-    const followEndpoint = cfg.snowluma?.followDiscoveredEndpoint !== false;
+    const followEndpoint = cfg.onebot?.followDiscoveredEndpoint !== false;
     const sameEndpoint = (a, b) => {
       try { return new URL(String(a)).href.replace(/\/+$/, '') === new URL(String(b)).href.replace(/\/+$/, ''); }
       catch { return false; }
     };
-    const acceptHttpToken = followEndpoint || sameEndpoint(r.baseUrl, cfg.snowluma.httpUrl || 'http://127.0.0.1:3000');
+    const acceptHttpToken = followEndpoint || sameEndpoint(r.baseUrl, cfg.onebot.httpUrl || 'http://127.0.0.1:3000');
     const acceptWsToken = !!r.wsUrl && typeof r.wsToken === 'string'
-      && (followEndpoint || sameEndpoint(r.wsUrl, cfg.snowluma.wsUrl));
-    const httpToken = acceptHttpToken ? r.token : cfg.snowluma.accessToken;
+      && (followEndpoint || sameEndpoint(r.wsUrl, cfg.onebot.wsUrl));
+    const httpToken = acceptHttpToken ? r.token : cfg.onebot.accessToken;
     const wsToken = (acceptWsToken ? r.wsToken : bot.accessToken) || undefined;
-    const wsUrl = followEndpoint && acceptWsToken ? r.wsUrl : cfg.snowluma.wsUrl;
+    const wsUrl = followEndpoint && acceptWsToken ? r.wsUrl : cfg.onebot.wsUrl;
     const wsChanged = bot.accessToken !== wsToken || bot.url !== wsUrl;
     bot.accessToken = wsToken;
     // 端口也是 per-account 的（实测：换账号后 WS 从 3001 之类变到别的端口），
     // 只换 token 不换 URL 会一直 1006 重连。
     bot.url = wsUrl;
-    if (wsChanged) log('🔄 SnowLuma WS 连接已更新');
-    if (acceptHttpToken && cfg.snowluma.accessToken !== httpToken) {
-      log('🔄 SnowLuma HTTP token 已更新');
-      cfg.snowluma.accessToken = httpToken;
+    if (wsChanged) log('🔄 OneBot WS 连接已更新');
+    if (acceptHttpToken && cfg.onebot.accessToken !== httpToken) {
+      log('🔄 OneBot HTTP token 已更新');
+      cfg.onebot.accessToken = httpToken;
     }
     if (!acceptHttpToken || !acceptWsToken) {
-      log('   已按 snowluma.followDiscoveredEndpoint=false 忽略其他端点及其凭据');
+      log('   已按 onebot.followDiscoveredEndpoint=false 忽略其他端点及其凭据');
     }
     // 把确认可用的端点写回 config.json：下次启动直接就对了，不用再自愈一遍。
     // ⚠️ 必须在**改 cfg 之前**算出要写什么，但写文件时对照的是**文件里**的旧值 ——
     //    这里显式传 wsUrl，且不依赖 cfg 的内存值来判断"是否需要写"。
     // 关掉端点跟随时不写 URL：否则"我设了别处"这件事会被自愈持久化地抹掉。
-    cfg.snowluma.wsUrl = wsUrl;
-    if (followEndpoint && r.baseUrl) cfg.snowluma.httpUrl = r.baseUrl;
+    cfg.onebot.wsUrl = wsUrl;
+    if (followEndpoint && r.baseUrl) cfg.onebot.httpUrl = r.baseUrl;
     try {
-      const w = persistSnowLumaEndpoint(path.join(ROOT, 'config.json'), {
+      const w = persistOneBotEndpoint(path.join(ROOT, 'config.json'), {
         ...(acceptHttpToken ? { accessToken: httpToken } : {}),
         ...(followEndpoint ? { wsUrl, httpUrl: r.baseUrl } : {})
       });
@@ -12942,8 +13059,10 @@ async function main() {
 
   /** 只写文件、不动物件（连接已成功时用）。 */
   async function syncTokenToFile() {
+    // NeroNet adaptation: an explicit `onebot` config is never rewritten.
+    if (cfg.onebot?.neutral) return;
     try {
-      const r = persistToken(path.join(ROOT, 'config.json'), cfg.snowluma.accessToken ?? '');
+      const r = persistToken(path.join(ROOT, 'config.json'), cfg.onebot.accessToken ?? '');
       // 只记「已写回」，不打印 token 片段：日志会被贴进 issue / 截图，
       // 前 4 个字符同样是凭据的一部分（CWE-532，见 PR #13）。
       if (r.updated) log('🔄 已把当前 token 写回 config.json');
@@ -12952,11 +13071,13 @@ async function main() {
 
   let tokenHealAt = 0;
   async function healTokenIfStale(reason) {
+    // NeroNet adaptation: with an explicit `onebot` config there is no token discovery.
+    if (cfg.onebot?.neutral) return;
     const now = Date.now();
     if (now - tokenHealAt < 10000) return;   // 节流：close 事件会连续触发
     tokenHealAt = now;
     try {
-      const r = await discoverSnowLumaConnection({ cfg, timeoutMs: 4000 });
+      const r = await discoverOneBotConnection({ cfg, timeoutMs: 4000 });
       if (!r.ok) {
         log(`⚠️ token 自愈失败（${reason}）：${r.error}`);
         return;
@@ -12969,8 +13090,8 @@ async function main() {
   }
 
   bot.on('close', (info) => {
-    snowlumaHealth.connected = false;
-    log(`SnowLuma 连接断开（code=${info?.code ?? '?'}），重连中…`);
+    onebotHealth.connected = false;
+    log(`OneBot 连接断开（code=${info?.code ?? '?'}），重连中…`);
     // 连不上时最常见的原因就是换了 QQ 账号 → token 变了；顺手自愈。
     // 注意 1006 在**每次启动**都可能出现一次：HTTP token 与 WS token 是两个不同的值，
     // config.json 里存的是前者，WS 需要用自愈发现的那个（详见 bot.connect() 处的说明）。
@@ -12983,20 +13104,20 @@ async function main() {
     const detail = error && typeof error === 'object'
       ? [error.code, error.message, error.reason, error.type].filter(Boolean).join(' | ') || JSON.stringify(error)
       : String(error ?? '');
-    log(`SnowLuma 错误：${detail || '(无详情)'}`);
+    log(`OneBot 错误：${detail || '(无详情)'}`);
     void healTokenIfStale(`error ${detail}`.trim().slice(0, 200));
   });
 
-  // SnowLuma 尚未就绪时不阻塞桥接启动：SDK 自带后台重连，DSH 侧照常连接。
+  // OneBot 尚未就绪时不阻塞桥接启动：SDK 自带后台重连，DSH 侧照常连接。
   bot.connect().catch((error) => {
     // 说明为什么"第一次连不上"在这里几乎是**必然**的，避免用户把它当成故障：
-    // SnowLuma 的 **HTTP token（默认 3000）与 WS token（默认 3001）是两个不同的值**
+    // OneBot 的 **HTTP token（默认 3000）与 WS token（默认 3001）是两个不同的值**
     // （实测：同一个账号，两者不同；config.json 只能存一个，存的是 HTTP 那个）。
     // 所以 WS 首次连接通常会被拒 → close(1006) → 触发 token 自愈（重新发现 WS token）
-    // → 重连成功后才是「SnowLuma 已连接」。若 homeDir 没配/被移动/读不到 SnowLuma 的
+    // → 重连成功后才是「OneBot 已连接」。若 homeDir 没配/被移动/读不到 OneBot 的
     // config/onebot_<QQ>.json，自愈就无从下手，这时才会一直连不上 —— 那种情况请查
-    // 日志里的「token 自愈失败」与 config.json 的 snowluma.homeDir。
-    log(`SnowLuma 首次连接未成功（将在后台自动重连并尝试自愈 WS token）: ${error?.message ?? error}`);
+    // 日志里的「token 自愈失败」与 config.json 的 onebot.homeDir。
+    log(`OneBot 首次连接未成功（将在后台自动重连并尝试自愈 WS token）: ${error?.message ?? error}`);
   });
   log('桥接已启动。按 Ctrl+C 退出。');
   // 预热表情库：启动时同步一次 QQ 收藏表情，失败不阻塞（AI 首次调用工具时还会再试）。
@@ -13004,7 +13125,7 @@ async function main() {
     syncStickerLibrary(true).catch((error) => log('启动预热表情库失败:', error?.message ?? error));
   }
   startDshWatch();
-  startSnowlumaWatch();
+  startOneBotWatch();
   startConsoleServer();
 
   await pumpMux();
@@ -13028,7 +13149,7 @@ process.on('unhandledRejection', (error) => {
 /**
  * 未捕获异常兜底。
  *
- * 为什么必须有：`log()` 是从 SnowLuma SDK 的 socket 事件回调里被调用的，而 SDK 的
+ * 为什么必须有：`log()` 是从 OneBot SDK 的 socket 事件回调里被调用的，而 SDK 的
  * emitter 逐个调用监听器、不做任何保护。stdout 的读者（守护 cmd 窗口）一旦消失，
  * `console.log` 会抛 EPIPE —— 这个异常会一路穿过 log() → 监听器 → emit → socket 回调，
  * 变成 uncaughtException。没有兜底的话整个 24/7 进程直接死掉且不留堆栈，

@@ -2,6 +2,12 @@
 
 Hades / Hades II 知识库、QQ 桥接服务和部署运维脚本的进度快照。
 
+## 当前在线版本
+
+Windows 虚拟机运行 Qwen2.5-7B-Instruct 和 hades-lora-v3。群聊须 @ 机器人，私聊只接受管理员。游戏相关性由本地模型判断，优先查 [V5 知识库](hades-kb/v5/README.md) 的 1,173 条记录。直接回答不足时通过本地模型补充检索、给出建议并复核。没有训练或切换到 14B。
+
+[Windows 运行文件与验证方法](deploy/windows/README.md) · [训练集](hades-kb/v5/train_v5.jsonl) · [验证集](hades-kb/v5/validation_v5.jsonl)
+
 ## 仓库内容
 
 | 目录 | 内容 |

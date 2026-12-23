@@ -1,6 +1,6 @@
 // 合并转发消息（合并聊天记录）相关纯函数：
 // - 从 OneBot 消息段中提取并清洗 forward id
-// - 把 SnowLuma `get_forward_msg` 返回结果格式化为适合 AI 阅读的紧凑结构
+// - 把 OneBot `get_forward_msg` 返回结果格式化为适合 AI 阅读的紧凑结构
 // - 暴露每条消息里的图片/表情元数据与嵌套 forward id，供桥接/MCP 进一步读取
 //
 // 安全原则：

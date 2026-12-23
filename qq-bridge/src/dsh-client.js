@@ -432,19 +432,38 @@ export class NodeApiClient extends AbstractApiClient {
     if (this.cookiePromise) return waitWithSignal(this.cookiePromise, signal);
     const promise = (async () => {
       const epoch = this._authEpoch;
-      const url = new URL(this.baseUrl);
-      url.pathname = '/';
-      url.search = '';
-      url.hash = '';
-      url.searchParams.set('token', this.launchToken);
-      const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(this.timeoutMs) });
-      const setCookie = res.headers.get('set-cookie');
-      await res.body?.cancel();
-      if (!setCookie) throw new Error(`DSH token exchange failed: HTTP ${res.status}`);
-      if (epoch !== this._authEpoch) throw new Error('DSH auth session invalidated during token exchange');
-      this.cookie = setCookie.split(';')[0];
-      this._strategy = 'token';
-      return this.cookie;
+      const exchange = async (path, extra) => {
+        const url = new URL(this.baseUrl);
+        url.pathname = path;
+        url.search = '';
+        url.hash = '';
+        url.searchParams.set('token', this.launchToken);
+        if (extra) for (const [k, v] of extra) url.searchParams.append(k, v);
+        const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(this.timeoutMs) });
+        const setCookie = res.headers.get('set-cookie');
+        await res.body?.cancel();
+        if (!setCookie) throw new Error(`DSH token exchange failed: HTTP ${res.status}`);
+        return setCookie.split(';')[0];
+      };
+      // DSH >= 0.3 把 API 调用凭据独立为 /connect 交换的 version 2 cookie；
+      // 它同时兼容 browser cookie，先走新入口，再回退到旧的根路径 / 交换。
+      try {
+        const apiCookie = await exchange('/connect', [['interactions', 'answer']]);
+        if (epoch !== this._authEpoch) throw new Error('DSH auth session invalidated during token exchange');
+        this.cookie = apiCookie;
+        this._strategy = 'token';
+        return this.cookie;
+      } catch (connectError) {
+        try {
+          const cookie = await exchange('/', null);
+          if (epoch !== this._authEpoch) throw new Error('DSH auth session invalidated during token exchange');
+          this.cookie = cookie;
+          this._strategy = 'token';
+          return this.cookie;
+        } catch (legacyError) {
+          throw connectError;
+        }
+      }
     })();
     this.cookiePromise = promise;
     const clearPromise = () => {

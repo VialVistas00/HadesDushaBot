@@ -2,7 +2,7 @@
 //
 // 职责：
 // - state/stickers.json 的读写与字段归一化
-// - 把 SnowLuma `fetch_custom_face_detail` 返回的 QQ 收藏表情合并进本地库
+// - 把 OneBot `fetch_custom_face_detail` 返回的 QQ 收藏表情合并进本地库
 // - 支持按 emoji_id / md5 / url 查找、按备注/本地笔记/标签搜索
 // - 生成注入 AI 的“表情包策略/可用表情”摘要
 //
@@ -156,7 +156,7 @@ export function saveStickerStore(file, entries) {
   }
 }
 
-// 把 SnowLuma 返回的 QQ 收藏表情详情合并进本地库。
+// 把 OneBot 返回的 QQ 收藏表情详情合并进本地库。
 // 保留本地 AI 认知字段（localNote/tags/usage/useCount/lastUsedAt/lastContext），
 // 只更新 QQ 侧字段（id/resId/url/md5/desc）。
 export function mergeStickerLibrary(existing, fetched, { complete = true } = {}) {

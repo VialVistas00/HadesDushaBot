@@ -9,6 +9,7 @@ import dns from 'node:dns';
 import net from 'node:net';
 import http from 'node:http';
 import https from 'node:https';
+import tls from 'node:tls';
 import { StringDecoder } from 'node:string_decoder';
 
 const dnsLookup = dns.promises.lookup;
@@ -193,8 +194,75 @@ export async function validateFetchUrl(raw, opts = {}) {
       throw new Error(`端口 ${port} 不在允许列表（${opts.allowPorts.join('/')}）内，已阻止`);
     }
   }
+  // NeroNet adaptation: a QQ media host with a configured media proxy is resolved by the proxy.
+  const proxy = opts.mediaProxy === true ? mediaProxyFor(url) : null;
+  if (proxy) return { url, ip: '', addresses: [url.hostname], proxy };
   const addresses = await resolveSafeAddresses(url.hostname);
   return { url, ip: addresses[0], addresses };
+}
+
+// ── NeroNet adaptation: optional outbound proxy for QQ media downloads ─────────────────────
+//
+// Upstream downloads images (favourite stickers, face images) itself: it resolves the host name
+// locally, checks every resolved address and connects to the checked address. On a machine
+// that reaches the internet only through an HTTP proxy (no usable DNS, no direct route) that
+// first step fails and no sticker can be sent.
+//
+// When a media proxy is configured (config.json `onebot.mediaProxy`), downloads of QQ media hosts
+// go through it with HTTP CONNECT (https) or an absolute-form request (http). What stays:
+//  - http/https only, no credentials in the URL, the port allow-list of the caller;
+//  - redirects are followed by hand and every hop is validated again (a hop to a host that is
+//    not a QQ media host leaves the proxy path and gets the full local DNS/address check);
+//  - the size limit, the image signature check and the total time limit;
+//  - TLS: certificate and host name are verified end to end, the proxy only relays bytes.
+// What changes: for these hosts the address is resolved by the proxy, so the local "is it a
+// private address" check cannot run. That is why the proxy path is limited to a fixed list of
+// QQ media host suffixes (`onebot.mediaProxyHosts` replaces the list) and never takes an IP
+// literal. Every other URL uses the unchanged direct path. Without `onebot.mediaProxy` nothing
+// in this file behaves differently from upstream.
+export const DEFAULT_MEDIA_PROXY_HOSTS = Object.freeze(['qpic.cn', 'gtimg.cn', 'qlogo.cn', 'idqqimg.com', 'nt.qq.com.cn']);
+let mediaProxy = null; // { url: URL, hosts: string[] }
+
+/**
+ * Set or clear the media proxy. Returns a description for the log (no credentials), or null.
+ * @param {{mediaProxy?: string, mediaProxyHosts?: string[]}|null|undefined} section
+ */
+export function configureMediaProxy(section) {
+  mediaProxy = null;
+  const raw = typeof section?.mediaProxy === 'string' ? section.mediaProxy.trim() : '';
+  if (!raw) return null;
+  let url;
+  try { url = new URL(raw); } catch { throw new Error('onebot.mediaProxy 不是有效的 URL（示例：http://127.0.0.1:7890）'); }
+  if (url.protocol !== 'http:') throw new Error('onebot.mediaProxy 只支持 http:// 代理（HTTP CONNECT）');
+  if (url.username || url.password) throw new Error('onebot.mediaProxy 不支持在 URL 中写用户名或密码');
+  if (!url.port && !url.hostname) throw new Error('onebot.mediaProxy 缺少主机');
+  const list = Array.isArray(section.mediaProxyHosts) && section.mediaProxyHosts.length ? section.mediaProxyHosts : DEFAULT_MEDIA_PROXY_HOSTS;
+  const hosts = list.map((h) => String(h ?? '').trim().toLowerCase().replace(/^\*?\./, '').replace(/\.$/, '')).filter((h) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h));
+  if (!hosts.length) throw new Error('onebot.mediaProxyHosts 没有有效的域名后缀');
+  mediaProxy = { url, hosts };
+  return `${url.protocol}//${url.host}（仅用于：${hosts.join(', ')}）`;
+}
+
+/** The proxy for this URL, or null when it takes the direct path. */
+export function mediaProxyFor(url) {
+  if (!mediaProxy) return null;
+  const host = String(url.hostname || '').toLowerCase().replace(/\.$/, '');
+  if (!host || net.isIP(host.replace(/^\[|\]$/g, ''))) return null;
+  return mediaProxy.hosts.some((suffix) => host === suffix || host.endsWith('.' + suffix)) ? mediaProxy.url : null;
+}
+
+/** Open a CONNECT tunnel to host:port through the proxy. Resolves the connected socket. */
+function openProxyTunnel(proxy, host, port, budgetMs) {
+  return new Promise((resolve, reject) => {
+    const req = http.request({ host: proxy.hostname.replace(/^\[|\]$/g, ''), port: proxy.port || 80, method: 'CONNECT', path: `${host}:${port}`, headers: { host: `${host}:${port}` }, timeout: budgetMs });
+    req.once('connect', (res, socket) => {
+      if (res.statusCode !== 200) { socket.destroy(); reject(new Error(`代理拒绝连接 ${host}:${port}（HTTP ${res.statusCode}）`)); return; }
+      resolve(socket);
+    });
+    req.once('timeout', () => req.destroy(new Error(`代理连接超时：${host}`)));
+    req.once('error', (error) => reject(new Error(`无法连接媒体代理：${error?.code ?? error?.message ?? error}`)));
+    req.end();
+  });
 }
 
 const REQUEST_TIMEOUT_MS = 20000;
@@ -213,7 +281,7 @@ function validateLimit(value, name) {
  * 返回 `{ok:true,result}` 或 `{ok:false,error,retryable}`；retryable 只标记网络层失败
  * （连接失败/超时/正文中断），大小与图片签名等策略性拒绝不重试。
  */
-function attemptOnce(url, address, limit, binary, budgetMs) {
+function attemptOnce(url, address, limit, binary, budgetMs, proxy = null) {
   return new Promise((resolve) => {
     let settled = false;
     let req;
@@ -234,10 +302,24 @@ function attemptOnce(url, address, limit, binary, budgetMs) {
     }, budgetMs);
     const mod = url.protocol === 'https:' ? https : http;
     const hostname = url.hostname.replace(/^\[|\]$/g, '');
+    const targetPort = url.port || (url.protocol === 'https:' ? 443 : 80);
+    // NeroNet adaptation (proxy path): https goes through a CONNECT tunnel with normal TLS
+    // verification of the origin; http is sent to the proxy in absolute form.
+    const viaProxy = proxy
+      ? (url.protocol === 'https:'
+        ? { createConnection: (_options, callback) => { // no agent: Node then calls createConnection itself
+            openProxyTunnel(proxy, hostname, targetPort, budgetMs).then((socket) => {
+              const secure = tls.connect({ socket, servername: hostname, rejectUnauthorized: true });
+              secure.once('secureConnect', () => callback(null, secure));
+              secure.once('error', (error) => { socket.destroy(); callback(error); });
+            }, (error) => callback(error));
+          } }
+        : { agent: false, hostname: proxy.hostname.replace(/^\[|\]$/g, ''), port: proxy.port || 80, path: url.toString() })
+      : null;
     try {
       req = mod.request({
         hostname: address,
-        port: url.port || (url.protocol === 'https:' ? 443 : 80),
+        port: targetPort,
         path: url.pathname + url.search,
         method: 'GET',
         headers: {
@@ -249,6 +331,7 @@ function attemptOnce(url, address, limit, binary, budgetMs) {
         servername: url.protocol === 'https:' && !net.isIP(hostname) ? hostname : undefined,
         rejectUnauthorized: url.protocol === 'https:',
         timeout: budgetMs,
+        ...(viaProxy ?? {}),
       }, (res) => {
         response = res;
         res.on('error', (error) => fail(error, true));
@@ -320,7 +403,7 @@ function attemptOnce(url, address, limit, binary, budgetMs) {
  * 而「第一个地址是坏的 IPv6」不会再白等 20 秒。
  * 所有地址都失败时抛最后一个错误（保留原始错误文案，便于日志排查）。
  */
-async function requestOnce(url, addresses, limit, binary = false) {
+async function requestOnce(url, addresses, limit, binary = false, proxy = null) {
   const list = (Array.isArray(addresses) ? addresses : [addresses]).filter(Boolean);
   if (!list.length) throw new Error(`没有可用地址：${url.hostname}`);
   const deadline = Date.now() + REQUEST_TIMEOUT_MS;
@@ -332,7 +415,7 @@ async function requestOnce(url, addresses, limit, binary = false) {
     const budget = list.length === 1
       ? REQUEST_TIMEOUT_MS
       : Math.min(ATTEMPT_TIMEOUT_MS, remaining);
-    const outcome = await attemptOnce(url, list[i], limit, binary, budget);
+    const outcome = await attemptOnce(url, list[i], limit, binary, budget, proxy);
     if (outcome.ok) return outcome.result;
     lastError = outcome.error;
     if (!outcome.retryable) throw outcome.error;
@@ -384,13 +467,14 @@ export function looksLikeImageBuffer(buf) {
 export async function safeFetchBuffer(urlString, maxBytes = 8 * 1024 * 1024, opts = {}) {
   validateLimit(maxBytes, 'maxBytes');
   const MAX_REDIRECTS = 5;
-  let { url, addresses } = await validateFetchUrl(urlString, opts);
+  const mediaOpts = { ...opts, mediaProxy: true }; // NeroNet adaptation: images may use the media proxy
+  let { url, addresses, proxy } = await validateFetchUrl(urlString, mediaOpts);
   for (let i = 0; i <= MAX_REDIRECTS; i++) {
-    const result = await requestOnce(url, addresses, maxBytes, true);
+    const result = await requestOnce(url, addresses, maxBytes, true, proxy ?? null);
     if ([301, 302, 303, 307, 308].includes(result.statusCode)) {
       if (!result.redirect) throw new Error(`重定向缺少 Location: ${result.statusCode}`);
       const next = new URL(result.redirect, url).toString();
-      ({ url, addresses } = await validateFetchUrl(next, opts));
+      ({ url, addresses, proxy } = await validateFetchUrl(next, mediaOpts));
       continue;
     }
     if (result.statusCode < 200 || result.statusCode >= 300) {

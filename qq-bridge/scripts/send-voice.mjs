@@ -12,7 +12,7 @@
 //
 // 设计：默认走 qq-bridge 的 /api/send/voice —— 白名单、限流、审计、发送链路都在桥接里，
 // 与 AI 用的工具完全同一条路径（避免 CLI 成为绕过闸门的后门）。
-// `--direct` 可绕过桥接直连 SnowLuma，仅用于桥接没启动时的应急排查。
+// `--direct` 可绕过桥接直连 OneBot，仅用于桥接没启动时的应急排查。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -63,8 +63,8 @@ function loadConfig() {
 }
 
 const cfg = loadConfig();
-const httpUrl = String(val('snowluma', cfg.snowluma?.httpUrl || 'http://127.0.0.1:3000')).replace(/\/+$/, '');
-const accessToken = String(val('token', cfg.snowluma?.accessToken || ''));
+const httpUrl = String(val('onebot', cfg.onebot?.httpUrl || 'http://127.0.0.1:3000')).replace(/\/+$/, '');
+const accessToken = String(val('token', cfg.onebot?.accessToken || ''));
 const consolePort = Number(val('console-port', cfg.consolePort)) || 3100;
 const consoleToken = String(
   val('console-token', cfg.consoleToken || process.env.QQ_CONSOLE_TOKEN || readConsoleTokenFile() || '')
@@ -97,7 +97,7 @@ async function onebot(action, params = {}, { timeoutMs = 15000 } = {}) {
     signal: AbortSignal.timeout(timeoutMs)
   });
   if (res.status === 426) {
-    throw new Error(`HTTP 426：httpUrl 指向了 WebSocket 端口，请检查 config.json 的 snowluma.httpUrl（当前 ${httpUrl}）`);
+    throw new Error(`HTTP 426：httpUrl 指向了 WebSocket 端口，请检查 config.json 的 onebot.httpUrl（当前 ${httpUrl}）`);
   }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const body = await res.json().catch(() => ({}));
@@ -217,14 +217,14 @@ async function cmdList() {
   try {
     t = await fetchTargets();
   } catch (error) {
-    fail(`无法访问 SnowLuma（${httpUrl}）：${error?.message ?? error}\n   请先启动 SnowLuma（config.json 的 snowluma.launcherPath）。`);
+    fail(`无法访问 OneBot（${httpUrl}）：${error?.message ?? error}\n   请先启动 OneBot（config.json 的 onebot.launcherPath）。`);
   }
   const a = allowedSet();
   const mark = (kind, id) => {
     const allowed = isAllowedKey(`${kind}:${id}`);
     return allowed ? '✅ 可发' : '⛔ 白名单外';
   };
-  console.log(`SnowLuma: ${httpUrl}`);
+  console.log(`OneBot: ${httpUrl}`);
   console.log(`\n【群聊】${t.groups.length} 个`);
   if (t.groupsError) console.log(`  ⚠️ get_group_list 失败：${t.groupsError}`);
   for (const g of t.groups) {
@@ -268,16 +268,16 @@ async function cmdListVoice() {
 
 async function cmdStatus() {
   console.log(`配置文件：${CONFIG_PATH}`);
-  console.log(`  snowluma.httpUrl   = ${httpUrl}`);
-  console.log(`  snowluma.accessToken = ${revealToken ? accessToken : maskToken(accessToken)}`);
+  console.log(`  onebot.httpUrl   = ${httpUrl}`);
+  console.log(`  onebot.accessToken = ${revealToken ? accessToken : maskToken(accessToken)}`);
   console.log(`  桥接控制台         = http://127.0.0.1:${consolePort}`);
   console.log(`  consoleToken       = ${revealToken ? consoleToken : maskToken(consoleToken)}`);
   console.log(`  语音库目录         = ${voiceDir}`);
   try {
     const login = await onebot('get_login_info');
-    console.log(`\n✅ SnowLuma 在线：${login.user_id} (${login.nickname ?? ''})`);
+    console.log(`\n✅ OneBot 在线：${login.user_id} (${login.nickname ?? ''})`);
   } catch (error) {
-    console.log(`\n❌ SnowLuma 不可达：${error?.message ?? error}`);
+    console.log(`\n❌ OneBot 不可达：${error?.message ?? error}`);
   }
   try {
     const st = await bridgeApi('/api/status');
@@ -308,7 +308,7 @@ async function cmdCheck() {
   for (const w of info.warnings ?? []) console.log(`  ⚠️ ${w}`);
   if (!info.ok) fail(info.error);
   if (has('transcode-test')) {
-    console.log('\n正在让 SnowLuma 把音频转成 SILK→mp3（验证网关转码链路）…');
+    console.log('\n正在让 OneBot 把音频转成 SILK→mp3（验证网关转码链路）…');
     const t0 = Date.now();
     try {
       const data = await onebot('get_record', { file: r.path, out_format: 'mp3' }, { timeoutMs: 120000 });
@@ -384,7 +384,7 @@ async function cmdSend() {
   const useDirect = has('direct');
   let result;
   if (useDirect) {
-    console.log('⚠️  --direct：绕过桥接直连 SnowLuma（不做白名单/限流/审计）');
+    console.log('⚠️  --direct：绕过桥接直连 OneBot（不做白名单/限流/审计）');
     const action = target.kind === 'private' ? 'send_private_msg' : 'send_group_msg';
     const params = target.kind === 'private'
       ? { user_id: Number(target.id), message: [{ type: 'record', data: { file: r.path } }] }
@@ -431,7 +431,7 @@ async function cmdSend() {
 }
 
 function usage() {
-  console.log(`把准备好的音频当 QQ 语音发送（SnowLuma / OneBot）
+  console.log(`把准备好的音频当 QQ 语音发送（OneBot / OneBot）
 
 用法：
   node scripts/send-voice.mjs list                       列出可发的群聊/私聊（含白名单状态）
@@ -454,7 +454,7 @@ send 选项：
   --voice-dir DIR  指定语音库目录（默认 config.voice.dir 或 <repo>/audio）
   --max-seconds N  时长上限（默认 300）
   --max-bytes N    体积上限（默认 20MiB）
-  --direct         ⚠️ 绕过桥接直连 SnowLuma（无白名单/限流/审计，仅应急排查）
+  --direct         ⚠️ 绕过桥接直连 OneBot（无白名单/限流/审计，仅应急排查）
   --reveal-token   在 status 里显示完整令牌（默认打码）
 `);
 }

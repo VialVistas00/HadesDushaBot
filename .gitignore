@@ -43,3 +43,5 @@ hosts.yml
 *.bak
 *.bak-*
 *.snapshot
+# Source module, not a credential file
+!qq-bridge/src/token-ledger.js

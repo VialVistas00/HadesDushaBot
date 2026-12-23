@@ -1,0 +1,22 @@
+{
+  "cards": 1173,
+  "train": 1103,
+  "validation": 131,
+  "v3_excluded": {
+    "raw_fields": 4872,
+    "needs_review": 3269
+  },
+  "sources": 71,
+  "kinds": {
+    "effect": 894,
+    "duo": 60,
+    "weapon": 19,
+    "unlock": 25,
+    "identity": 21,
+    "cost": 21,
+    "bond": 4,
+    "number": 2,
+    "surface": 1,
+    "insufficient": 56
+  }
+}

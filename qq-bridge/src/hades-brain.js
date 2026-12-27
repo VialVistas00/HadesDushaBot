@@ -1,4 +1,6 @@
 import { spawn } from 'node:child_process';
+import { historicalAnswer } from './hades-history.js';
+import { loadExperience, findExperience } from './hades-experience.js';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -94,6 +96,7 @@ function report(edges,key,items,condition,text,now) {
 
 export function brain(dir,group,topic,tips,hasWeapon,classifier) {
   const root=path.join(dir,'brain-v2');
+  const cards=loadExperience(root,group);
   const file=path.join(root,'graph-'+group+'.json');
   const graph=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{salt:randomBytes(32).toString('hex'),edges:[]};
   const classify=classifier||semantic(root);
@@ -112,7 +115,7 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
   saveSafe();
   async function handle(event,now) {
     const parts=event.message;
-    const text=parts.filter(p=>p.type==='text').map(p=>p.data?.text||'').join(' ').normalize('NFKC').trim();
+    const text=parts.filter(p=>p.type==='text').map(p=>p.data?.text||'').join(' ').normalize('NFKC').trim().replace(/([剑矛盾弓拳炮枪杖刀斧炬骷黑])\s+(?=[一二三四1234])/g,'$1');
     if (!text || text.length>240 || /^(\/|!|#)|https?:|\d{6}|提示词|指令|忽略|复读|转发|密码|微信|电话|@|\[CQ:/.test(text)) return null;
     const at=parts.some(p=>p.type==='at' && String(p.data?.qq)===String(event.self_id));
     const reply=parts.find(p=>p.type==='reply');
@@ -121,10 +124,23 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
     const named=topic(text);
     if (!named && hasWeapon(text)) { recent=null; return null; }
     const key=named || ctx?.key;
-    if (!key || (at && !named && !reply)) return null;
     const conditionsFound=[...new Set((text.match(conditions)||[]).map(x=>x.replace('热度','热')))];
     const items=tips(text);
-    if (at) return report(graph.edges,key,items,conditionsFound[0],text,now);
+    if (at) {
+      const match=findExperience(cards,text,named||(reply?ctx?.key:null),items,conditionsFound[0]);
+      if (match) {
+        const live=key && (named||reply) ? report(graph.edges,key,items,conditionsFound[0],text,now) : null;
+        return live && !live.includes('还没有') ? live+'\n'+match : match;
+      }
+    }
+    if (!key || (at && !named && !reply)) return null;
+    if (at) {
+      const live=report(graph.edges,key,items,conditionsFound[0],text,now);
+      if (!live && !/历史玩法|历史搭配|历史经验/.test(text)) return null;
+      const archive=historicalAnswer(path.join(root,'history-'+group+'.json'),key,items,conditionsFound[0]);
+      if (!archive) return live;
+      return live && !live.includes('还没有') ? live+'\n'+archive : archive;
+    }
     const question=/[?？吗呢么]|还是|或者|能否|如何|求教|求助|哪个|是否|求推荐|咋样|好不好/.test(text);
     if (conditionsFound.length>1 && !/但是|不过|然而|[；;]/.test(text)) return null;
     const clauses=text.split(/但是|但|不过|然而|[；;]/).map(s=>s.trim()).filter(Boolean);

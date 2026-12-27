@@ -1,6 +1,6 @@
 // This module never looks up a wider population. Call it with the scoped,
 // deduplicated runs before choosing the fastest examples or producing histograms.
-const sampleScope=/通关图|截图|结算图|名人堂|战绩|记录里|通关(?:记录|样本|案例|配置)|实战案例|样本|这批(?:图|记录)|这些(?:图|记录)|自动收录|新图/;
+const sampleScope=/图里|通关图|截图|结算图|名人堂|战绩|记录里|通关(?:记录|样本|案例|配置)|实战案例|样本|这批(?:图|记录)|这些(?:图|记录)|自动收录|新图/;
 const frequency=/常见|常带|常用|常拿|常选|常配|通常|经常|普遍|常出现|常一起|频率|最高频|高频|出现率|次数|占比|最多|最常|最流行|前几|排行|排名|统计|分布|共现|一般(?:都)?(?:带|拿|用|配|选)|都(?:有|带|用|拿|选|配)了?哪些/;
 const combination=/组合|搭配|共现|同时出现|同局出现|一起(?:出|拿|带|用)|成对/;
 const boonQuestion=/祝福|强化|锤子|组合|搭配|共现|配装|同局出现/;

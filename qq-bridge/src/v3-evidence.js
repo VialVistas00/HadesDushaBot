@@ -69,6 +69,10 @@ export function createEvidence(cards,deferred=[]){
     return [...new Set(longest.map(([,v])=>v))].slice(0,3);
   }
   function exact(s){
+    if(/哪(?:一)?代.{0,6}(热度|恐惧).{0,6}(?:最高|更高|上限)|热度和恐惧能(?:直接)?比较吗/.test(s)){
+      const answer='一代用热度，二代用恐惧，两套限制和计分方式不同，不能直接用数字比难度。如果要查实战记录，可以问“一代最高热度战绩”或“二代最高恐惧战绩”。';
+      return {tag:'热度 恐惧',intent:'comparison',answer,related:true,evidence:{game:0,chars:answer.length,grounded:true,retrieval:'difficulty-systems'}};
+    }
     const scope=scopeQuestion(s);
     if(scope.cross){
       const cross=compact(scope.query).replace(/一代|二代|哈迪斯/g,'');

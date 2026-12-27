@@ -28,7 +28,31 @@ const cases=[
  ['哈二双刀32恐惧截图','fallback',/没有符合/],
  ['给我一张截图','none',/^$/],['普通聊天 今天天气怎么样','none',/^$/],
  ['我在看电影，推荐下科幻片','none',/^$/],
- ['不是游戏问题，今天吃啥','none',/^$/]
+ ['不是游戏问题，今天吃啥','none',/^$/ ],
+ ['哈二杖一和杖二怎么选','kb',/魔宠/],
+ ['二代女巫之杖推荐哪个形态','kb',/摩墨斯/],
+ ['名人堂罗摩最快截图','runs',/弓4/],
+ ['宙斯盾五十热最快通关记录','runs',/50热/],
+ ['哈2朱庇特形态有多少伤害','check',/无法|没查到|还没|不确认|没找到|不足|确认/],
+ ['弓二的锤子推荐','guides',/致命齐射/],
+ ['哈一赫拉弓怎么配','guides',/弓3|赫拉/],
+ ['群友盾四投弹怎么装填','check',/冲|投弹|装填/],
+ ['盾三五十热怎么打','runs',/飞盾/],
+ ['哈二神圣冲刺的反弹窗口多久','kb',/0.175/],
+ ['二代喀耳刻杖怎么操作','kb',/魔宠/],
+ ['哈2如何用手柄调整准星速度','kb',/准星/],
+ ['哈迪斯1玩的弓2，用哪个祝福','check',/特攻|没查到|没有|先拿/],
+ ['哈2火神和赫拉双重是什么','kb',/炽烈光环/],
+ ['一代弓四可以出致命齐射吗','kb',/互斥/],
+ ['不想再看攻略，我想打好盾三50热','check',/盾3|盾三/],
+ ['不说游戏，不是哈迪斯，想聊天气','none',/^$/],
+ ['群友今天在聊什么电影','none',/^$/],
+ ['群里问，哪一代的热度最高？','check',/热|恐惧|哪一代/],
+ ['一代的弓2没有泰坦血好用吗','check',/泰坦|升级|血|资料|没查到/],
+ ['图里的武器能推算胜率吗','check',/胜率|不能|无法|不确定/],
+ ['哈迪斯二代的热带气旋双重祝福前置','kb',/热带气旋/],
+ ['这种操作简称AC是什么意思','check',/取消|动作|无法|不确定/],
+ ['群友法杖一怎么配','check',/法杖|杖1|特技/]
 ];
 const {learner,close}=regressionBrain(state);
 const proof=loadEvidence(cardDir);
@@ -38,6 +62,7 @@ const review=createReviewer({group:'42',lookup:learner.lookup,proof,
   ledger:{preference(){},record(){},feedback(){}},
   ask:async(q,opts)=>{calls++;return askKnowledge(q,{timeout:Math.min(38000,opts.timeout)})}});
 try{
+if(cases.filter(Boolean).length!==48)throw Error('Probe list incomplete');
 for(const [n,[question,expected,must]] of cases.entries()){
  const event={user_id:n+10,self_id:1,group_id:42,message_id:n+1,message:[{type:'at',data:{qq:1}},{type:'text',data:{text:question}}]};
  const start=Date.now();

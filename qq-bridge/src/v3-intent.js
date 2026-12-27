@@ -64,7 +64,7 @@ export function parseIntent(question) {
   if(!weapon&&family)fields.unshift(family);
   const short=s.match(/[雷爱猎海酒战慧冰火光](?:普攻?|特攻?|投弹?|冲刺?|法阵)/g)||[];
   const group=/群友|群里|大家/.test(s);
-  const historic=weapons.length>0&&/最常见|常用祝福|最常用|常见组合|胜率|通关率|最常拿/.test(s)||/样本|名人堂|通关图|通关记录|通关案例|通关配置|实战案例|通关样本|结算图|截图|战绩|自动收录|新图/.test(s);
+  const historic=/图里.{0,18}胜率/.test(s)||weapons.length>0&&/最常见|常用祝福|最常用|常见组合|胜率|通关率|最常拿/.test(s)||/样本|名人堂|通关图|通关记录|通关案例|通关配置|实战案例|通关样本|结算图|截图|战绩|自动收录|新图/.test(s);
   const guide=/攻略|资料|群文件|手册|石头|面板|开荒|速刷|加点|锤子|好感|伴偶|黑话/.test(s);
   const namedGame=explicit1||explicit2;
   const domain=weapons.length||/新手.*武器|武器.*新手/.test(s)||/哈迪斯|极端措施|夜之圣镜|泰坦之血|冥河之魂|地狱之魂|仁慈解脱|海上风暴|双重祝福|传奇祝福|克洛诺斯|忒休斯|墨利诺厄|扎格列欧斯|百折不挠|死里逃生|热度名人堂|灭世风暴|天雷地火/.test(s);

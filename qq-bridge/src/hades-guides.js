@@ -5,7 +5,7 @@ const simplify=s=>s.normalize('NFKC').toLowerCase()
   .replace(/夜之圣镜|镜子/g,'圣镜').replace(/锤子|锤改/g,'锤').replace(/打法|配装|流派|套路|玩法|构筑/g,'bd')
   .replace(/好感度|锁心|送礼/g,'好感').replace(/刷取|怎么刷/g,'速刷').replace(/解锁条件/g,'解锁')
   .replace(/同伴|玩偶/g,'伴偶').replace(/死神/g,'塔纳托斯').replace(/黑夜女神|倪克斯/g,'尼克斯')
-  .replace(/喀戎/g,'弓2').replace(/关刀|关羽/g,'矛4').replace(/罗摩/g,'弓4').replace(/贝奥武夫/g,'盾4')
+  .replace(/喀戎/g,'弓2').replace(/赫拉弓/g,'弓3').replace(/关刀|关羽/g,'矛4').replace(/罗摩/g,'弓4').replace(/贝奥武夫/g,'盾4')
   .replace(/战衣/g,'黑甲').replace(/火把/g,'火炬').replace(/女巫杖/g,'法杖').replace(/利刃双刀|双刃/g,'双刀')
   .replace(/(怎么|如何|应该|推荐|有什么|求助|想问|哪些|请问|攻略|指南|资料|群文件|查一下|查查|新版本|早期|旧版|最新版|以前|过时|石头|请|帮我|给我|比较|具体|分析|介绍|讲讲|里面|有没有|什么|相关|实战|看看|哈迪斯|hades)/g,' ')
   .replace(/(?:哈|第)\s*[12一二]代?|[一二]代/g,' ').replace(/[^a-z0-9\u4e00-\u9fa5]/g,' ').trim();

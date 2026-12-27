@@ -43,7 +43,7 @@ export function queryRuns(runs,text,weapon,items=[]) {
   if(form2&&weapon===group2)weapon=null;
 
   if(weapon&&/最常见|常用祝福|最常用|常见组合|胜率|通关率|最常拿/.test(text)&&!/名人堂|截图|战绩|通关样本/.test(text))text+=' 通关样本';
-  const explicit=/样本|这批图|这些图|名人堂|新图|自动收录|通关图|结算图|截图|战绩|通关记录|通关案例|通关配置|实战案例|通关样本|(?:群友|群里).*(?:打过|镜子|契约|通关)|有.*通关/.test(text);
+  const explicit=/图里.{0,18}胜率|样本|这批图|这些图|名人堂|新图|自动收录|通关图|结算图|截图|战绩|通关记录|通关案例|通关配置|实战案例|通关样本|(?:群友|群里).*(?:打过|镜子|契约|通关)|有.*通关/.test(text);
   if(!explicit&&!(weapon&&/\d+\s*(?:热|恐惧)/.test(text)&&/怎么玩|怎么配|怎么打|怎么点|怎么选|带什么|拿什么|祝福|配装/.test(text)))return null;
   const game=/(?:哈迪斯|哈|黑帝斯|hades)\s*(?:2|二|II)|恐惧/i.test(text)?2:
     /(?:哈迪斯|哈|黑帝斯|hades)\s*(?:1|一|I)|热|镜子|契约/i.test(text)?1:0;

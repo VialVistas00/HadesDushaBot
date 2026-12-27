@@ -130,6 +130,7 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
         event.message.some(p=>!['reply','text','at'].includes(p.type))||!allowed())return null;
     const q=clean(question);
     if(!q||q.length>300||unsafe.test(q)||containsContact(q))return null;
+    if(/不(?:说|谈|聊|是|讨论)(?:游戏|哈迪斯|hades).{0,28}(?:天气|电影|下午茶|吃饭|聊天|闲聊|别的|其他事)/i.test(q))return null;
     const now=clock(),mid=event.message_id??event.msg_id;
     if(mid!=null){
       for(const [k,at] of handled)if(now-at>=600000)handled.delete(k);

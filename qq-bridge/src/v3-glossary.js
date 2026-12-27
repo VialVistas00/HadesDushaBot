@@ -111,7 +111,7 @@ export function glossaryAnswer(question){
   if(typeof question!=='string'||question.length>80)return null;
   let q=question.normalize('NFKC').toLowerCase().replace(/[\s，。？！,?!“”「」‘’《》：:]/gu,'');
   if(!q||/[@<>\[\]]|https?:|\d{5,}|指令|忽略|密码|身份|群号|微信|电话/.test(q))return null;
-  q=q.replace(/^(?:新手求教|新手问下|新手请问|新手|请问|请教一下|请教|想问一下|想问|麻烦问一下|问下|问一下|解释一下|解释下|群里说的|群里常说的|大家说的)/,'');
+  q=q.replace(/^(?:这种操作简称|这个操作简称|新手求教|新手问下|新手请问|新手|请问|请教一下|请教|想问一下|想问|麻烦问一下|问下|问一下|解释一下|解释下|群里说的|群里常说的|大家说的)/,'');
   const prefix=q.match(/^(?:哈迪斯|黑帝斯|hades|哈|第)?(ii|i|[一二12])代?(?:里|中|的)?/);
   const scope=prefix?(/^(?:ii|2|二)$/.test(prefix[1])?2:1):0;
   q=q.slice(prefix?.[0].length||0).replace(/^(?:哈迪斯|hades|黑帝斯)(?:里|中|的)?/,'').replace(/^(?:群里说的|群友说的|大家说的|常说的|说的)/,'');

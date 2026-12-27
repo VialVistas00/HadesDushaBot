@@ -7888,7 +7888,7 @@ async function main() {
     }
   }
 
-  function sendToQQ(key, msg, { ai = false, hadesAnswer = false } = {}) {
+  function sendToQQ(key, msg, { ai = false, hadesAnswer = false, receipt = null } = {}) {
     if (currentMode === 'reserved2' && !hadesAnswer) return Promise.resolve();
     let sendChain = sendChainFor(key);
     const assertSendAllowed = captureSendGuard(key, { ai });
@@ -7900,10 +7900,18 @@ async function main() {
       sendChain = sendChain
         .then(async () => {
           assertSendAllowed();
+          if (receipt?.allowed && !receipt.allowed()) throw new Error('Permission changed');
           if (kind === 'private') await withTimeout(bot.sendPrivateMessage(Number(id), text(escapeCqText(part))), SEND_TIMEOUT_MS, `QQ发送 ${kind}:${id}`);
-          else await withTimeout(bot.sendGroupMessage(Number(id), text(escapeCqText(part))), SEND_TIMEOUT_MS, `QQ发送 ${kind}:${id}`);
+          else {
+            const result = await withTimeout(bot.sendGroupMessage(Number(id), text(escapeCqText(part))), SEND_TIMEOUT_MS, `QQ发送 ${kind}:${id}`);
+            if (receipt) {
+              receipt.sent++;
+              if (result?.message_id != null) receipt.replyIds.push(result.message_id);
+            }
+          }
         })
         .catch((error) => {
+          if (receipt) receipt.failed = true;
           lastSendFailed.set(key, true);
           log(`QQ 发送失败 (${key}):`, error?.message ?? error);
         })
@@ -11806,13 +11814,42 @@ async function main() {
     }
     if (currentMode === 'reserved2') {
       if (socialV2.paused || cfg.socialV2?.enabled === false || shouldBlockSilentReply(key)) return;
+      if (kind === 'group' && (!event.user_id || !event.self_id || event.sender?.is_bot ||
+          event.sender?.role === 'bot' || event.is_self || String(event.user_id) === String(event.self_id) ||
+          (event.message_type && event.message_type !== 'group') || (event.post_type && event.post_type !== 'message') ||
+          (event.sender?.user_id != null && String(event.sender.user_id) !== String(event.user_id)))) return;
       const question = hadesQuery(kind, event, String(event.user_id) === String(cfg.ownerQQ ?? ''));
-      let advice;
+      let advice, signal;
+      const review = kind === 'group' && isSessionAllowedInCurrentMode(key) &&
+        hadesLearner?.review?.valid(event) ? hadesLearner.review : null;
       if (kind === 'group' && isSessionAllowedInCurrentMode(key)) {
-        try { advice = await hadesLearner?.(event); }
-        catch { log('Hades learning failed'); }
+        if (review) {
+          try { signal = review.observe(event); }
+          catch { log('Hades feedback unavailable'); }
+        }
+        if (question || !signal) {
+          try { advice = await hadesLearner?.(event); }
+          catch { log('Hades learning failed'); }
+        }
       }
       if (!question) return;
+      if (review) {
+        const allowed = () => !socialV2.paused && cfg.socialV2?.enabled !== false &&
+          currentMode === 'reserved2' && isSessionAllowedInCurrentMode(key) && !shouldBlockSilentReply(key) &&
+          !ignoredSender(event.user_id, cfg);
+        const send = async msg => {
+          if (!allowed()) return { ok: false };
+          const receipt = { allowed, failed: false, sent: 0, replyIds: [] };
+          await sendToQQ(key, msg, { ai: true, hadesAnswer: true, receipt });
+          return { ok: receipt.sent > 0 && !receipt.failed, replyIds: receipt.replyIds };
+        };
+        // If the pipeline throws after delivery, never try a second send.
+        try {
+          const result = await review.reply({ event, question, initial: advice, signal, allowed, send });
+          if (result) log('[reserved2] Hades review: ' + result.status + ' ' + result.source);
+        } catch { log('Hades review failed'); }
+        return;
+      }
       const answer = advice || await askLocalHades(question);
       if (!answer || socialV2.paused || currentMode !== 'reserved2' ||
           !isSessionAllowedInCurrentMode(key) || shouldBlockSilentReply(key)) return;

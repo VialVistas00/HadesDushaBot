@@ -1,3 +1,6 @@
+import { gateController } from './v3-gate.js';
+import { loadEvidence } from './v3-evidence.js';
+import { createReviewer } from './v3-review.js';
 import { enableVision } from './hades-live.js';
 import { loadGuides } from './hades-guides.js';
 import { loadRuns, queryRuns } from './hades-runs.js';
@@ -188,7 +191,7 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
     if (dirty) save(now);
     return null;
   }
-  return (event,now=Date.now())=>{
+  const learner=(event,now=Date.now())=>{
     if (String(event.group_id)!==String(group) || !event.user_id || !event.self_id ||
         String(event.user_id)===String(event.self_id) || !Array.isArray(event.message) || depth>=64) return null;
     vision?.enqueue(event);
@@ -197,4 +200,42 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
     queue=result.catch(()=>null).finally(()=>depth--);
     return result;
   };
+  // Query-time lookups have no side effects: no voting or model training on bot text.
+  learner.lookup=(route,query,i)=>{
+    const key=i.weapon||topic(query),items=tips(query);
+    const condition=i.level==null?query.match(conditions)?.[0]:i.level+(i.game===2?'恐惧':'热');
+    if(route==='runs')return queryRuns(runs,query,key,items,condition);
+    if(route==='guides')return guides(query,key,items);
+    if(route==='experience')return findExperience(cards,query,key,items,condition);
+    return null;
+  };
+  // Test questions have an @ but no media, references or message IDs. Only read
+  // retrieval data; do not enqueue them, update graph evidence or invoke QQ.
+  learner.preview=text=>handle({self_id:1,user_id:2,message:[{type:'at',data:{qq:1}},{type:'text',data:{text}}]},Date.now());
+  if(fs.existsSync(path.join(dir,'review-enabled'))){
+    try{
+      const settings=path.join(dir,'review-config.json');
+      const config=fs.existsSync(settings)?JSON.parse(fs.readFileSync(settings,'utf8')):{};
+      let proof;
+      try {proof=loadEvidence(config.cardDir)}catch{console.warn('V3 card checks unavailable')}
+      const warn=code=>console.warn('[review]',code);
+      const gate=gateController({preview:learner.preview,lookup:learner.lookup,proof,warn});
+      learner.review=createReviewer({root:dir,group,lookup:learner.lookup,proof,logger:warn,
+        judge:config.judge===true?vision?.judge:null,
+        canPromote:(key,route)=>config.adapt!==false&&gate.canPromote(key,route)});
+      const verify=async()=>{
+        const result=await gate.refresh(learner.review.store.folder);
+        if(result)learner.review.store.guardPolicies(result.approved);
+        return result;
+      };
+      learner.review.ready=verify().then(result=>{
+        if(result)learner.review.store.audit({daily:true});
+        return result;
+      }).catch(()=>warn('initial_audit_failed'));
+      const schedule=setInterval(()=>verify().catch(()=>warn('regression_guard_failed')),6*3600000);schedule.unref();
+      const close=learner.review.close;
+      learner.review.close=()=>{clearInterval(schedule);close()};
+    }catch{console.warn('Review unavailable. Using original Hades answers.')}
+  }
+  return learner;
 }

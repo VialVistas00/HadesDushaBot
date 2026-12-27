@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {createLedger,HOUR} from '../src/v3-ledger.js';
+import {requestRollback,inspect} from './v3-control.mjs';
+test('read status without leaking input, reject bad revision and confirm one-shot rollback',t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'v3-ctrl-'));
+  fs.writeFileSync(path.join(root,'hades-group.json'),'"42"');
+  fs.writeFileSync(path.join(root,'review-enabled'),'yes');
+  const now=Date.now(),options={schedule:false,clock:()=>now};
+  const ledger=createLedger(root,42,options);let next;
+  t.after(()=>{next?.close();ledger.close();fs.rmSync(root,{recursive:true,force:true})});
+  const key='1.build.general.weapon';
+  for(let i=0;i<3;i++)ledger.record({id:i+1,key,at:now-HOUR*(i+1),source:'guides',status:'sent',topic:'测试内容 '+i,score:90,baseScore:30,issues:[],candidates:[{source:'guides',score:90,safe:true}]});
+  ledger.audit({daily:true});ledger.close();
+  const a=inspect(root);
+  assert.equal(a.active.length,1);assert.equal(a.enabled,true);
+  assert.ok(!JSON.stringify(a).includes('测试内容'));
+  assert.throws(()=>requestRollback(root,key,a.version-1));
+  assert.throws(()=>requestRollback(root,'../foo',a.version));
+  assert.ok(requestRollback(root,key,a.version).queued);
+  assert.throws(()=>requestRollback(root,key,a.version));
+  next=createLedger(root,42,{...options,schedule:true});
+  assert.equal(inspect(root).active.length,0);
+  assert.equal(inspect(root).version,a.version+1);
+});

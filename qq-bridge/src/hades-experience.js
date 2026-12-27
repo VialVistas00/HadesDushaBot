@@ -16,11 +16,14 @@ export function findExperience(cards,text,key,items,condition) {
   if(!/群友|群里|大家|经验|心得|攻略|怎么配|怎么玩|怎么打|怎么选|拿什么|配什么|选什么|推荐|打法|技巧|流派|搭配|如何打|怎么躲|怎么用|怎么过|玩法/.test(text))return null;
   const query=text.normalize('NFKC').replace(/([弓剑盾矛枪炮拳杖斧刀炬骷黑])([一二三四])/g,(_,w,n)=>w+('一二三四'.indexOf(n)+1));
   const game=/(?:哈迪斯|哈|黑帝斯|hades)\s*(?:2|二|II)/i.test(query)?2:/(?:哈迪斯|哈|黑帝斯|hades)\s*(?:1|一|I)/i.test(query)?1:0;
+  // The game title is also a boss alias. A version prefix does not ask
+  // about the boss fight, and must never rank that card on its own.
+  const subject=query.replace(/(?:哈迪斯|黑帝斯|hades)\s*(?:[一二12]|II?)代?/ig,'');
   const matches=[];
   for(const c of cards) {
     if(game && c.game!==game)continue;
     if(key&&!c.tags.includes(key))continue;
-    const hit=c.tags.filter(t=>query.includes(t)||items.includes(t));
+    const hit=c.tags.filter(t=>subject.includes(t)||items.includes(t));
     if(!key&&!hit.length)continue;
     if(items.some(t=>!c.tags.includes(t)&&!c.tip.includes(t)))continue;
     if(condition&&!c.tags.includes(condition)&&!c.tip.includes(condition))continue;

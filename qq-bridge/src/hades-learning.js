@@ -1,10 +1,12 @@
+import {aspects} from './v3-intent.js';
 import { brain } from './hades-brain.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomBytes, createHmac } from 'node:crypto';
 
-const weapon = /[剑矛盾弓拳炮枪杖刀斧炬骷黑][一二三四1234]|贝奥武夫|喀戎|赫拉弓|亚瑟剑|关羽矛|双刀|月石斧|女巫杖|暗影之炬|黑甲|头骨/gu;
-const aliases = {喀戎:'弓2',赫拉弓:'弓3',亚瑟剑:'剑4',关羽矛:'矛4',贝奥武夫:'盾4'};
+const namesByLength=[...aspects.keys()].sort((a,b)=>b.length-a.length);
+const weapon = new RegExp('[剑矛盾弓拳炮枪杖刀斧炬骷黑][一二三四1234]|'+namesByLength.join('|')+'|双刀|月石斧|女巫杖|暗影之炬|黑甲|头骨','gu');
+const aliases=Object.fromEntries(aspects);
 export function topic(text) {
   const names = new Set((text.match(weapon) || []).map(x => aliases[x] || x.replace(/[一二三四]/g,c=>'一二三四'.indexOf(c)+1)));
   return names.size === 1 ? [...names][0] : null;

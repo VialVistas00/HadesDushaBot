@@ -4,7 +4,9 @@ Hades / Hades II 知识库、QQ 桥接服务和部署运维脚本的进度快照
 
 ## 当前在线版本
 
-Windows 虚拟机运行 Qwen2.5-7B-Instruct 和 hades-lora-v3。群聊须 @ 机器人，私聊只接受管理员。游戏相关性由本地模型判断，优先查 [V5 知识库](hades-kb/v5/README.md) 的 1,173 条记录。直接回答不足时通过本地模型补充检索、给出建议并复核。没有训练或切换到 14B。
+[杜莎 V3.0 回答复核与自动优化](qq-bridge/docs/HADES_V3.md) 已接入 Windows 桥接的指定群。群聊继续只在 @ 机器人时回复，私聊只接受管理员。游戏机制优先从 [V5 的 1,173 张资料卡](hades-kb/v5/README.md) 及已核对的脚本中检索，配装和玩家经验来自 [群攻略及 V2.5 实战案例](qq-bridge/docs/HADES_V25.md)。
+
+V3 在发送前核对问题与证据，发送后关联反馈并复查匿名错题。只有通过历史回放和合成回归的检索偏好可以自动生效。回复降级时可自动回退，不自动改写游戏机制、模型权重或 QQ 权限。问答仍使用本地 Qwen2.5-7B-Instruct 与 hades-lora-v3，独立复核复用本地 Qwen3-VL。私有资料、聊天记录和运行状态不随源码发布。
 
 [Windows 运行文件与验证方法](deploy/windows/README.md) · [训练集](hades-kb/v5/train_v5.jsonl) · [验证集](hades-kb/v5/validation_v5.jsonl)
 

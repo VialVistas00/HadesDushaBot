@@ -1,3 +1,4 @@
+import { judgeUtility } from './v3-judge.js';
 import {spawn,execFile} from 'node:child_process';
 import {createHash,randomBytes} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -102,7 +103,7 @@ export function modelServer(config,notify){
   };
   function close(){closed=true;proc?.kill()}
   process.once('exit',close);
-  return {ensure,close,async analyze(bytes,known){
+  return {ensure,close,async judge(pair){await ensure();return judgeUtility(request,pair)},async analyze(bytes,known){
     await ensure();
     const [full,right,action]=await views(bytes);
     const a=await infer(full,task1);
@@ -155,5 +156,14 @@ export function enableVision(root,group,runs,options={}){
       }).catch(()=>{stats.failed++}).finally(()=>{queued.delete(ref);stats.pending--;report()});
     }
   }
-  return {enqueue,drain:()=>queue,stats};
+  // Do not accumulate raw chat in an unbounded queue. Only one utility vote
+  // can use the server at a time, and image processing gets priority.
+  let judging=false;
+  async function judge(pair){
+    if(judging||!server||stats.model!=='ready'||stats.pending)return 'skipped';
+    judging=true;
+    try{return await server.judge(pair)}catch{return 'unclear'}
+    finally{judging=false}
+  }
+  return {enqueue,drain:()=>queue,stats,judge};
 }

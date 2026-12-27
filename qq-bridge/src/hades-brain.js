@@ -1,3 +1,6 @@
+import { enableVision } from './hades-live.js';
+import { loadGuides } from './hades-guides.js';
+import { loadRuns, queryRuns } from './hades-runs.js';
 import { spawn } from 'node:child_process';
 import { historicalAnswer } from './hades-history.js';
 import { loadExperience, findExperience } from './hades-experience.js';
@@ -97,6 +100,11 @@ function report(edges,key,items,condition,text,now) {
 export function brain(dir,group,topic,tips,hasWeapon,classifier) {
   const root=path.join(dir,'brain-v2');
   const cards=loadExperience(root,group);
+  const runs=loadRuns(root,group);
+  const guides=loadGuides(root,group);
+  let vision;
+  try { vision=enableVision(root,group,runs); }
+  catch { console.warn('Vision state unavailable; text learning continues'); }
   const file=path.join(root,'graph-'+group+'.json');
   const graph=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{salt:randomBytes(32).toString('hex'),edges:[]};
   const classify=classifier||semantic(root);
@@ -127,6 +135,10 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
     const conditionsFound=[...new Set((text.match(conditions)||[]).map(x=>x.replace('热度','热')))];
     const items=tips(text);
     if (at) {
+      const screenshot=queryRuns(runs,text,named||(reply?ctx?.key:null),items);
+      if (screenshot) return screenshot;
+      const guide=guides(text,named,items);
+      if(guide)return guide;
       const match=findExperience(cards,text,named||(reply?ctx?.key:null),items,conditionsFound[0]);
       if (match) {
         const live=key && (named||reply) ? report(graph.edges,key,items,conditionsFound[0],text,now) : null;
@@ -179,6 +191,7 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
   return (event,now=Date.now())=>{
     if (String(event.group_id)!==String(group) || !event.user_id || !event.self_id ||
         String(event.user_id)===String(event.self_id) || !Array.isArray(event.message) || depth>=64) return null;
+    vision?.enqueue(event);
     depth++;
     const result=queue.then(()=>handle(event,now));
     queue=result.catch(()=>null).finally(()=>depth--);

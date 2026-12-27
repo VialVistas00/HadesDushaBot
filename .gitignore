@@ -45,3 +45,8 @@ hosts.yml
 *.snapshot
 # Source module, not a credential file
 !qq-bridge/src/token-ledger.js
+
+# Private group materials, inference state and local models
+/资料/
+/qq-bridge/state/
+*.gguf

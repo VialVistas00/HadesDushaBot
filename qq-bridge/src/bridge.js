@@ -1,3 +1,4 @@
+import { makeLearner } from './hades-learning.js';
 import { resolveInstalledPreset, synchronizePreset } from './preset-sync.js';
 import { renderPatch } from '../scripts/build-agent-preset-patches.mjs';
 // QQ ↔ DeepSeek Harness 桥接主程序。
@@ -66,6 +67,9 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const STATE_DIR = path.join(ROOT, 'state');
+let hadesLearner;
+try { hadesLearner = makeLearner(STATE_DIR); }
+catch { console.warn('Hades learning disabled: invalid state'); }
 const STATE_FILE = path.join(STATE_DIR, 'sessions.json');
 const ROLE_STATE_FILE = path.join(STATE_DIR, 'current-role.json');
 const SLANG_FILE = path.join(STATE_DIR, 'slang.json');
@@ -11803,8 +11807,13 @@ async function main() {
     if (currentMode === 'reserved2') {
       if (socialV2.paused || cfg.socialV2?.enabled === false || shouldBlockSilentReply(key)) return;
       const question = hadesQuery(kind, event, String(event.user_id) === String(cfg.ownerQQ ?? ''));
+      let advice;
+      if (kind === 'group' && isSessionAllowedInCurrentMode(key)) {
+        try { advice = await hadesLearner?.(event); }
+        catch { log('Hades learning failed'); }
+      }
       if (!question) return;
-      const answer = await askLocalHades(question);
+      const answer = advice || await askLocalHades(question);
       if (!answer || socialV2.paused || currentMode !== 'reserved2' ||
           !isSessionAllowedInCurrentMode(key) || shouldBlockSilentReply(key)) return;
       await sendToQQ(key, answer, { ai: true, hadesAnswer: true });
@@ -11979,6 +11988,15 @@ async function main() {
       // 其余 / 开头内容照常发给 DSH（DSH 的斜杠命令原样执行，如 /model）
     }
 
+    if (kind === 'group' && currentMode === 'chat' && roleState.mode !== 'silent') {
+      let advice;
+      try { advice = await hadesLearner?.(event); }
+      catch { log('Hades learning failed'); }
+      if (advice) {
+        await sendToQQ(key, advice, { ai: true });
+        return;
+      }
+    }
     // 二代仿真模式（reserved2）：唤醒调度
     if (currentMode === 'reserved2') {
       const sender = kind === 'group' ? (event.sender?.card || event.sender?.nickname || String(event.user_id)) : '私聊';

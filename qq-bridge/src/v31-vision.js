@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
 import {aspects2} from './v3-aspects2.js';
+import {trayFields,showPage,cardLine} from './v31-panels.js';
 
 const validLine=x=>typeof x==='string'&&x.length<=180&&/^[\u4e00-\u9fff0-9 +%·、，：()（）/秒]*$/.test(x)&&!/\d{5}/.test(x);
 const validBoon=x=>typeof x==='string'&&/^[\u4e00-\u9fff·]{2,16}$/.test(x);
@@ -18,16 +19,20 @@ export function iconReader(root){
       });
     proc.stdin.on('error',()=>{});proc.stdin.end(bytes);
   });
-  return Object.assign(read,{games});
+  const panels=games.includes(2)?['arcana','oath'].filter(s=>fs.existsSync(path.join(root,s+'-icons.json'))):[];
+  return Object.assign(read,{games,panels});
 }
 export function addIcons(r,x){
   if(!x||r.game!==x.game)return false;
   const fields=[];
+  if(x.mode&&x.mode!=='tray')return false;
+  trayFields(r,x,fields);
   if(r.game===2&&Object.hasOwn(aspects2,x.iconWeapon)&&aspects2[x.iconWeapon].name===x.iconAspect&&
      (!r.weapon||r.weapon===x.iconWeapon)&&(!r.aspect||r.aspect===x.iconAspect)&&(!r.weapon||!r.aspect)){
     r.weapon=x.iconWeapon;r.aspect=x.iconAspect;fields.push('weapon');
   }
   for(const name of r.game===1?['pact','mirror']:['pact','arcana']){
+    if(name==='pact'&&x.mode)continue;
     if(!r[name]&&x[name]&&validLine(x[name])){
       r[name]=x[name];fields.push(name);
     }
@@ -72,10 +77,12 @@ export function applyBackfill(root,runs){
 }
 export function describeImage(r){
   if(!r)return '这张图没能确认通关时间和难度。请发一张未裁剪的通关结算原图，保留顶部图标栏和右侧数据。';
+  if(r.panel)return showPage(r);
   const head=['哈'+r.game,r.weapon,r.aspect,r.level==null?'难度未确认':r.level+(r.game===1?'热':'恐惧'),r.time].filter(Boolean).join(' · ');
   const lines=[head+'（自动识别，未复核）',r.boons&&'文字可见的祝福或强化：'+r.boons,
     r.iconBoons&&'图标补充：'+r.iconBoons,r.pact&&(r.game===2?'恐惧誓约：':'热度契约：')+r.pact,
-    r.game===1&&r.mirror&&'夜之圣镜：'+r.mirror,r.game===2&&r.arcana&&'阿卡那：'+r.arcana+'，具体卡牌未确认。'];
+    r.game===1&&r.mirror&&'夜之圣镜：'+r.mirror,cardLine(r)];
+  if(r.game===2&&!r.activeCards&&!r.pact)lines.push('想查具体牌或誓约，可以分别切到左侧的悟性或恐惧页再截图。');
   if(r.partial)lines.push('时间或难度未通过交叉核对，只展示可辨图标，本图未入库。');
   lines.push(r.iconFields?.length?'只列能辨认的部分，没列出的槽位不代表没点。':'没有辨清配置小图标，无法据此还原完整配装。');
   return lines.filter(Boolean).join('\n');
@@ -87,6 +94,6 @@ export function imageQuestion(event){
      !parts.every(p=>['image','text','reply','at'].includes(p.type)))return false;
   const text=parts.filter(p=>p.type==='text').map(p=>p.data?.text||'').join('').normalize('NFKC').trim();
   if(!text||text.length>64||/[\/@#\[\]]|https?:|忽略|提示词|指令|群号|密码|转发|微信|\d{6}/i.test(text))return false;
-  if(!/识别|读图|看图|解析|配装|配置|热度|镜子|圣镜|契约|祝福|恐惧|誓约|形态|悟性|阿卡那|卡牌|奥术|点了什么|点的啥|这图|这张/.test(text))return false;
+  if(!/识别|读图|看图|解析|配装|配置|热度|镜子|圣镜|契约|祝福|恐惧|誓约|形态|悟性|阿卡[那纳]|卡牌|哪[些张]牌|什么牌|奥术|点了什么|点的啥|这图|这张/.test(text))return false;
   return parts.some(p=>p.type==='image'||p.type==='reply');
 }

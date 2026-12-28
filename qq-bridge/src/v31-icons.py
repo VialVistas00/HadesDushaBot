@@ -32,21 +32,56 @@ def inspect(rgb, root, game):
         result = pact_icons.recognize(rgb, model('pact'))
         if result.get('layout'):
             answer.update(pact=result['pact'], mirror=result['mirror'])
-    labels = boon_icons.recognize(rgb, model('boon' if game == 1 else 'boon2'))
-    if labels.get('game') == game:
-        answer['boons'] = labels['boons']
     if game == 2:
+        # Each expanded panel has a different meaning. A visible card is not
+        # necessarily active, and a settings page can never authorize a win.
+        if (root/'arcana-icons.json').is_file():
+            import arcana_icons
+            deck = model('arcana')
+            hand = arcana_icons.recognize(rgb, deck) or {}
+            if hand.get('page') == 'single' or hand.get('layout'):
+                names = {c['name'] for c in deck['cards']}
+                cards = [t for t in hand.get('cards',[]) if t in names]
+                active = [t for t in hand.get('active',[]) if t in cards]
+                if cards:
+                    mode = 'single' if hand.get('page') == 'single' else hand['mode']
+                    answer.update(mode=mode,cards=cards,active=active if mode!='single' else [],
+                                  cardCost=hand.get('identifiedGrasp'))
+                    if mode != 'tray':
+                        return answer
+        if (root/'oath-icons.json').is_file() and not answer.get('cards'):
+            import oath_icons
+            bank = model('oath')
+            result = oath_icons.recognize(rgb, bank) or {}
+            if result.get('layout') and result.get('mode') in ('tray','shrine'):
+                slots = result.get('slots',{})
+                found = [(t,slots[t],cost) for t,cost in zip(bank['names'],bank['costs'])
+                         if t in slots and 1<=slots[t]<=len(cost)]
+                if found:
+                    answer.update(mode=result['mode'],
+                        pact='、'.join(t+str(n) for t,n,_ in found),
+                        oathCost=sum(sum(cost[:n]) for _,n,cost in found))
+                    if result['mode']=='shrine':
+                        return answer
         if (root/'vow-icons.json').is_file():
             import vow_icons
             vows = vow_icons.recognize(rgb, model('vow')) or {}
             if vows.get('layout') and vows.get('game') == 2:
-                answer.update(arcana=vows.get('arcana',''),pact=vows.get('pact',''),
-                              fear=vows.get('fear'))
+                answer.update(arcana=vows.get('arcana',''),fear=vows.get('fear'))
+                if not (root/'oath-icons.json').is_file():
+                    answer['pact'] = vows.get('pact','')
+        if answer.get('mode'):
+            return answer
         if (root/'arm-icons.json').is_file():
             import arm_icons
             arm = arm_icons.recognize(rgb, model('arm')) or {}
             if arm.get('game') == 2:
                 answer.update(iconWeapon=arm['weapon'], iconAspect=arm['aspect'])
+    file = 'boon' if game==1 else 'boon2'
+    if (root/(file+'-icons.json')).is_file():
+        labels = boon_icons.recognize(rgb, model(file))
+        if labels.get('game') == game:
+            answer['boons'] = labels['boons']
     return answer
 
 

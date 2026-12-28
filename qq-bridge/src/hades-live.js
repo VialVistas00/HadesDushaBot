@@ -1,6 +1,7 @@
 import { judgeUtility } from './v3-judge.js';
 import {iconReader,addIcons,describeImage,imageQuestion} from './v31-vision.js';
 import {aspects2} from './v3-aspects2.js';
+import {hudNames,hasTray,separatePage,panelMatch,fillPanel} from './v31-panels.js';
 import {spawn,execFile} from 'node:child_process';
 import {createHash,randomBytes} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -79,7 +80,7 @@ export function reconcile(a,b,known,{missingFear=false}={}){
 // Only trust the action panel, never the corner timer or an aspect's Roman rank.
 // A disagreeing fear value in the independent top badge vetoes the run.
 export function secondPanel(a,b,c,icons,known){
-  if(Number(a?.game)!==2||icons?.game!==2||!(icons.boons?.length>=2||icons.iconWeapon&&icons.arcana))return null;
+  if(Number(a?.game)!==2||icons?.game!==2||!(hasTray(icons)||icons.boons?.length>=2||icons.iconWeapon&&icons.arcana))return null;
   const right=clock(b?.time),crop=clock(c?.time),whole=clock(a.time);
   if(!right||right!==whole&&right!==crop)return null;
   const n=level(b?.level),badge=level(icons.fear);
@@ -135,7 +136,7 @@ export function modelServer(config,notify){
     if(level(icons.fear)!==null&&level(icons.fear)!==level(b?.level))return null;
     if(original)return original;
     const checked=secondPanel(a,b,null,icons,known);
-    if(checked||!b?.time||!(icons.boons?.length>=2||icons.iconWeapon&&icons.arcana))return checked;
+    if(checked||!b?.time||!(hasTray(icons)||icons.boons?.length>=2||icons.iconWeapon&&icons.arcana))return checked;
     const c=await infer(zoom,'只读行动数据中金黄数字。只返回JSON，time为通关时间 (mm:ss.xx)，level为使用的紫色图标右侧的数字。看不到则填null。');
     return secondPanel(a,b,c,icons,known);
   }};
@@ -148,7 +149,10 @@ export function enableVision(root,group,runs,options={}){
   const db=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{schema:25,runs:[],seen:[]};
   if(db.schema!==25||!Array.isArray(db.runs)||!Array.isArray(db.seen))throw Error('bad vision state');
   const same=r=>runs.some(x=>x.game===r.game&&x.time===r.time&&x.level===r.level);
-  for(const r of db.runs)if(!same(r))runs.push(r);
+  const localize=hudNames(root);
+  for(const r of db.runs)if(!same(r))runs.push(localize(r));
+  if(!Array.isArray(db.panels))db.panels=[];
+  for(const row of db.panels)fillPanel(panelMatch(runs,row),row);
   const stats={model:'pending',accepted:db.runs.length,pending:0,failed:0,duplicates:0,skipped:0,dropped:0};
   const report=model=>{
     if(model)stats.model=model;
@@ -159,7 +163,8 @@ export function enableVision(root,group,runs,options={}){
   const analyze=options.analyze||server.analyze,get=options.download||download;
   const recognize=options.icons||iconReader(root);
   const queued=new Map(),refs=new Map(),events=new WeakMap(),answered=new Map();
-  Object.assign(stats,{icons:!!recognize,iconGames:recognize?.games||[],iconsRead:0,iconErrors:0,partial:0});
+  Object.assign(stats,{icons:!!recognize,iconGames:recognize?.games||[],panels:recognize?.panels||[],
+    iconsRead:0,iconErrors:0,partial:0,standalone:0,supplements:db.panels.length});
   let queue=Promise.resolve();
   function trim(){
     for(const map of [refs,answered])for(const [k,v] of map)if(map.size>128||Date.now()-v.at>900000)map.delete(k);
@@ -179,24 +184,40 @@ export function enableVision(root,group,runs,options={}){
         const bytes=await get(url);
         const digest=createHash('sha256').update(bytes).digest('hex');
         const cached=db.runs.find(x=>x.digest===digest);
-        if(cached||db.seen.includes(digest)&&!direct){stats.duplicates++;return cached}
+        if(cached||db.seen.includes(digest)&&!direct){stats.duplicates++;return localize(cached)}
         const [w,h]=dimensions(bytes);
-        if(w<480||h<270||w*h>26000000||w/h<1.12){stats.skipped++;return}
+        const single=direct&&w>=90&&h>=90&&w/h>=.59&&w/h<=.695;
+        if(w*h>26000000||!single&&(w<480||h<270||w/h<1.12)){stats.skipped++;return}
         const labels=new Map();
         async function readIcons(game){
-          if(!recognize||w<960||h<535)return null;
+          if(!recognize||!single&&(game===2?w<750||h<400:w<960||h<535))return null;
           if(!labels.has(game)){
             try{labels.set(game,await recognize(bytes,game))}
             catch{stats.iconErrors++;labels.set(game,null)}
           }
           return labels.get(game);
         }
-        const r=await analyze(bytes,runs,readIcons);
-        if(r&&addIcons(r,await readIcons(r.game)))stats.iconsRead++;
+        // The altar, shrine and individual cards are useful without a win.
+        // They remain transient even when a text reader guesses a clear time.
+        if(single||recognize?.panels?.length||direct){
+          const page=separatePage(await readIcons(2));
+          if(page&&page.panel.mode!=='tray'){stats.standalone++;return page}
+          if(single){stats.skipped++;return}
+        }
+        let r=await analyze(bytes,runs,readIcons);
+        if(r&&labels.get(2)?.mode==='tray'&&r.game!==2)r=null;
+        if(r){
+          const x=await readIcons(r.game);
+          if(x?.mode==='tray')r.boons='';
+          if(addIcons(r,x))stats.iconsRead++;
+          localize(r);
+        }
         // A refused metadata read may still yield a useful, ephemeral icon list.
         // It is never added to the gallery, dedup index or training evidence.
         if(!r&&(labels.has(2)||direct||recognize?.games?.includes(2))){
           const x=await readIcons(2);
+          const page=separatePage(x);
+          if(page){stats.partial++;return page}
           const partial={game:2,level:null,weapon:'',aspect:'',time:'',boons:'',pact:'',mirror:'',partial:true};
           if(x?.boons?.length>=2&&addIcons(partial,x)&&partial.iconBoons){
             stats.partial++;return partial;
@@ -204,7 +225,15 @@ export function enableVision(root,group,runs,options={}){
         }
         const fresh=r&&!same(r);
         if(fresh)r.digest=digest;
-        const next={schema:25,seen:[...db.seen.slice(-4999),digest],runs:fresh?[...db.runs,r]:db.runs};
+        if(r&&!fresh&&hasTray(labels.get(2))){
+          const original=panelMatch(runs,r);
+          if(fillPanel(original,r)){
+            if(!original.auto)db.panels.push({game:2,time:r.time,level:r.level,arcana:r.arcana,activeCards:r.activeCards,
+              pact:r.pact,cardCost:r.cardCost,oathCost:r.oathCost,iconFields:r.iconFields});
+            stats.supplements++;
+          }
+        }
+        const next={schema:25,seen:[...db.seen.slice(-4999),digest],runs:fresh?[...db.runs,r]:db.runs,panels:db.panels};
         fs.writeFileSync(file+'.tmp',JSON.stringify(next),{mode:0o600});fs.renameSync(file+'.tmp',file);
         Object.assign(db,next);
         if(fresh){runs.push(r);stats.accepted++}else if(r)stats.duplicates++;else stats.skipped++;
@@ -230,13 +259,16 @@ export function enableVision(root,group,runs,options={}){
       if(answered.has(mid))return Promise.resolve('');
       answered.set(mid,{at:Date.now()});
     }
-    if(item.count!==1)return Promise.resolve('请一次发一张通关图，避免混淆不同局的配置。');
+    if(item.count!==1&&(!recognize?.panels?.length||item.count>3||item.count!==item.tasks.length))
+      return Promise.resolve('请一次发一张完整截图，避免混淆不同局的配置。');
     if(!item.tasks.length)return Promise.resolve(describeImage(null));
     let timer;
     const delayed=new Promise(resolve=>{
       timer=setTimeout(()=>resolve('这张图还在排队处理，稍后可以引用原图再问我。'),160000);timer.unref();
     });
-    return Promise.race([item.tasks[0].then(describeImage),delayed]).finally(()=>clearTimeout(timer));
+    const output=item.count===1?item.tasks[0].then(describeImage):Promise.all(item.tasks)
+      .then(rows=>rows.map((r,i)=>'图'+(i+1)+' · '+describeImage(r)).join('\n\n'));
+    return Promise.race([output,delayed]).finally(()=>clearTimeout(timer));
   }
   // Do not accumulate raw chat in an unbounded queue. Only one utility vote
   // can use the server at a time, and image processing gets priority.

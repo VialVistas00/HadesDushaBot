@@ -1,5 +1,6 @@
 import {summarizePatterns} from './v3-patterns.js';
 import {applyBackfill} from './v31-vision.js';
+import {hudNames,cardLine} from './v31-panels.js';
 import fs from 'node:fs';
 import {normalizeDifficulty} from './v3-intent.js';
 import path from 'node:path';
@@ -7,6 +8,7 @@ import path from 'node:path';
 export function loadRuns(root,group) {
   const runs=mergeHall(readRuns(path.join(root,'runs-'+group+'.json')),path.join(root,'hall-'+group+'.json'));
   applyBackfill(root,runs);
+  runs.forEach(hudNames(root));
   return runs;
 }
 
@@ -58,7 +60,7 @@ export function queryRuns(runs,text,weapon,items=[]) {
   const maximum=/最高热|最高恐惧|最高多少/.test(text);
   const speed=/最快|最短|速通/.test(text);
   const wantMirror=/镜子|夜之圣镜/.test(text), wantPact=/契约|惩罚|誓约|热度配置/.test(text);
-  const wantArcana=/阿卡那|悟性|卡牌|奥术/.test(text);
+  const wantArcana=/阿卡[那纳]|悟性|卡牌|奥术|哪[些张]牌|什么牌/.test(text);
   if(game===2&&wantMirror)return '图库中没有符合条件的记录。夜之圣镜是一代系统，二代可查恐惧、誓约或卡牌。';
   const aspect=runs.map(r=>r.aspect).find(t=>t.length>=3&&text.includes(t));
   const family=form2||(!weapon&&text.match(/(?:^|哈[一二12]|群友|群里|用|的|看|名人堂|\s)\s*([剑弓矛盾拳炮])\s*(?:的|通关|截图|打过|有|\d+热|战绩|最快|名人堂|统计|$)/)?.[1]);
@@ -68,7 +70,7 @@ export function queryRuns(runs,text,weapon,items=[]) {
     meets(r)&&
     (!maximum||r.level!==null)&&(!speed||r.time)&&
     items.filter(x=>x!=='锤子').every(x=>r.boons.includes(aliases[x]||x)||r.iconBoons?.split('、').includes(aliases[x]||x)));
-  const matches=matchingRuns.filter(r=>(!wantMirror||r.mirror)&&(!wantPact||r.pact)&&(!wantArcana||r.arcana));
+  const matches=matchingRuns.filter(r=>(!wantMirror||r.mirror)&&(!wantPact||r.pact)&&(!wantArcana||r.arcana||r.activeCards));
   const patterns=summarizePatterns(matches,text,{weapon,game,seed});
   if(patterns)return patterns;
   if(!matches.length&&matchingRuns.length){
@@ -84,6 +86,7 @@ export function queryRuns(runs,text,weapon,items=[]) {
   const details=r=>(r.boons||r.iconBoons?4:0)+(r.pact?2:0)+(r.mirror?1:0);
   matches.sort((a,b)=>speed?duration(a)-duration(b):
     (maximum?(b.level??-1)-(a.level??-1):0)||
+    (wantArcana?Number(!!b.activeCards)-Number(!!a.activeCards):0)||
     ((wantBoon||practical)?details(b)-details(a):0)||
     (b.level??-1)-(a.level??-1)||duration(a)-duration(b));
   const counts=[1,2].map(g=>matches.filter(r=>r.game===g).length);
@@ -100,12 +103,12 @@ export function queryRuns(runs,text,weapon,items=[]) {
   return [header,...picks.map((r,n)=>{
     const title=[r.hall?'名人堂':r.auto?'自动识别，未复核':'','哈'+r.game,r.weapon,r.aspect,r.level===null?'难度未辨清':r.level+(r.game===1?'热':'恐惧'),r.time,r.seed].filter(Boolean).join(' · ');
     const pact=wantPact||practical&&n===0&&r.pact,mirror=wantMirror||practical&&n===0&&r.mirror;
-    const arcana=r.game===2&&r.arcana&&(wantArcana||practical||n===0);
-    const inferred=r.iconFields?.filter(k=>({pact,mirror,arcana,boons:r.iconBoons,weapon:r.weapon})[k])
-      .map(k=>({pact:r.game===2?'誓约':'契约',mirror:'镜子',boons:'补充图标',arcana:'悟性',weapon:'武器形态'})[k]);
+    const arcana=r.game===2&&(r.arcana||r.activeCards)&&(wantArcana||practical||n===0);
+    const inferred=r.iconFields?.filter(k=>({pact,mirror,arcana,activeCards:arcana,boons:r.iconBoons,weapon:r.weapon})[k])
+      .map(k=>({pact:r.game===2?'誓约':'契约',mirror:'镜子',boons:'补充图标',arcana:'悟性',activeCards:'卡牌',weapon:'武器形态'})[k]);
     return [title,r.boons?'祝福/强化：'+r.boons:'',r.iconBoons?'补充图标：'+r.iconBoons:'',
       pact?'难度配置（可辨部分）：'+r.pact:'',mirror?'镜子（可辨部分）：'+r.mirror:'',
-      arcana?'阿卡那：'+r.arcana+'，具体卡牌未确认。':'',
+      arcana?cardLine(r):'',
       inferred?.length?inferred.join('、')+'来自图标自动识别，未逐项复核。':''].filter(Boolean).join('\n');
   })].join('\n');
 }

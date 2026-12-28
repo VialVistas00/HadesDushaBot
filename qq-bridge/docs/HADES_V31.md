@@ -19,6 +19,8 @@
 
 ## 识别范围
 
+下方为 V3.1 初次上线记录。后续已增加阿卡那、誓约明细及一代中文复核，当前能力、更新数据与复现步骤见[卡牌与誓约识别补充说明](HADES_V31_PANELS.md)。
+
 一代可读祝福、强化、热度契约和夜之圣镜，二代可读祝福、强化、武器形态和阿卡那已用悟性。支持中文标准结算页，建议发 1080p 或更清晰的原图。低于 960×535 不读祝福，低于 1040×585 不读一代契约和镜子。拍屏、裁切、非标准布局、过度压缩、同图异名都可能导致留空。
 
 - 只从已允许的 QQ 地址读取目标群图片。图片在本机管道和内存中解码。模型先看整图，再读右侧行动数据。二代遇到形态等级的罗马数字、倒计时干扰时，额外核对独立裁剪或顶部紫色恐惧图标。确认缺失恐惧值的局保留空值。不能确认局次时，只在用户点名读图时返回可辨的图标，不写入图库。
@@ -63,4 +65,4 @@ python -B -X utf8 qq-bridge/scripts/arm_build.py
 python -B -X utf8 qq-bridge/scripts/vow_check.py
 ```
 
-只跑代码测试时，在 qq-bridge 目录下执行 `node --test src/v3-*.test.js src/v31.test.js scripts/v3-*.test.mjs`。在有私有资料的部署环境中还可以执行 `node scripts/v31-study.mjs check state D:/hades-kb/v5` 做不落盘的全卡自测。
+只跑代码测试时，在 qq-bridge 目录下执行 `node --test src/v3-*.test.js src/v31*.test.js scripts/v3-*.test.mjs`。在有私有资料的部署环境中还可以执行 `node scripts/v31-study.mjs check state D:/hades-kb/v5` 做不落盘的全卡自测。

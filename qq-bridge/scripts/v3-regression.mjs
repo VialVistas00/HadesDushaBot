@@ -15,7 +15,7 @@ export function regressionBrain(state){
   if(!/^\d+$/.test(g))throw Error('Invalid group');
   const target=path.join(root,'brain-v2');
   fs.mkdirSync(target);
-  for(const name of ['pact-backfill.json','boon-backfill.json','boon2-backfill.json','vow-backfill.json','arm-backfill.json']){
+  for(const name of ['pact-backfill.json','boon-backfill.json','boon2-backfill.json','vow-backfill.json','arm-backfill.json','hud-zh.json']){
     const from=path.join(state,'brain-v2',name);
     if(fs.existsSync(from))fs.copyFileSync(from,path.join(target,name));
   }

@@ -9,7 +9,7 @@ $im=[Drawing.Image]::FromStream($stream,$false,$true)
 try {
   $w=$im.Width
   $h=$im.Height
-  if ($w -lt 960 -or $h -lt 535 -or $w*$h -gt 26000000) {throw 'invalid dimensions'}
+  if ($w -lt 90 -or $h -lt 90 -or $w*$h -gt 26000000) {throw 'invalid dimensions'}
   $fmt=[Drawing.Imaging.PixelFormat]::Format24bppRgb
   $bmp=[Drawing.Bitmap]::new($w,$h,$fmt)
   $g=[Drawing.Graphics]::FromImage($bmp)

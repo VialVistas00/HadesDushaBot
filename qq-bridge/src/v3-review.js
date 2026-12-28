@@ -1,6 +1,7 @@
 import {controllerAdvice} from './v3-input.js';
 import {archived,currentAnswer} from './v31-editions.js';
 import {modernDuo} from './v31-duos.js';
+import {videoAnswer} from './v32-video.js';
 import {present} from './v3-present.js';
 import {aspectQuestion} from './v3-aspect-compare.js';
 import {glossaryAnswer} from './v3-glossary.js';
@@ -56,7 +57,9 @@ function followup(q,prev){
   return [prev.weapon,lv,q,/锤|镜子|配装|手法/.test(q)?'攻略':''].filter(Boolean).join(' ');
 }
 function describeSource(prior){
+  if(prior.kind==='video')return '来自 B 站 Mysterra 的教学演示和作者简介，属于玩家经验。'+prior.answer.split('\n').at(-1);
   if(prior.kind==='verified'){
+    if(/自信满满|深渊之血/.test(prior.answer))return '一代中文 HelpText.zh-CN.sjson 给出天赋名和说明。MetaUpgradeData.lua 给出每级数值，自信满满的生命值条件还核对了 Combat.lua 第 518 行。';
     if(/双重|每组至少拿一个/.test(prior.answer))return '前置按本机二代 TraitData.lua 和 TraitData_Duo.lua 核对。老攻略里的同神组合只能作对照。';
     const ref=/印记/.test(prior.answer)?'ConditionalItemData.lua 的工单价格':/判决书/.test(prior.answer)?'ConditionalItemData.lua 的契约工单':/冰雹风暴/.test(prior.answer)?'TraitData.lua 中的双重祝福前置和 TraitData_Duo.lua 的效果':/虚弱/.test(prior.answer)?'PlayerProjectiles.sjson 的伤害倍率和中文说明':'LootData.lua 的出神条件和 RunManager.lua 的房间记录';
     return '依据是本机 Steam 游戏文件中 '+ref+'。';
@@ -152,7 +155,7 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
     const revisit=prior&&retryRequest.test(q)&&q.length<=42&&!parseIntent(q).weapon;
     const effective=sourceReply||revisit?prior.query:followup(q,prior?.intent);
     const i=parseIntent(effective);
-    const exact=sourceReply||archived(effective)?null:(modernDuo(effective,proof)||proof?.exact(effective)||currentAnswer(effective)||glossaryAnswer(effective)||controllerAdvice(effective)||aspectQuestion(effective));
+    const exact=sourceReply||archived(effective)?null:(modernDuo(effective,proof)||proof?.exact(effective)||videoAnswer(effective)||currentAnswer(effective)||glossaryAnswer(effective)||controllerAdvice(effective)||aspectQuestion(effective));
     if(exact){
       i.related=true;
       i.entity=exact.tag?.split(/[ /]/)[0];i.kind=exact.intent;

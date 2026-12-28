@@ -55,7 +55,7 @@ export function parseIntent(question) {
   const unit=lv?.[2]==='恐惧'?'恐惧':'热';
   const difficulty=level===null?'':level+unit;
   const explicit2=/(?:哈迪斯|哈)(?:2|二|ii)|二代/.test(s),explicit1=/(?:哈迪斯|哈)(?:1|一|i(?!i))|一代/.test(s);
-  const second=/[杖刀斧炬骷黑][1-4]|双刀|法杖|月石斧|火炬|黑甲|头骨|克洛诺斯|塞壬|斯库拉|提丰|墨利诺厄|梅莉诺艾|誓约|魔宠|恐惧|灭世风暴|天雷地火/.test(s);
+  const second=/[杖刀斧炬骷黑][1-4]|双刀|法杖|月石斧|火炬|黑甲|头骨|克洛诺斯|塞壬|斯库拉|提丰|墨利诺厄|梅莉诺艾|誓约|魔宠|恐惧|阿卡那|已用悟性|奥术卡|灭世风暴|天雷地火/.test(s);
   const first=/[剑盾矛弓拳炮][1-4]|夜之圣镜|镜子|契约|热度|极端措施|九头蛇|忒休斯|爹战|泰坦之血|冥河之魂|地狱之魂|仁慈解脱|塔纳托斯|尼克斯/.test(s)||lv&&unit==='热';
   const game=explicit2&&explicit1?0:explicit2?2:explicit1?1:second&&!first?2:first&&!second?1:0;
   const scope=game?'哈'+game:'';

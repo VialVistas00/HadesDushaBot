@@ -1,4 +1,5 @@
 import { gateController } from './v3-gate.js';
+import { createStudy } from './v31-study.js';
 import { loadEvidence } from './v3-evidence.js';
 import { createReviewer } from './v3-review.js';
 import { enableVision } from './hades-live.js';
@@ -191,9 +192,11 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
     if (dirty) save(now);
     return null;
   }
+  let lastActive=0;
   const learner=(event,now=Date.now())=>{
     if (String(event.group_id)!==String(group) || !event.user_id || !event.self_id ||
         String(event.user_id)===String(event.self_id) || !Array.isArray(event.message) || depth>=64) return null;
+    lastActive=Date.now();
     vision?.enqueue(event);
     depth++;
     const result=queue.then(()=>handle(event,now));
@@ -201,6 +204,7 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
     return result;
   };
   // Query-time lookups have no side effects: no voting or model training on bot text.
+  learner.imageReply=event=>vision?.imageReply(event);
   learner.lookup=(route,query,i)=>{
     const key=i.weapon||topic(query),items=tips(query);
     const condition=i.level==null?query.match(conditions)?.[0]:i.level+(i.game===2?'恐惧':'热');
@@ -219,6 +223,13 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
       let proof;
       try {proof=loadEvidence(config.cardDir)}catch{console.warn('V3 card checks unavailable')}
       const warn=code=>console.warn('[review]',code);
+      if(config.study===true&&proof){
+        try{
+          learner.study=createStudy({root,group,cardDir:config.cardDir,proof,warn,
+            busy:()=>depth>0||Date.now()-lastActive<20000||!!vision?.stats.pending});
+          proof=learner.study.proof;
+        }catch{warn('study_baseline_unavailable')}
+      }
       const gate=gateController({preview:learner.preview,lookup:learner.lookup,proof,warn});
       learner.review=createReviewer({root:dir,group,lookup:learner.lookup,proof,logger:warn,
         judge:config.judge===true?vision?.judge:null,
@@ -230,11 +241,12 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
       };
       learner.review.ready=verify().then(result=>{
         if(result)learner.review.store.audit({daily:true});
+        if(result?.passed===result?.cases&&result)learner.study?.start();
         return result;
       }).catch(()=>warn('initial_audit_failed'));
       const schedule=setInterval(()=>verify().catch(()=>warn('regression_guard_failed')),6*3600000);schedule.unref();
       const close=learner.review.close;
-      learner.review.close=()=>{clearInterval(schedule);close()};
+      learner.review.close=()=>{clearInterval(schedule);learner.study?.close();close()};
     }catch{console.warn('Review unavailable. Using original Hades answers.')}
   }
   return learner;

@@ -39,7 +39,7 @@ if(process.argv.length>=5){
   const base=loadRuns(testdir,'42');assert.equal(base.length,377);assert.equal(base.filter(r=>r.hall).length,292);
   const learn=brain(root,'42',topic,tips,()=>false,async()=>[]);
   const ask=(text,group_id=42)=>learn({group_id,user_id:99,self_id:1,message:[{type:'at',data:{qq:1}},{type:'text',data:{text}}]});
-  for(const [q,k] of [['热度名人堂盾三64热','宙斯形态'],['群文件弓二锤子怎么选','致命齐射'],['群文件盾四投弹流手法','冲撞'],['剑四普攻面板','200'],['查资料 极端措施4二阶段回血','罐子'],['资料 尼克斯好感度','混沌'],['哈2 法杖攻略','旧版本'],['查资料 夜之圣镜前中期加点','圣镜'],['名人堂统计','292 局']]){
+  for(const [q,k] of [['热度名人堂盾三64热','宙斯形态'],['群文件弓二锤子怎么选','致命齐射'],['群文件盾四投弹流手法','冲撞'],['剑四普攻面板','200'],['查资料 极端措施4二阶段回血','罐子'],['资料 尼克斯好感度','混沌'],['哈2 旧版法杖攻略','旧版本'],['查资料 夜之圣镜前中期加点','圣镜'],['名人堂统计','292 局']]){
     assert.ok((await ask(q))?.includes(k),q);
   }
   assert.equal(await ask('资料 盾四投弹',43),null);

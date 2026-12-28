@@ -21,6 +21,7 @@ function facts(text, run = false, askBest = false) {
   const games = new Set(), weapons = new Set(), units = new Set(), levels = [];
   // "杜莎BD2代" labels a revision of an original-game guide, not Hades II.
   const clean = normalizeDifficulty(text).replace(/(?:bd|配装图|攻略集)\s*第?[一二12]代/gi,' ')
+    .replace(/([剑矛盾弓拳炮杖刀斧炬骷黑])\s+(?=\d{1,2}(?:热|恐惧))/gu,'$1·')
     .replace(/(?:哈迪斯|黑帝斯|哈|\bhades)\s*(II|I|[一二12])(?![A-Za-z0-9])|(?<![0-9a-z])([一二12])代(?![价码])/gi,
     (_, a, b) => {
       games.add(/^(II|2|二)$/i.test(a||b) ? 2 : 1);

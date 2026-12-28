@@ -24,4 +24,10 @@ try {
  Write-View 0 0 1 1 1152
  Write-View .60 0 .40 .56 704
  Write-View .68 .125 .32 .30 764
+ # Hades II action panel stays on the right in ultrawide screenshots.
+ $scale=[Math]::Min($im.Width/1920,$im.Height/1080)
+ $cw=435*$scale/$im.Width
+ $ch=205*$scale/$im.Height
+ $dy=([Math]::Max(0,($im.Height-1080*$scale)/2)+120*$scale)/$im.Height
+ Write-View (1-$cw) $dy $cw $ch 720
 } finally {$im.Dispose();$stream.Dispose()}

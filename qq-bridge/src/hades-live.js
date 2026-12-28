@@ -1,4 +1,6 @@
 import { judgeUtility } from './v3-judge.js';
+import {iconReader,addIcons,describeImage,imageQuestion} from './v31-vision.js';
+import {aspects2} from './v3-aspects2.js';
 import {spawn,execFile} from 'node:child_process';
 import {createHash,randomBytes} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -42,7 +44,7 @@ async function views(b){
   return new Promise((resolve,reject)=>{
     const p=execFile('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',fileURLToPath(new URL('./hades-crop.ps1',import.meta.url))],{windowsHide:true,timeout:20000,maxBuffer:12000000},(err,out)=>{
       const result=out.trim().split(/\s+/);
-      if(err||result.length!==3)return reject(Error('decode failed'));
+      if(err||result.length!==4)return reject(Error('decode failed'));
       resolve(result);
     });
     p.stdin.on('error',()=>{});p.stdin.end(b);
@@ -54,22 +56,39 @@ const task2='这是结算右侧的裁剪。只输出JSON，time只抄上部第�
 const map={'涅墨西斯形态':'剑2','波塞冬形态':'剑3','亚瑟形态':'剑4','阿喀琉斯形态':'矛2','哈迪斯形态':'矛3','关羽形态':'矛4','卡俄斯形态':'盾2','宙斯形态':'盾3','贝奥武夫形态':'盾4','喀戎形态':'弓2','赫拉形态':'弓3','罗摩形态':'弓4','塔罗斯形态':'拳2','得墨忒尔形态':'拳3','厄里斯形态':'炮2','赫斯提亚形态':'炮3','路西法形态':'炮4'};
 const clock=s=>String(s??'').trim().replace('：',':').replace(/:(\d\d)[:.](\d\d)$/,':$1.$2').replace(/^0+(?=\d\d:)/,'').replace(/^(\d):/,'0$1:');
 const level=n=>/^\d{1,2}$/.test(String(n))?Number(n):null;
-export function reconcile(a,b,known){
+export function reconcile(a,b,known,{missingFear=false}={}){
   const game=Number(a?.game),time=clock(a?.time);
   if(![1,2].includes(game)||!/^\s*(胜利|荣耀|victory|triumph)[!！\s]*$/i.test(a?.title))return null;
   if(!/^\d{2,3}:[0-5]\d\.\d{2}$/.test(time)||time==='00:00.00'||time!==clock(b?.time))return null;
   const n=level(game===2&&Array.isArray(a.level)&&a.level.length===3?a.level[2]:a.level);
-  if((typeof b?.best==='boolean' && b.best!==(game===1)) || n!==level(b?.level)||n===null||n>(game===1?64:80))return null;
+  if((typeof b?.best==='boolean' && b.best!==(game===1)) || n!==level(b?.level)||
+     (n===null&&!(missingFear&&game===2))||n>(game===1?64:80))return null;
   const clean=s=>typeof s==='string'?s.replace(/\s*(?:[0-9]+级|等级[一二三四五IV]+)$/,'').trim():'';
   const aspectName=[...new Set([a.aspect,a.boons].flat().map(clean).filter(x=>x.endsWith('形态')))];
   const chosen=aspectName.length===1?aspectName[0]:'';
   const gameRuns=known.filter(r=>r.game===game&&!r.auto);
-  const aspect=(game===1&&Object.hasOwn(map,chosen))||gameRuns.some(r=>r.aspect===chosen)?chosen:'';
+  const aspect=(game===1&&Object.hasOwn(map,chosen))||(game===2&&Object.values(aspects2).some(x=>x.name===chosen))||
+    gameRuns.some(r=>r.aspect===chosen&&!r.iconFields?.includes('weapon'))?chosen:'';
   const dictionary=new Set(gameRuns.flatMap(r=>r.boons.split('、').map(clean)).filter(Boolean));
   const words=Array.isArray(a.boons)?a.boons:[];
   const boons=[...new Set(words.map(clean).filter(x=>dictionary.has(x)))].slice(0,6).join('、');
   const weapon=game===1?map[aspect]||'':'';
   return {game,time,level:n,aspect,weapon,boons,pact:'',mirror:'',auto:true};
+}
+
+// Only trust the action panel, never the corner timer or an aspect's Roman rank.
+// A disagreeing fear value in the independent top badge vetoes the run.
+export function secondPanel(a,b,c,icons,known){
+  if(Number(a?.game)!==2||icons?.game!==2||!(icons.boons?.length>=2||icons.iconWeapon&&icons.arcana))return null;
+  const right=clock(b?.time),crop=clock(c?.time),whole=clock(a.time);
+  if(!right||right!==whole&&right!==crop)return null;
+  const n=level(b?.level),badge=level(icons.fear);
+  if(badge!==null&&badge!==n)return null;
+  if(n!==null){
+    if(n!==badge&&n!==level(c?.level))return null;
+    if(c&&level(c.level)!==null&&level(c.level)!==n)return null;
+  }else if(!c||c.level!=null||b.level!=null||crop!==right||whole!==right||level(a.level)!==null)return null;
+  return reconcile({...a,time:right,level:n},b,known,{missingFear:n===null});
 }
 
 export function modelServer(config,notify){
@@ -103,13 +122,22 @@ export function modelServer(config,notify){
   };
   function close(){closed=true;proc?.kill()}
   process.once('exit',close);
-  return {ensure,close,async judge(pair){await ensure();return judgeUtility(request,pair)},async analyze(bytes,known){
+  return {ensure,close,async judge(pair){await ensure();return judgeUtility(request,pair)},async analyze(bytes,known,readIcons){
     await ensure();
-    const [full,right,action]=await views(bytes);
+    const [full,right,action,zoom]=await views(bytes);
     const a=await infer(full,task1);
-    if(!a?.game||!a?.time||a.level==null)return null;
+    if(!a?.game||!a?.time||a.level==null&&Number(a.game)!==2)return null;
     const b=Number(a.game)===2?await infer(action,'从行动数据中抄录，输出JSON：time为通关时间(mm:ss.xx)，level为使用的紫色恐惧图标右侧的整数。没有则填null。'):await infer(right,task2);
-    return reconcile(a,b,known);
+    const original=reconcile(a,b,known);
+    if(Number(a.game)!==2||!readIcons)return original;
+    const icons=await readIcons(2);
+    if(!icons)return original;
+    if(level(icons.fear)!==null&&level(icons.fear)!==level(b?.level))return null;
+    if(original)return original;
+    const checked=secondPanel(a,b,null,icons,known);
+    if(checked||!b?.time||!(icons.boons?.length>=2||icons.iconWeapon&&icons.arcana))return checked;
+    const c=await infer(zoom,'只读行动数据中金黄数字。只返回JSON，time为通关时间 (mm:ss.xx)，level为使用的紫色图标右侧的数字。看不到则填null。');
+    return secondPanel(a,b,c,icons,known);
   }};
 }
 
@@ -129,32 +157,86 @@ export function enableVision(root,group,runs,options={}){
   const server=options.analyze?null:modelServer(JSON.parse(fs.readFileSync(cfg,'utf8')),report);
   server?.ensure().catch(()=>report('offline'));
   const analyze=options.analyze||server.analyze,get=options.download||download;
-  const queued=new Set();
+  const recognize=options.icons||iconReader(root);
+  const queued=new Map(),refs=new Map(),events=new WeakMap(),answered=new Map();
+  Object.assign(stats,{icons:!!recognize,iconGames:recognize?.games||[],iconsRead:0,iconErrors:0,partial:0});
   let queue=Promise.resolve();
+  function trim(){
+    for(const map of [refs,answered])for(const [k,v] of map)if(map.size>128||Date.now()-v.at>900000)map.delete(k);
+  }
   function enqueue(event){
     if(String(event.group_id)!==String(group)||!event.self_id||!event.user_id||String(event.self_id)===String(event.user_id)||!Array.isArray(event.message))return;
+    const tasks=[],direct=imageQuestion(event);
     for(const p of event.message){
       if(p?.type!=='image')continue;
       const url=mediaUrl(p.data?.url);
       if(!url){stats.skipped++;report();continue}
       const ref=createHash('sha256').update(url).digest('hex');
-      if(queued.has(ref))continue;
+      if(queued.has(ref)){tasks.push(queued.get(ref));continue}
       if(queued.size>=32){stats.dropped++;report();continue}
-      queued.add(ref);stats.pending++;report();
+      stats.pending++;report();
       queue=queue.then(async()=>{
         const bytes=await get(url);
         const digest=createHash('sha256').update(bytes).digest('hex');
-        if(db.seen.includes(digest)){stats.duplicates++;return}
+        const cached=db.runs.find(x=>x.digest===digest);
+        if(cached||db.seen.includes(digest)&&!direct){stats.duplicates++;return cached}
         const [w,h]=dimensions(bytes);
         if(w<480||h<270||w*h>26000000||w/h<1.12){stats.skipped++;return}
-        const r=await analyze(bytes,runs);
+        const labels=new Map();
+        async function readIcons(game){
+          if(!recognize||w<960||h<535)return null;
+          if(!labels.has(game)){
+            try{labels.set(game,await recognize(bytes,game))}
+            catch{stats.iconErrors++;labels.set(game,null)}
+          }
+          return labels.get(game);
+        }
+        const r=await analyze(bytes,runs,readIcons);
+        if(r&&addIcons(r,await readIcons(r.game)))stats.iconsRead++;
+        // A refused metadata read may still yield a useful, ephemeral icon list.
+        // It is never added to the gallery, dedup index or training evidence.
+        if(!r&&(labels.has(2)||direct||recognize?.games?.includes(2))){
+          const x=await readIcons(2);
+          const partial={game:2,level:null,weapon:'',aspect:'',time:'',boons:'',pact:'',mirror:'',partial:true};
+          if(x?.boons?.length>=2&&addIcons(partial,x)&&partial.iconBoons){
+            stats.partial++;return partial;
+          }
+        }
         const fresh=r&&!same(r);
+        if(fresh)r.digest=digest;
         const next={schema:25,seen:[...db.seen.slice(-4999),digest],runs:fresh?[...db.runs,r]:db.runs};
         fs.writeFileSync(file+'.tmp',JSON.stringify(next),{mode:0o600});fs.renameSync(file+'.tmp',file);
         Object.assign(db,next);
         if(fresh){runs.push(r);stats.accepted++}else if(r)stats.duplicates++;else stats.skipped++;
+        return r;
       }).catch(()=>{stats.failed++}).finally(()=>{queued.delete(ref);stats.pending--;report()});
+      tasks.push(queue);queued.set(ref,queue);
     }
+    if(event.message.some(p=>p.type==='image')){
+      const item={at:Date.now(),tasks,count:event.message.filter(p=>p.type==='image').length};
+      events.set(event,item);
+      if(event.message_id!=null)refs.set(String(event.message_id),item);
+      trim();
+    }
+  }
+  function imageReply(event){
+    if(!imageQuestion(event)||String(event.group_id)!==String(group)||!event.user_id||String(event.user_id)===String(event.self_id))return null;
+    trim();
+    const previous=event.message.find(p=>p.type==='reply')?.data?.id;
+    const item=events.get(event)||(previous!=null&&refs.get(String(previous)));
+    if(!item)return null;
+    if(event.message_id!=null){
+      const mid=String(event.message_id);
+      if(answered.has(mid))return Promise.resolve('');
+      answered.set(mid,{at:Date.now()});
+    }
+    if(item.count!==1)return Promise.resolve('请一次发一张通关图，避免混淆不同局的配置。');
+    if(!item.tasks.length)return Promise.resolve(describeImage(null));
+    let timer;
+    const delayed=new Promise(resolve=>{
+      timer=setTimeout(()=>resolve('这张图还在排队处理，稍后可以引用原图再问我。'),160000);timer.unref();
+    });
+    return Promise.race([item.tasks[0].then(describeImage),delayed]).finally(()=>clearTimeout(timer));
   }
   // Do not accumulate raw chat in an unbounded queue. Only one utility vote
   // can use the server at a time, and image processing gets priority.
@@ -165,5 +247,5 @@ export function enableVision(root,group,runs,options={}){
     try{return await server.judge(pair)}catch{return 'unclear'}
     finally{judging=false}
   }
-  return {enqueue,drain:()=>queue,stats,judge};
+  return {enqueue,imageReply,drain:()=>queue,stats,judge};
 }

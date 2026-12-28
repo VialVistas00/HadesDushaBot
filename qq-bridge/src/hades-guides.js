@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {archived,revisedGuide} from './v31-editions.js';
 const simplify=s=>s.normalize('NFKC').toLowerCase()
   .replace(/([弓剑矛盾拳炮杖斧刀炬甲头])\s*([一二三四])/g,(_,w,n)=>w+('一二三四'.indexOf(n)+1))
   .replace(/夜之圣镜|镜子/g,'圣镜').replace(/锤子|锤改/g,'锤').replace(/打法|配装|流派|套路|玩法|构筑/g,'bd')
@@ -22,7 +23,7 @@ export function loadGuides(root,group) {
   if(!Array.isArray(data))return ()=>null;
   const docs=data.filter(x=>[1,2].includes(x.game)&&[x.title,x.text,x.section].every(s=>typeof s==='string')&&
     !/https?:|@|\[CQ:|\d{7}|[\u202A-\u202E]/i.test(x.text+x.section+x.title))
-    .map(d=>({...d,h:simplify(d.title),sec:simplify(d.section),body:simplify(d.text)}));
+    .map(revisedGuide).map(d=>({...d,h:simplify(d.title),sec:simplify(d.section),body:simplify(d.text)}));
   return (text,weapon,items=[])=>{
     const beginner=/新手|开荒|萌新|入门|刚玩|萌新|刚买|首通/.test(text);
     if(beginner&&/武器|哪把|哪一把|先练|哪种兵器/.test(text)&&!weapon&&!/解锁|升级|隐藏|泰坦|多少|拿到|在哪/.test(text)&&!/(?:哈迪斯|哈|hades)\s*(2|二|II)|二代/i.test(text)){
@@ -31,7 +32,7 @@ export function loadGuides(root,group) {
     }
     const explicit=/群文件|资料|攻略|石头|手册|旧版|历史版本|面板|锤子分析|过时|抢先体验|\bea\b/i.test(text);
     if(!explicit&&(/群友|大家|群里|历史|名人堂|截图|战绩|实战案例/.test(text)||!(/好感|伴偶|速刷|开荒|加点|配装|锤子|选锤|镜子|圣镜|极端措施|\bbd\b|祝福前置/i.test(text)||weapon&&/怎么玩|怎么配|怎么选|推荐/.test(text))))return null;
-    const old=/过时|旧版|以前|历史版本|抢先体验|早期|\bea\b/i.test(text);
+    const old=archived(text);
     const game=/(哈迪斯|哈|hades)\s*(2|二|II)|二代|双刀|法杖|火炬|月石斧|头骨|黑甲|战衣|恐惧|[杖刀炬斧][1234一二三四]/i.test(text)?2:1;
     const q=simplify(text), terms=grams(q);
     if(!terms.length)return null;
@@ -39,7 +40,7 @@ export function loadGuides(root,group) {
     const weap=weapon?.replace(/^黑(?=\d)/,'甲').replace(/^骷(?=\d)/,'头');
     const result=[];
     for(const d of docs) {
-      if(d.game!==game||(!old&&d.obsolete&&(game===1||!explicit)))continue;
+      if(d.game!==game||(!old&&d.obsolete))continue;
       if(weap&&!d.h.includes(weap)&&!d.sec.includes(weap)&&!d.body.includes(weap)){
         if(!(/面板|锤/.test(text)&&/锤|面板/.test(d.h)&&d.sec.startsWith(weap[0]+' '))&&!(game===2&&weap[0]==='杖'&&d.sec.includes('法杖')))continue;
       }
@@ -74,7 +75,8 @@ export function loadGuides(root,group) {
     result.sort((a,b)=>b.score-a.score);
     if(!result.length)return explicit&&/群文件|资料/.test(text)?'群文件里暂时没查到对应条目。可以加上游戏代数、武器形态或祝福全名。':null;
     const d=result[0].d;
-    const title='群攻略 · 哈'+d.game+' · '+d.title+(d.obsolete?'（旧版本，仅供参考）':'')+'\n'+d.section;
+    const note=d.obsolete?'旧版本，仅供参考':d.corrected?'已按本机游戏修订':/202[0-3]|1\.0\b|1\.36447/.test(d.title)?'早年攻略，数值以当前游戏为准':'';
+    const title='群攻略 · 哈'+d.game+' · '+d.title+(note?'（'+note+'）':'')+'\n'+d.section;
     let answer=d.text.trim();
     if(weap&&d.title==='全锤子分析'&&d.section.startsWith(weap[0]+' ')){
       const lines=answer.split(/(?<=[。！？])/u).filter(t=>{

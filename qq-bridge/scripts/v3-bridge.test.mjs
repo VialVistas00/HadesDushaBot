@@ -7,8 +7,9 @@ import vm from 'node:vm';
 import {splitForQQ} from '../src/md-to-plain.js';
 import {createReviewer} from '../src/v3-review.js';
 
+const staged=new URL('../state/revision/bridge.js',import.meta.url);
 const published=new URL('../src/bridge.js',import.meta.url);
-const src=fs.readFileSync(published,'utf8').replaceAll('\r\n','\n');
+const src=fs.readFileSync(fs.existsSync(staged)?staged:published,'utf8').replaceAll('\r\n','\n');
 function block(start,end,keep=false) {
   const i=src.indexOf(start);
   assert.ok(i>=0,'missing bridge marker: '+start);
@@ -138,6 +139,17 @@ test('other authorized group and owner private message keep legacy routing, with
   assert.equal(h.trace.filter(x=>x==='legacy').length,2);
   assert.deepEqual(h.records,[]);
   assert.deepEqual(h.observed,[]);
+});
+
+test('explicit readout rechecks permission after local analysis and never reaches the text reviewer',async()=>{
+  const h=harness(),e=event(109,{message:[at,text('识别配置'),{type:'image',data:{}}]});
+  h.ctx.hadesLearner.imageReply=()=>Promise.resolve('图标可见的部分，背刺+50%');
+  await h.bot.group(e);
+  assert.equal(h.sent.length,1);
+  assert.equal(h.records.length,0);
+  h.ctx.hadesLearner.imageReply=async()=>{h.ctx.socialV2.paused=true;return '不应发送'};
+  await h.bot.group({...e,message_id:110});
+  assert.equal(h.sent.length,1);
 });
 
 test('self echoes, ignored senders, whitelist, pause, disable and silent mode precede observation',async()=>{

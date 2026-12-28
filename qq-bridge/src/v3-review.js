@@ -1,4 +1,6 @@
 import {controllerAdvice} from './v3-input.js';
+import {archived,currentAnswer} from './v31-editions.js';
+import {modernDuo} from './v31-duos.js';
 import {present} from './v3-present.js';
 import {aspectQuestion} from './v3-aspect-compare.js';
 import {glossaryAnswer} from './v3-glossary.js';
@@ -54,6 +56,11 @@ function followup(q,prev){
   return [prev.weapon,lv,q,/锤|镜子|配装|手法/.test(q)?'攻略':''].filter(Boolean).join(' ');
 }
 function describeSource(prior){
+  if(prior.kind==='verified'){
+    if(/双重|每组至少拿一个/.test(prior.answer))return '前置按本机二代 TraitData.lua 和 TraitData_Duo.lua 核对。老攻略里的同神组合只能作对照。';
+    const ref=/印记/.test(prior.answer)?'ConditionalItemData.lua 的工单价格':/判决书/.test(prior.answer)?'ConditionalItemData.lua 的契约工单':/冰雹风暴/.test(prior.answer)?'TraitData.lua 中的双重祝福前置和 TraitData_Duo.lua 的效果':/虚弱/.test(prior.answer)?'PlayerProjectiles.sjson 的伤害倍率和中文说明':'LootData.lua 的出神条件和 RunManager.lua 的房间记录';
+    return '依据是本机 Steam 游戏文件中 '+ref+'。';
+  }
   if(prior.kind==='controls')return '依据是对应版本游戏内的控制设置说明。具体按键要以你自己的设备和改键为准。';
   if(prior.kind==='aspect')return '形态机制按本机游戏说明和脚本核对，操作建议是根据这些特性整理的参考。';
   if(prior.kind==='glossary')return '这是按游戏内名称和攻略中的常见用法整理的简称，具体含义还要结合上下文。';
@@ -145,7 +152,7 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
     const revisit=prior&&retryRequest.test(q)&&q.length<=42&&!parseIntent(q).weapon;
     const effective=sourceReply||revisit?prior.query:followup(q,prior?.intent);
     const i=parseIntent(effective);
-    const exact=sourceReply?null:(proof?.exact(effective)||glossaryAnswer(effective)||controllerAdvice(effective)||aspectQuestion(effective));
+    const exact=sourceReply||archived(effective)?null:(modernDuo(effective,proof)||proof?.exact(effective)||currentAnswer(effective)||glossaryAnswer(effective)||controllerAdvice(effective)||aspectQuestion(effective));
     if(exact){
       i.related=true;
       i.entity=exact.tag?.split(/[ /]/)[0];i.kind=exact.intent;
@@ -193,7 +200,7 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
     const candidates=[];
     function add(answer,source,evidence,reason){
       const text=String(answer||'').trim();
-      if(!text||candidates.some(c=>c.answer===text))return;
+      if(!text||(!archived(effective)&&/旧版本，仅供参考/.test(text))||candidates.some(c=>c.answer===text))return;
       const result=evaluateCandidate(effective,text,source,evidence||evidenceFor(source,text),previous,reason);
       candidates.push(result);
     }
@@ -216,7 +223,7 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
         try{
           let val=lookup(route,query,i,effective);
           if(!val)continue;
-          if(route==='guides'&&/旧版本/.test(val)&&i.intent!=='guide'&&!/旧版|早期|抢先体验|攻略|资料/.test(q))continue;
+          if(route==='guides'&&/旧版本/.test(val)&&!archived(effective))continue;
           if(route==='guides'&&exactLevel&&!runOnly&&!val.includes(i.level+(i.game===2?'恐惧':'热')))val='没有相同难度的实测依据，以下是通用配装参考。\n'+val;
           add(val,route);
         }catch{error='retriever_error'}

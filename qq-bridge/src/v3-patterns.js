@@ -57,7 +57,8 @@ export function summarizePatterns(matches,text,{weapon,game,seed}={}){
   if(type)prefix.push(type);
   const scoped=matches.filter(r=>r&&[1,2].includes(r.game)&&(!game||r.game===game)&&
     (!w||r.weapon===w)&&(!type||r.seed===type));
-  const usable=scoped.filter(r=>!r.auto&&r.reviewed!==false&&r.verified!==false);
+  const usable=scoped.filter(r=>!r.auto&&r.reviewed!==false&&r.verified!==false&&
+    !r.iconFields?.includes('weapon'));
   prefix.push('匹配 '+scoped.length+' 局','复核 '+usable.length+' 局');
   const lines=[prefix.join(' · ')];
   if(win)lines.push('只有通关样本，缺少失败局和全部尝试次数，无法推算胜率或通关率。');

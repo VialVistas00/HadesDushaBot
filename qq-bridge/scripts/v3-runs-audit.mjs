@@ -100,7 +100,7 @@ const difficulty=r=>r.level===null?'未辨清':r.level+(r.game===1?'热':'恐惧
 function examine(rows,c,source,body){
   const matched=select(rows,c);
   const required=c.field==='both'?['mirror','pact']:c.field?[c.field]:[];
-  const full=r=>required.every(k=>r[k]);
+  const full=r=>required.every(k=>r[k]||k==='boons'&&r.iconBoons);
   const expected=c.field&&c.field!=='boons'?matched.filter(full):matched;
   const unknown=matched.length>0&&c.field&&!matched.some(full);
   const requestedHit=body.match(/匹配\s*(\d+)\s*局/);
@@ -142,12 +142,12 @@ function examine(rows,c,source,body){
     if(!titles&&c.maximum&&matching.every(r=>r.level!==Math.max(...expected.map(x=>x.level))))return 'not-maximum';
     const fields=[];
     for(let j=i+1;j<details.length;j++){
-      const m=details[j].match(/^(祝福\/强化|镜子|难度配置)[^：]*：(.+)$/);
+      const m=details[j].match(/^(祝福\/强化|补充图标|镜子|难度配置)[^：]*：(.+)$/);
       if(!m)break;
-      fields.push([{'祝福/强化':'boons','镜子':'mirror','难度配置':'pact'}[m[1]],m[2]]);
+      fields.push([{'祝福/强化':'boons','补充图标':'iconBoons','镜子':'mirror','难度配置':'pact'}[m[1]],m[2]]);
     }
     if(!matching.some(r=>fields.every(([name,value])=>r[name]===value)))return 'mixed-fields';
-    if(!titles&&required.some(key=>!fields.some(([name])=>name===key)))return 'omitted-field';
+    if(!titles&&required.some(key=>!fields.some(([name])=>name===key||key==='boons'&&name==='iconBoons')))return 'omitted-field';
     titles++;
   }
   return titles?'':'no-run-line';

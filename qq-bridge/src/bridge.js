@@ -11832,7 +11832,8 @@ async function main() {
           catch { log('Hades learning failed'); }
         }
       }
-      if (!question) return;
+      const imageResult = review && hadesLearner?.imageReply?.(event);
+      if (!question && !imageResult) return;
       if (review) {
         const allowed = () => !socialV2.paused && cfg.socialV2?.enabled !== false &&
           currentMode === 'reserved2' && isSessionAllowedInCurrentMode(key) && !shouldBlockSilentReply(key) &&
@@ -11845,6 +11846,11 @@ async function main() {
         };
         // If the pipeline throws after delivery, never try a second send.
         try {
+          if (imageResult) {
+            const reply = await imageResult;
+            if (reply && allowed()) await send(reply);
+            return;
+          }
           const result = await review.reply({ event, question, initial: advice, signal, allowed, send });
           if (result) log('[reserved2] Hades review: ' + result.status + ' ' + result.source);
         } catch { log('Hades review failed'); }

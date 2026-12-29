@@ -36,10 +36,11 @@ export function modernDuo(question,proof){
   if(!old&&!current.has(name))return null;
   const modern=old?.[1]||name;
   const exact=proof.exact('哈2'+modern+'双重祝福前置是什么');
+  if(exact?.gateConflict)return {...exact,legacyName:old?name:undefined};
   if(!exact?.answer||exact.intent!=='duo'||exact.evidence?.grounded!==true||exact.evidence.game!==2||
      !exact.answer.includes('「'+modern+'」'))return null;
   const note=old?'哈2当前祝福表未找到旧名「'+name+'」。同属'+old[0]+'的现行双重是「'+modern+'」，仅按神祇组合对应，不能据此认定为同效果改名。\n':'';
   const answer=note+exact.answer;
-  return {...exact,tag:modern,intent:'verified',related:true,answer,
+  return {...exact,tag:modern,legacyName:old?name:undefined,intent:'verified',related:true,answer,
     evidence:{...exact.evidence,chars:answer.length,intent:'duo'}};
 }

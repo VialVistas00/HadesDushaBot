@@ -4,6 +4,24 @@ import {createHash} from 'node:crypto';
 import {scopeQuestion} from './v3-evidence.js';
 import {aspectQuestion} from './v3-aspect-compare.js';
 
+export function archivedGateName(text){
+ if(!archived(text)||scopeQuestion(text).game!==2||scopeQuestion(text).cross)return null;
+ const q=text.normalize('NFKC').replace(/[\s「」“”《》?！!。，、:：]/g,'')
+  .replace(/查群文件|群文件|查资料|查攻略|资料|请问|查一下|旧版本?|老版本|以前的|过时|抢先体验版?|历史版本|早期版本|ea版?|(?:哈迪斯|哈|hades)(?:二|2|ii)代?|二代/gi,'');
+ if(/^(?:全部)?(?:双重祝福|祝福|双重)?前置/.test(q))return null;
+ return q.match(/^(?:双重祝福|双重|祝福)?([一-龥]{2,10}?)(?:的)?(?:双重祝福|祝福)?前置(?:条件)?(?:是什么|有哪些|是啥|呢)?$/)?.[1]||null;
+}
+
+export function gateVersionFollowup(text,previous){
+ const name=previous?.gateName;
+ if(!name||!/^[一-龥]{2,10}$/.test(name)||text.length>24)return null;
+ const match=text.normalize('NFKC').replace(/[\s?!。]/g,'').match(
+  /^(?:那么|那|再)?(?:帮我)?(?:查一下|查查|查|看|换成)?(?:哈二|哈2|二代)?(现在|当前版本|现版本|新版|最新版|正式版|旧版|老版本|抢先体验版|EA版)(?:的)?(?:前置|前置条件)?(?:呢|啊|是什么|有哪些)?$/i);
+ if(!match)return null;
+ const old=archived(match[1]);
+ return {name,old,query:old?'查群文件 哈二旧版'+name+'的前置':'哈2'+name+'双重祝福前置是什么'};
+}
+
 export function archived(text){
   return /旧版|老版本|以前的|过时|抢先体验|历史版本|早期版本|(?:^|[^a-z])ea(?:版|[^a-z]|$)/i.test(text);
 }

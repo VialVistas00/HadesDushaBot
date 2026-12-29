@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {archived,revisedGuide} from './v31-editions.js';
+import {archived,archivedGateName,revisedGuide} from './v31-editions.js';
 const simplify=s=>s.normalize('NFKC').toLowerCase()
   .replace(/([弓剑矛盾拳炮杖斧刀炬甲头])\s*([一二三四])/g,(_,w,n)=>w+('一二三四'.indexOf(n)+1))
   .replace(/夜之圣镜|镜子/g,'圣镜').replace(/锤子|锤改/g,'锤').replace(/打法|配装|流派|套路|玩法|构筑/g,'bd')
@@ -32,7 +32,7 @@ export function loadGuides(root,group) {
     }
     const explicit=/群文件|资料|攻略|石头|手册|旧版|历史版本|面板|锤子分析|过时|抢先体验|\bea\b/i.test(text);
     if(!explicit&&(/群友|大家|群里|历史|名人堂|截图|战绩|实战案例/.test(text)||!(/好感|伴偶|速刷|开荒|加点|配装|锤子|选锤|镜子|圣镜|极端措施|\bbd\b|祝福前置/i.test(text)||weapon&&/怎么玩|怎么配|怎么选|推荐/.test(text))))return null;
-    const old=archived(text);
+    const old=archived(text),gate=archivedGateName(text);
     const game=/(哈迪斯|哈|hades)\s*(2|二|II)|二代|双刀|法杖|火炬|月石斧|头骨|黑甲|战衣|恐惧|[杖刀炬斧][1234一二三四]/i.test(text)?2:1;
     const q=simplify(text), terms=grams(q);
     if(!terms.length)return null;
@@ -41,6 +41,7 @@ export function loadGuides(root,group) {
     const result=[];
     for(const d of docs) {
       if(d.game!==game||(!old&&d.obsolete))continue;
+      if(gate&&(!d.obsolete||d.section.trim()!==gate+' 祝福前置'))continue;
       if(weap&&!d.h.includes(weap)&&!d.sec.includes(weap)&&!d.body.includes(weap)){
         if(!(/面板|锤/.test(text)&&/锤|面板/.test(d.h)&&d.sec.startsWith(weap[0]+' '))&&!(game===2&&weap[0]==='杖'&&d.sec.includes('法杖')))continue;
       }

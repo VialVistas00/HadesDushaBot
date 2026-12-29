@@ -2,7 +2,13 @@
 
 Hades / Hades II 知识库、QQ 桥接服务和部署运维脚本的进度快照。
 
-## 当前在线版本
+## 本地验证版 · 第 109 轮
+
+在 V3.10 基础上更新实战追问、缺件方案、分版本来源核验、学习进度与视频断点恢复。此处为代码快照，线上状态需单独核实。运行记录、群聊、截图、模型及凭据不随本次更新发布。
+
+在 qq-bridge 目录运行 `node --test src/*.test.js scripts/*.test.mjs` 和 `python -B -X utf8 video-learning/run_tests.py`。Python 测试使用临时目录，需安装 Pillow、NumPy、psutil，并可选安装 FFmpeg。学习器部署时按 [部署说明](qq-bridge/video-learning/README.md) 使用配套文件，保留原有运行目录和数据。
+
+## 历史版本
 
 [杜莎 V3.9 实战手册](qq-bridge/docs/HADES_V39.md) 收录 44 套打法，覆盖操作、选择理由、成型时机、替代方案与风险。虚拟机已完成首批 53 条视频、1,019 段笔记的重新分析。参见[视频学习器与部署说明](qq-bridge/video-learning/README.md)和[图标识别补充说明](qq-bridge/docs/HADES_V31_PANELS.md)。
 

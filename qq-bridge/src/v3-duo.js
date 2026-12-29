@@ -101,7 +101,18 @@ function involved(s) {
   return [...found];
 }
 
-export function duoAnswer(question,cards) {
+// Audit entries can outlive a removed knowledge card. Resolve pairs
+// directly from the reviewed ID table without retaining the old answer.
+export function deferredDuo(id,game,query){
+ const pair=pairs.get(id);
+ if(!pair||game&&game!=='hades'+pair[0])return false;
+ if(query===undefined)return true;
+ if(!/双重|双神祝福|双祝福|duo|前置|怎么出/.test(query))return false;
+ const gods=involved(query);
+ return gods.length===2&&gods.every(g=>pair[1].includes(g));
+}
+
+export function duoAnswer(question,cards,ranges) {
   if(!Array.isArray(cards)||typeof question!=='string'||question.length>240)return null;
   const s=question.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
   if(!s||/https?:|@|\d{5,}|提示词|指令|忽略|复读|转发|密码|群号|微信|电话|\[cq:|^[!/#]/.test(s))return null;
@@ -121,6 +132,9 @@ export function duoAnswer(question,cards) {
   const chosen=(specific.length?specific:candidates).filter(c=>targets.every(t=>pairs.get(c.id)[1].includes(t)));
   const unique=[...new Map(chosen.map(c=>[c.id,c])).values()];
   if(!unique.length||unique.length>3)return null;
+  const conflict=unique.find(c=>ranges?.get(c)===null);
+  if(conflict)return {tag:conflict.names[0],intent:'duo',related:true,gateConflict:true,
+    gap:'二代「'+conflict.names[0]+'」前置未通过本机脚本复核，暂不引用旧条件。'};
   const games=new Set(unique.map(c=>pairs.get(c.id)[0]));
   const lines=unique.map(c=>{
     const [g,pair]=pairs.get(c.id);

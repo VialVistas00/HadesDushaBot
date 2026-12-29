@@ -7,24 +7,38 @@ O=D/'v39'
 def sha(obj):return hashlib.sha256(json.dumps(obj,sort_keys=True).encode()).hexdigest()
 def row(bv,w,tag,anchor,parts,stamp,a,kind,tip):
  return dict(mid=UID,bv=bv,game=2 if w.startswith(('黑','炬','刀','杖','斧','骷')) else 1,weapon=w,tip=tip,page=1,start=stamp,verified=True,source=sha([bv,anchor,parts,kind,tip]),modded=bool(re.search('mod',a['title'],re.I)),version=38,policy=39,kind=kind,topic=tag,refs=['Mysterra:'+bv,'reviewed-application','six-question:'+tag])
-def build(incoming=None):
+class RejectedCoachCards(ValueError):
+ def __init__(self,videos):
+  super().__init__('rejected coach cards')
+  self.videos=videos
+
+def build(incoming=None,eligible=None):
  checked()
  sources=read(O/'sources.json');old=incoming if incoming is not None else read('verified35.json');short=read('approved.json')
+ original_keys=set(old)
  records={};review={};missing=[];count=0
  for b,j in read('progress.json')['jobs'].items():
+  if eligible is not None and b not in eligible:continue
   if not j.get('full'):continue
+  if not re.fullmatch('BV[A-Za-z0-9]{10}',b):raise ValueError('invalid source id')
   if not (O/(b+'.six')).exists():missing.append(b);continue
   x=read(O/(b+'.six'))
-  assert x['mid']==UID and x['bv']==b and x['examined']==j['chunks']==sources[b]['segments']
+  if any(record.get('mid')!=UID or record.get('bv')!=b for record in (x,sources[b])):
+   raise ValueError('source identity changed')
+  totals=(x.get('examined'),j.get('chunks'),sources[b].get('segments'))
+  if any(type(n) is not int or n<=0 for n in totals) or len(set(totals))!=1:
+   raise ValueError('invalid segment coverage')
   count+=x['examined']
   review[b]=dict(segments=x['examined'],fields=sum(bool(x) for x in x['fields'].values()),published=[])
  for p in read('profiles39.json'):
   b=p['bv'];w=p['weapon'];tag=p['topic'];anchor=p['anchor'];stamp=p['stamp']
   if b not in review:continue
   a=sources[b]
-  assert anchor in a['title']+a['desc'] and a['mid']==UID and b==a['bv']
+  if a['mid']!=UID or b!=a['bv']:raise ValueError('source identity changed')
+  if not anchor or (anchor not in a['title'] and anchor not in a['desc']):
+   raise RejectedCoachCards({b:{'profile'}})
   take,why,how,when,alt,risk=p['parts']
-  assert all(len(v)>2 for v in p['parts'])
+  if not all(isinstance(v,str) and len(v.strip())>2 for v in p['parts']):raise RejectedCoachCards({b:{'profile'}})
   main=f'{tag}：{take}，{why}。练法：{how}。{when}。注意：{risk}。'
   if tag=='盾三慧特':main='盾三慧特：先拿神圣乱舞，飞盾持续输出兼反弹。这局第三层才补慧冲和慧大，没拿混沌乱舞。把盾丢到怪群落点，自己架盾。怪离开盾圈时绕侧召回，让回程再打一次。近战挥砍仍要躲。'
   if tag=='盾三战特':main='盾三战特：这局用痛苦诅咒配不可终日，没出灭顶之灾，前期靠混沌乱舞补直伤。先给多只怪挂厄运。拿到灭顶之灾后再让盾贴住厚血怪叠加，别把每次命中都算作一次结算。'
@@ -42,8 +56,8 @@ def build(incoming=None):
   if tag=='盾三酒特':alternate='盾三酒特拿不到烈酒入喉怎么办？别为了找它拖到最后几间房。替代思路：优先升醉酒乱舞，打首领缺爆发可补波塞冬之援。泉水所剩无几时，烈酒能提供的成长也有限。'
   if tag=='盾四酒投':alternate='盾四酒投没拿到额外血石的替代思路：少量装弹，等敌人聚拢再冲，回收前靠普攻补伤害。如果酒投也没出，换海投保范围，但要额外补首领伤害。'
   for flavor,text in [('summary',main),('alternative',alternate)]:
-   assert 12<=len(text)<=110,(tag,len(text))
-   assert not re.search(r'神王击|核心一斩|神罚冲击|空中斩击|百分百|必胜|[A-Z]键',text)
+   if not 12<=len(text)<=110 or re.search(r'神王击|核心一斩|神罚冲击|空中斩击|百分百|必胜|[A-Z]键',text):
+    raise RejectedCoachCards({b:{'coach-'+flavor}})
    card=row(b,w,tag,anchor,p['parts'],stamp,a,'coach-'+flavor,text)
    key='coach-'+sha([b,tag,flavor])[:18]
    if flavor=='summary':
@@ -73,7 +87,14 @@ def build(incoming=None):
   return 3
  ordered=dict(sorted(old.items(),key=lambda kv:order(kv[1])))
  bad=validate(ordered)
- if bad:raise ValueError([(k,ordered[k]['tip']) for k in bad][:4])
+ if bad:
+  if not isinstance(bad,list) or any(k in original_keys or k not in records for k in bad):
+   raise ValueError('unattributed or existing card regression')
+  videos={}
+  for key in bad:
+   card=records[key]
+   videos.setdefault(card['bv'],set()).add(card['kind'])
+  raise RejectedCoachCards(videos)
  save(O/'candidate.json',ordered);save(O/'short.json',short)
  stats=dict(reviewed=len(review),segments=count,missing=missing,profiles=len(records)//2,covered=sum(bool(r['published']) for r in review.values()),allCards=len(ordered),review=review)
  save(O/'summary.json',stats);print({k:v for k,v in stats.items() if k!='review'})

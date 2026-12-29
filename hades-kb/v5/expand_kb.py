@@ -1,6 +1,28 @@
 """Generate the v5 expansion and leave an explicit disposition for every old gap."""
 import collections,json,re
 from static_lua import blocks,tables,parse,solve,KB
+def retain_deferred_aliases(directory,report,cards):
+    # Preserve labels only for held IDs, never their previous answer bodies.
+    held={(r['game'],r['id']):r for r in report if r.get('status')=='deferred' and r.get('id')}
+    if not held:return
+    labels={key:set() for key in held}
+    def collect(rows):
+        for row in rows:
+            key=row.get('game'),row.get('id')
+            if key not in held:continue
+            for field in ('names','aliases'):
+                values=row.get(field)
+                if isinstance(values,list):
+                    labels[key].update(v for v in values if isinstance(v,str) and 1<len(v)<=64)
+            if isinstance(row.get('name'),str):labels[key].add(row['name'])
+    collect(cards)
+    for file in ('cards.json','dynamic_audit.json'):
+        path=directory/file
+        if path.exists():collect(json.loads(path.read_text('utf-8-sig')))
+    for key,row in held.items():
+        names=labels[key]-{row['name']}
+        if names:row['aliases']=sorted(names)
+
 def enhance(B):
     G1,G2=B.H1,B.H2
     texts=B.texts
@@ -128,6 +150,7 @@ def enhance(B):
     for row in report:
         if row['status']=='deferred':
             row['reason']={'终极躲闪':'只有占位说明，该盾牌强化没有对应的伤害提取值。','废弃披肩':'废弃条目','废弃枷锁':'废弃条目','足备':'只有文本，未找到有效升级定义。','警觉':'只有文本，未找到有效升级定义。'}[row['name']]
+    retain_deferred_aliases(B.OUT,report,cards)
     B.dump(B.OUT/'dynamic_audit.json',report)
     counts=collections.Counter(x['status'] for x in report)
     assert len(report)==613

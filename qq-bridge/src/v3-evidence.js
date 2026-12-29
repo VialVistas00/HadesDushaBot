@@ -1,5 +1,6 @@
-import { duoAnswer } from './v3-duo.js';
+import { duoAnswer,deferredDuo } from './v3-duo.js';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 
 const compact=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s，,、·。?？!！「」《》：:]/gu,'');
@@ -38,7 +39,76 @@ const patterns=[
   ['effect',/^(.{2,35}?)(?:的?效果(?:是什么|如何)|有什么效果|效果|有什么用|有啥用|是什么效果|效果是啥|的作用是什么|作用|怎么生效)$/],
   ['relock',/^(.{2,35}?)(?:怎么又锁了|为什么又锁了)$/]
 ];
-export function createEvidence(cards,deferred=[]){
+function duoGateLines(sources){
+ if(!Array.isArray(sources))return;
+ for(const source of sources){
+  if(typeof source!=='string')continue;
+  const m=source.match(/^hades2\/Scripts\/TraitData\.lua:([1-9]\d{0,4})-([1-9]\d{0,4})$/);
+  if(m&&Number(m[1])<=Number(m[2]))return [Number(m[1]),Number(m[2])];
+ }
+}
+// Parse only the data literals used by the local snapshot. Unknown syntax
+// disables precise citations; the reader never executes Lua.
+function verifiedGateRanges(cards,lua){
+ const lines=lua.replace(/--\[(=*)\[[\s\S]*?\]\1\]/g,s=>s.replace(/[^\n]/g,' '))
+  .split(/\r?\n/).map(s=>s.replace(/--.*$/,'').trim());
+ const linked=new Map(),names=new Map(),ranges=new Map();
+ // A readable snapshot requires positive evidence. A missing snapshot
+ // retains card-only lookup, without inventing script positions.
+ for(const r of cards){
+  if(r.game!=='hades2')continue;
+  if(r.intent==='effect'&&r.names?.[0])names.set(r.id,r.names[0]);
+  if(r.intent==='duo')ranges.set(r,null);
+ }
+ const entries=lines.flatMap((line,i)=>line?[{line,n:i+1}]:[]);
+ function fields(table){
+  const out=new Map();
+  const starts=entries.flatMap(({line},i)=>line.replace(/\s/g,'')===table+'='?[i]:[]);
+  if(starts.length!==1||entries[starts[0]+1]?.line!=='{')return out;
+  let depth=1;
+  for(let i=starts[0]+2;i<entries.length;i++){
+   const line=entries[i].line;
+   const key=depth===1&&line.match(/^(\w+)\s*=/)?.[1];
+   if(key)out.set(key,out.has(key)?null:i);
+   const code=line.replace(/"(?:\\.|[^"\\])*"/g,'');
+   depth+=(code.match(/\{/g)||[]).length-(code.match(/\}/g)||[]).length;
+   if(depth===0)return out;
+   if(depth<0)break;
+  }
+  return new Map();
+ }
+ const gates=fields('TraitRequirements');
+ for(const [key,i] of fields('LinkedTraitData')){
+  if(i==null)continue;
+  const match=entries[i].line.match(/^\w+\s*=\s*(\{.*\}),?$/);
+  if(match)linked.set(key,match[1]);
+ }
+ function parseGroup(line){
+  const value=line.replace(/,$/,'').trim();
+  const ref=value.match(/^LinkedTraitData\.(\w+)$/);
+  const group=ref?linked.get(ref[1]):value;
+  if(!group||!/^\{\s*"\w+"(?:\s*,\s*"\w+")*\s*,?\s*\}$/.test(group))return null;
+  const mapped=[...group.matchAll(/"(\w+)"/g)].map(m=>names.get(m[1]));
+  return mapped.every(Boolean)?mapped:null;
+ }
+ for(const r of cards){
+  if(r.game!=='hades2'||r.intent!=='duo'||!Array.isArray(r.groups)||r.groups.length<2)continue;
+  const range=duoGateLines(r.sources);
+  if(!range)continue;
+  const start=gates.get(r.id);
+  if(start==null)continue;
+  const end=start+r.groups.length+5;
+  if(end>=entries.length)continue;
+  const block=entries.slice(start,end+1).map(x=>x.line);
+  if(block[0].match(/^(\w+)\s*=$/)?.[1]!==r.id||block[1]!=='{'||
+     !/^OneFromEachSet\s*=$/.test(block[2])||block[3]!=='{'||
+     !block.slice(-2).every(s=>/^},?$/.test(s)))continue;
+  const groups=block.slice(4,-2).map(parseGroup);
+  if(groups.every(Boolean)&&JSON.stringify(groups)===JSON.stringify(r.groups))ranges.set(r,[entries[start].n,entries[end].n]);
+ }
+ return ranges;
+}
+export function createEvidence(cards,deferred=[],ranges=new Map()){
   const index=new Map(),banned=new Set(deferred.filter(x=>x.status==='deferred').map(x=>compact(x.name)));
   const aspects=cards.filter(r=>r.intent==='weapon'&&r.sources?.length&&r.names?.length);
   const allNames=new Map();
@@ -54,6 +124,7 @@ export function createEvidence(cards,deferred=[]){
       }
       const key=r.intent+'|'+name;
       const row={game:g,name:r.names[0],answer:r.answer,intent:r.intent};
+      if(g===2&&r.intent==='duo')row.gateCard=r;
       if(!index.has(key))index.set(key,[]);
       index.get(key).push(row);
     }
@@ -75,8 +146,15 @@ export function createEvidence(cards,deferred=[]){
     }
     const scope=scopeQuestion(s);
     if(scope.cross){
-      const cross=compact(scope.query).replace(/一代|二代|哈迪斯/g,'');
-      const match=cross.match(/^(.{2,16}?)(?:和|与|跟|相比|对比)(.{0,16}?)(?:的)?(?:效果|伤害|数值|机制|作用)?(?:一样吗|区别|有什么不同|有何区别|有什么区别|区别是什么|不同点是什么)$/);
+      const raw=compact(scope.query);
+      const cross=raw.replace(/一代|二代|哈迪斯/g,'');
+      const ending=/(?:的)?(?:效果|伤害|数值|机制|作用)?(?:一样吗|区别|有什么不同|有何区别|有什么区别|区别是什么|不同点是什么)$/;
+      if(!ending.test(cross))return null;
+      const body=cross.replace(ending,'');
+      const prefix=/^(?:一代|二代)(?:和|与|跟|相比|对比)(?:一代|二代)的?/;
+      const match=prefix.test(raw)
+        ?raw.replace(prefix,'').replace(ending,'').match(/^(.{2,16})$/)
+        :body.match(/^(.{2,16}?)(?:和|与|跟|相比|对比)(.{0,16})$/);
       if(!match||match[2]&&match[2]!==match[1])return null;
       const kind=/伤害|数值/.test(cross)?'number':'effect';
       const pair=index.get(kind+'|'+match[1])||[];
@@ -130,6 +208,10 @@ export function createEvidence(cards,deferred=[]){
         if(!rows.length)continue;
         if(new Set(rows.map(r=>r.game)).size!==rows.length)return null;
         const tag=rows.map(r=>r.name).join('/').slice(0,55);
+        const gateCard=rows.find(r=>r.gateCard)?.gateCard;
+        const citation=gateCard?ranges.get(gateCard):undefined;
+        if(citation===null)return {tag,intent:'duo',related:true,gateConflict:true,
+          gap:'二代「'+tag+'」前置未通过本机脚本复核，暂不引用旧条件。'};
         if(intent==='insufficient')return {insufficient:true,tag,intent};
         if(kind==='number'&&/持续|秒|多久|窗口/.test(q)&&!rows.every(r=>/秒/.test(r.answer))){
           if(!scope.game&&rows.some(r=>/秒/.test(r.answer))){
@@ -139,19 +221,156 @@ export function createEvidence(cards,deferred=[]){
           return {insufficient:true,tag,intent};
         }
         const answer=rows.map(r=>'【'+(r.game===1?'一代':'二代')+'】'+r.answer).join('\n');
-        return {tag,intent,answer,related:true,evidence:{game:scope.game||undefined,chars:answer.length,grounded:true,retrieval:'cards-v5-exact',intent}};
+        return {tag,intent,answer,related:true,evidence:{game:scope.game||undefined,chars:answer.length,grounded:true,retrieval:'cards-v5-exact',intent,
+          ...(rows.length===1&&citation?{gateLines:[...citation]}:{})}};
       }
     }
     if(/旧版|抢先|资料|攻略|群友|群文件|历史|改动|加入|版本|补丁|名人堂|战绩|截图/.test(q))return null;
-    const duo=duoAnswer(s,cards);
+    const duo=duoAnswer(s,cards,ranges);
     if(!duo)return null;
+    if(duo.gap)return duo;
     const names=Array.from(duo.answer.matchAll(/「([^」]{2,15})」/g),m=>m[1]);
     return {...duo,tag:names.slice(0,2).join(' ')||'双重祝福'};
   }
   return {size,exact,identify};
 }
+function liveGateRanges(cards,file,history){
+ const relevant=cards.filter(r=>r.game==='hades2'&&['effect','duo'].includes(r.intent));
+ let stamp=null,snapshot=null;
+ function fingerprint(){
+  const s=fs.statSync(file,{bigint:true});
+  return [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');
+ }
+ function refresh(){
+  let before;
+  try{
+   before=fingerprint();
+   history.observed=true;
+   if(before===stamp)return;
+   const text=fs.readFileSync(file,'utf8');
+   if(before===fingerprint()){
+    snapshot=verifiedGateRanges(relevant,text);
+    stamp=before;
+    return;
+   }
+  }catch(error){
+   if(!error.code)throw error;
+   if(error.code!=='ENOENT'&&error.code!=='ENOTDIR')history.observed=true;
+  }
+  // Card-only installations are supported. Once the source has been
+  // observed, losing access must never re-enable a previously rejected card.
+  snapshot=null;
+  stamp=null;
+ }
+ refresh();
+ return {get(card){
+  if(card.game!=='hades2'||card.intent!=='duo')return;
+  refresh();
+  return history.observed?snapshot?.get(card)??null:undefined;
+ }};
+}
+function stamp(file){
+ const s=fs.statSync(file,{bigint:true});
+ return [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');
+}
+function auditedSnapshot(cards,audit,lua,history){
+ const rules=audit.filter(x=>x.status==='deferred');
+ const matches=(c,r)=>(!r.game||r.game===c.game)&&
+  (r.id&&c.id?r.id===c.id:c.names.some(n=>compact(n)===compact(r.name)));
+ const allowed=cards.filter(c=>!rules.some(r=>matches(c,r)));
+ const index=createEvidence(allowed,[],liveGateRanges(allowed,lua,history));
+ const labels=new Map();
+ for(const card of cards){
+  if(!card.game||!card.id)continue;
+  const key=card.game+'/'+card.id;
+  labels.set(key,new Set([...(labels.get(key)||[]),...card.names]));
+ }
+ const names=rules.map(rule=>{
+  const key=rule.game+'/'+rule.id;
+  const aliases=Array.isArray(rule.aliases)?rule.aliases.filter(n=>typeof n==='string'):[];
+  const all=new Set([rule.name,...aliases,...(labels.get(key)||[]),...(history.labels?.get(key)||[])]);
+  if(rule.game&&rule.id)labels.set(key,all);
+  else for(const c of cards)if(matches(c,rule))for(const name of c.names)all.add(name);
+  return {game:rule.game,id:rule.id,names:[...all],intent:deferredDuo(rule.id,rule.game)?'duo':'review'};
+ });
+ function hold(question){
+  if(!names.length)return null;
+  const text=compact(question);
+  const {game}=scopeQuestion(question);
+  function mentioned(name){
+   const term=compact(name);
+   if(term.length<2||!text.includes(term))return false;
+   if(term.length>2)return true;
+   // A short talent name such as 警觉 is also ordinary Chinese prose.
+   const rest=compact(scopeQuestion(question).query).replace(/^(?:一代|二代|请问|查资料|查一下|祝福|技能|天赋|魔宠|阿卡那|卡牌)+/,'');
+   return rest===term||rest.startsWith(term)&&/^(?:的)?(?:怎么|如何|什么|是|有|能|前置|效果|伤害|数值|解锁|几级|升级|机制|条件|作用)/.test(rest.slice(term.length));
+  }
+  let target=names.find(c=>(!game||!c.game||c.game==='hades'+game)&&c.names.some(mentioned));
+  if(!target)target=names.find(r=>r.intent==='duo'&&(!game||r.game==='hades'+game)&&deferredDuo(r.id,r.game,text));
+  if(!target||(!game&&!/前置|祝福|效果|怎么出|怎么拿|怎么刷|条件|技能|强化|双重|面板|伤害|解锁/.test(text)))return null;
+  const tag=/^[一-龥]{2,20}$/.test(target.names[0])?target.names[0]:'该条目';
+  return {tag,intent:target.intent||'review',related:true,deferred:true,
+   gateConflict:target.game==='hades2'&&target.intent==='duo',
+   gap:'「'+tag+'」的资料仍待复核，暂不引用之前的结论。'};
+ }
+ return {...index,labels,hold,exact:q=>hold(q)||index.exact(q)};
+}
 export function loadEvidence(dir){
-  if(!dir)return null;
-  const read=f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8').replace(/^\uFEFF/,''));
-  return createEvidence(read('cards.json'),read('dynamic_audit.json'));
+ if(!dir)return null;
+ const files=['cards.json','dynamic_audit.json','evidence-generation.json'].map(f=>path.resolve(dir,f));
+ const lua=path.resolve(dir,'../raw/hades2/Scripts/TraitData.lua');
+ const history={observed:false};
+ let current,accepted,invalid,managed=false;
+ function signature(){
+  let marker;
+  try{marker=stamp(files[2]);managed=true}
+  catch(err){if(err.code!=='ENOENT'||managed)throw err}
+  return [stamp(files[0]),stamp(files[1]),marker];
+ }
+ function refresh(){
+  let sig;
+  try{
+   sig=signature();
+   const key=sig.join('|');
+   if(accepted?.join('|')===key)return current;
+   if(invalid===key)return null;
+   // Legacy builds have no digest manifest. Require both files to have
+   // changed before switching a running instance to a new generation.
+   if(!managed&&accepted&&(sig[0]===accepted[0]||sig[1]===accepted[1]))return null;
+   const raw=files.slice(0,2).map(f=>fs.readFileSync(f));
+   const parse=bytes=>JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));
+   if(managed){
+    const manifest=parse(fs.readFileSync(files[2]));
+    for(const [i,bytes] of raw.entries()){
+     if(manifest[path.basename(files[i])]!==createHash('sha256').update(bytes).digest('hex')){
+      invalid=key;return null;
+     }
+    }
+   }
+   const [cards,audit]=raw.map(parse);
+   if(!Array.isArray(cards)||!cards.length||!Array.isArray(audit)||
+      audit.some(x=>!x||typeof x.name!=='string'||typeof x.status!=='string'))throw new TypeError('invalid evidence files');
+   const next=auditedSnapshot(cards,audit,lua,history);
+   if(signature().join('|')!==key)return null;
+   history.labels=next.labels;current=next;accepted=sig;invalid=null;
+   return current;
+  }catch(err){
+   if(!current&&!managed)throw err;
+   if(sig&&(err instanceof SyntaxError||err instanceof TypeError))invalid=sig.join('|');
+   return null;
+  }
+ }
+ refresh();
+ return {
+  get size(){return refresh()?.size??0},
+  hold(text){return refresh()?.hold(text)??null},
+  identify(text){return refresh()?.identify(text)??[]},
+  exact(text){
+   const active=refresh();
+   if(active)return active.exact(text);
+   const old=current?.exact(text)??(/双重|前置/.test(text)?{tag:'双重祝福',intent:'duo'}:null);
+   return old?{tag:old.tag,intent:old.intent,related:true,gateConflict:old.intent==='duo',
+    gap:'本地知识卡和复核记录暂未同步，暂时无法核实这条资料。'}:null;
+  }
+ };
 }

@@ -88,7 +88,8 @@ for(const [subject,keywords,detail] of [
  ['矛二投弹回弹',/矛2.*回弹/,/冥河|回收|冷却/]
 ])add('mechanics','查群文件 一代'+subject+'攻略',d=>keywords.test(d.head),
  (all,body)=>keywords.test(all)&&detail.test(body));
-for(const name of ['天雷地火','灭世风暴','家传珍宝','弃王保后','电流主宰','神魂颠倒','蚀骨冰焰','阳光心态','炽烈光环','碎冰重击']){
+const gateNames=docs.filter(d=>d.game===2&&d.obsolete&&d.section.endsWith(' 祝福前置')).map(d=>d.section.split(' ')[0]);
+for(const name of new Set([...gateNames,'天雷地火','灭世风暴','家传珍宝','弃王保后','电流主宰','神魂颠倒','蚀骨冰焰','阳光心态','炽烈光环','碎冰重击'])){
  add('early-gates','查群文件 哈二旧版'+name+'的前置',d=>d.head.includes(name)&&d.head.includes('前置'),
    (all,body)=>all.includes(name)&&/任选|至少|并且|前置/.test(body),true);
 }
@@ -97,7 +98,7 @@ for(const name of ['法杖','双刀','火炬','月石斧','头骨','黑甲','潘
    (all,body)=>all.includes(name)&&/普攻|特攻|特技|冲刺|雷普|雷特|法阵|武器|蓄力|形态/.test(body),true);
 }
 
-const report={guides:docs.length,total:questions.length,covered:0,passed:0,skipped:0,byKind:{},bySource:{},failures:[]};
+const report={guides:docs.length,total:questions.length,covered:0,passed:0,skipped:0,guarded:0,uncovered:[],byKind:{},bySource:{},failures:[]};
 const proof=cardDir?loadEvidence(cardDir):null;
 const {learner,close}=regressionBrain(state);
 try {
@@ -106,14 +107,22 @@ try {
    ask:async()=>({related:false,answer:'',evidence:{grounded:false,chars:0,retrieval:'none'}})});
  for(const [index,{kind,q,covered,focus,old}] of questions.entries()){
    const stat=report.byKind[kind]??={passed:0,covered:0,skipped:0};
-   if(!covered){report.skipped++;stat.skipped++;continue}
-   report.covered++;stat.covered++;
+   if(!covered){
+    report.uncovered.push({kind,q});report.skipped++;stat.skipped++;
+    if(kind!=='early-gates')continue;
+   }else{report.covered++;stat.covered++;}
    const event={self_id:1,user_id:index+10,message_id:index+1,message_type:'group',group_id:42,
     message:[{type:'at',data:{qq:1}},{type:'text',data:{text:q}}]};
    const initial=await learner(event);
    let answer='';
    const entry=await reviewer.reply({event,question:q,initial,send:async s=>{answer=s;return {ok:true}}});
    const source=entry?.source||'none';
+   if(!covered){
+    const target=q.split('旧版')[1].split('的前置')[0];
+    if(source==='fallback'&&entry.status==='sent'&&answer.includes(target)&&answer.includes('没有找到')&&!/任选|至少拿/.test(answer))report.guarded++;
+    else report.failures.push({kind,q,source,issue:'unsupported-gate'});
+    continue;
+   }
    report.bySource[source]=(report.bySource[source]||0)+1;
    const all=norm(answer),body=norm(answer.split('\n').slice(2).join(''));
    const issue=source!=='guides'?'route':entry.status!=='sent'?'delivery':old&&!/旧版|早期|抢先体验/.test(all)?'version':
@@ -121,6 +130,35 @@ try {
    if(issue)report.failures.push({kind,q,source,issue});
    else {report.passed++;stat.passed++}
  }
+ if(proof){
+  report.versionTurns=0;report.sourceTurns=0;
+  const cases=[['室内温度','碎冰重击','锤击奔行'],['送终之火','炽烈光环','盟约打击'],
+               ['碎冰重击','碎冰重击',null],['炽烈光环','炽烈光环',null]];
+  for(const [index,[original,current,term]] of cases.entries()){
+   const historical='查群文件 哈二旧版'+original+'的前置';
+   for(const question of [historical,'那现在呢','再查旧版']){
+    const event={self_id:1,user_id:3000+index,message_id:5000+ ++report.versionTurns,message_type:'group',group_id:42,
+      message:[{type:'at',data:{qq:1}},{type:'text',data:{text:question}}]};
+    let answer='';
+    const entry=await reviewer.reply({event,question,initial:await learner(event),send:async text=>{answer=text;return {ok:true}}});
+    const ok=question==='那现在呢'?answer.includes('「'+current+'」每组至少')&&(!term||answer.includes('仅按神祇组合')):
+      term?entry?.source==='guides'&&answer.includes(term)&&answer.includes(original):
+      entry?.source==='fallback'&&answer.includes('没有找到「'+original+'」');
+    if(!ok||entry?.status!=='sent')report.failures.push({kind:'version-switch',original,question});
+    const cite={...event,message_id:6000+ ++report.sourceTurns,message:[event.message[0],{type:'text',data:{text:'出处呢'}}]};
+    let sourceText='';
+    await reviewer.reply({event: cite,question:'出处呢',send:async text=>{sourceText=text;return {ok:true}}});
+    const cited=question==='那现在呢'?sourceText.includes(current)&&sourceText.includes('TraitData.lua')&&
+      sourceText.includes(current==='炽烈光环'?'448':'511')&&(!term||sourceText.includes('神祇组合')):
+      sourceText.includes(original)&&sourceText.includes('旧版')&&!sourceText.includes('TraitData')&&
+      (term?sourceText.includes('旧版图鉴'):sourceText.includes('没有'));
+    if(!cited)report.failures.push({kind:'version-source',original,question});
+
+   }
+  }
+ }
  await reviewer.drain();
 }finally{close()}
 console.log(JSON.stringify(report,null,2));
+
+if(report.failures.length)process.exitCode=1;

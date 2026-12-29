@@ -1,5 +1,6 @@
 """Dusa 3.3. Unattended, single-author, local-only inference."""
 from pathlib import Path
+from repair38 import SourceRejected
 import speed36,threading
 import os,sys,json,re,time,datetime as dt,secrets,subprocess,msvcrt,contextlib,tempfile,shutil
 import psutil,requests
@@ -12,18 +13,68 @@ def save(p,obj):
  p=Path(p);tmp=p.with_suffix('.new')
  tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=1),'utf8');tmp.replace(p)
 def today():return dt.date.today().isoformat()
+# Shared by studyfull, the inference client and the review loop. stop35
+# belongs to the continuous daemon, not a standalone manual run.
+continuous_mode=False
 def busy():
+ if continuous_mode and (D/'stop35').exists():return True
  return (D/'pause').exists() or read(B/'state/brain-v2/vision-status.json').get('pending',0)>0
-def report(state):
+_mechanic_cache={}
+def mechanic_counts():
+ # Called for each segment. Retain only metadata and counts, never card text.
+ counts={}
+ for label,path,field in [('blocked',D/'v39/mechanic-alerts.json','cards'),
+                          ('archived',D/'v38/published.json','mechanicReview')]:
+  try:
+   stat=path.stat()
+   stamp=(stat.st_ino,stat.st_mtime_ns,stat.st_size)
+   if _mechanic_cache.get(label,(None,))[0]!=stamp:
+    data=read(path)
+    if not isinstance(data,dict):raise ValueError()
+    rows=data.get(field,{} if label=='archived' else None)
+    if not isinstance(rows,dict):raise ValueError()
+    if label=='archived':
+     if any(not isinstance(r,dict) or type(r.get('needsReview')) is not bool for r in rows.values()):
+      raise ValueError()
+     count=sum(r['needsReview'] for r in rows.values())
+    else:count=len(rows)
+    _mechanic_cache[label]=(stamp,count)
+   counts[label]=_mechanic_cache[label][1]
+  except FileNotFoundError:
+   _mechanic_cache.pop(label,None)
+   counts[label]=0
+  except (OSError,ValueError):
+   counts[label]=None
+ return counts
+
+def roll_day(state):
+ date=today()
+ if state.get('day',{}).get('date')!=date:
+  state['day']=dict(date=date,new=0,processed=0)
+ return state['day']
+
+def report(state,mode='full',refresh=False):
+ previous_day=state.get('day')
+ day=roll_day(state)
+ if previous_day is not day:refresh=False
  counts={}
  for item in state['jobs'].values():
   key=item['state'];counts[key]=counts.get(key,0)+1
   if item.get('original') in ('verified','accepted') and key!=item['original']:
    old=item['original'];counts[old]=counts.get(old,0)+1
- data={'mode':'full','completedFull':sum(bool(j.get('full')) for j in state['jobs'].values()),'date':today(),'updated':dt.datetime.now().isoformat(timespec='seconds'),'author':UID,'counts':counts,'last':state.get('last',''),'error':state.get('error',''),'day':state.get('day',{}),'localInference':True}
+ data={'mode':mode,'completedFull':sum(bool(j.get('full')) for j in state['jobs'].values()),'date':day['date'],'updated':dt.datetime.now().isoformat(timespec='seconds'),'author':UID,'counts':counts,'last':state.get('last',''),'error':state.get('error',''),'day':state.get('day',{}),'localInference':True}
  data['version']='3.9'
+ data['mechanics']=mechanic_counts()
+ from review39 import review_counts
+ data['reviewQueue']=review_counts(state['jobs'])
  data['cards']=sum(len(read(n)) for n in ['linked35.json','verified35.json'] if Path(n).exists())
- save('progress.json',state);save('status.json',data);save(today()+'.json',data)
+ if refresh:
+  try:previous=read('status.json')
+  except (FileNotFoundError,ValueError):previous=None
+  if isinstance(previous,dict) and all(previous.get(k)==v for k,v in data.items() if k!='updated'):
+   return
+ else:save('progress.json',state)
+ save('status.json',data);save(data['date']+'.json',data)
  print(json.dumps(data,ensure_ascii=False),flush=True)
 def discover():
  root=api('polymer/web-space/seasons_series_list?mid=95452931&page_num=1&page_size=20')['items_lists']
@@ -76,17 +127,24 @@ def local():
  finally:
   stop.set();session.close()
   if proc.poll()==None:proc.terminate();proc.wait(timeout=15)
-def learn(bv,job,ask,state,deadline):
+def learn(bv,job,ask,state,deadline,checkpoint=None):
  from studyfull import process
+ if not re.fullmatch(r'BV[A-Za-z0-9]{10}',bv):raise SourceRejected()
  path=Path(bv+'.full-draft')
- if path.exists():d=read(path)
- else:
-  d=process(bv,ask,job,busy,lambda:report(state),deadline)
-  save(path,d)
+ if path.exists():
+  try:cached=read(path)
+  except (json.JSONDecodeError,UnicodeDecodeError):cached=None
+  if isinstance(cached,dict) and (cached.get('mid',UID)!=UID or cached.get('bv',bv)!=bv):
+   raise SourceRejected('foreign draft')
+ # Replay validated lessons to recover counts and detect changed page IDs.
+ # Never publish text or timestamps directly from an interrupted draft.
+ d=process(bv,ask,job,busy,checkpoint or (lambda:report(state)),deadline)
+ if d['mid']!=UID or d['bv']!=bv:raise SourceRejected()
+ if busy() or time.monotonic()>deadline:raise InterruptedError()
+ save(path,d)
  if job.get('original')=='verified':
   save(bv+'.full-review',dict(bv=bv,observed=d['observed'],times=d['times']))
   job['state']='verified';path.unlink(missing_ok=True);return
- if d['mid']!=UID or d['bv']!=bv:raise PermissionError()
  title=d['title'];game=2 if re.search(r'(哈迪斯|hades|黑帝斯)\s*(2|Ⅱ|II|二)',title,re.I) else 1
  cards=read('D:/hades-kb/v5/cards.json')
  identities={c['names'][0] for c in cards if c['game']=='hades'+str(game) and c['intent']=='identity'}
@@ -107,7 +165,36 @@ def learn(bv,job,ask,state,deadline):
  # Extraction handles supported actions; keep the draft for source review.
  job['state']='review'
  path.unlink(missing_ok=True)
+def job_success(job):
+ for key in ('tries','reason','retryAfter'):job.pop(key,None)
+
+def job_error(job,error,delay):
+ if isinstance(error,SourceRejected):
+  job_success(job)
+  job.update(state='excluded',reason='SourceRejected')
+  return
+ tries=job.get('tries',0)+1
+ job.update(tries=tries,reason=type(error).__name__,state='retry' if tries<3 else 'failed',
+            retryAfter=time.time()+delay*2**(tries-1))
+
+def select_targets(jobs,continuous=False):
+ now=time.time()
+ targets=[]
+ changed=False
+ for bv,job in jobs.items():
+  if job['state'] not in ('queued','working','retry'):continue
+  if not re.fullmatch(r'BV[A-Za-z0-9]{10}',bv):
+   job.update(state='excluded',reason='InvalidBV')
+   changed=True
+   continue
+  quick_retry=continuous and job.get('reason')=='JSONDecodeError' and job.get('tries')==1
+  if quick_retry or job.get('retryAfter',0)<=now:targets.append((bv,job))
+ return targets,changed
+
 def main():
+ if Path('v39/publish.pending').exists():
+  from review39 import recover
+  recover()
  if Path('pause').exists():return
  state=read('progress.json') if Path('progress.json').exists() else {'jobs':{}}
  jobs=state['jobs']
@@ -118,17 +205,19 @@ def main():
    if j['state'] in ('accepted','review','verified'):
     j.update(original=j['state'],state='queued')
   state['upgrade34']=True
- if state.get('day',{}).get('date')!=today():state['day']={'date':today(),'processed':0,'new':0}
+ roll_day(state)
  state['error']=''
  try:
   if state.get('scan')!=today():
-   for a in discover():
-    if a['bvid'] not in jobs:jobs[a['bvid']]={'state':'queued'};state['day']['new']+=1
-   state['scan']=today()
+   found=discover()
+   day=roll_day(state)
+   for a in found:
+    if a['bvid'] not in jobs:jobs[a['bvid']]={'state':'queued'};day['new']+=1
+   state['scan']=day['date']
  except Exception as e:state['error']='catalogue:'+type(e).__name__
+ targets,_=select_targets(jobs)
  report(state)
  if '--scan' in sys.argv or busy():return
- targets=[(b,j) for b,j in jobs.items() if j['state'] in ['queued','retry','working'] and j.get('retryAfter',0)<=time.time() and re.fullmatch('BV[A-Za-z0-9]{10}',b)]
  targets.sort(key=lambda t:(t[0]!='BV1T6c3euEKr',t[1].get('original')!='verified'))
  if not targets:return
  deadline=time.monotonic()+35*60
@@ -138,12 +227,10 @@ def main():
     if busy() or time.monotonic()>deadline:break
     j['state']='working';state['last']=bv;report(state)
     try:
-     learn(bv,j,ask,state,deadline);state['day']['processed']+=1
+     learn(bv,j,ask,state,deadline);roll_day(state)['processed']+=1
     except InterruptedError:j['state']='queued';break
-    except PermissionError:j['state']='excluded'
-    except Exception as e:
-     j['tries']=j.get('tries',0)+1;j['reason']=type(e).__name__
-     j['state']='retry' if j['tries']<3 else 'failed';j['retryAfter']=time.time()+3600*2**(j['tries']-1)
+    except Exception as e:job_error(j,e,3600)
+    else:job_success(j)
     report(state)
  except Exception as e:state['error']='inference:'+type(e).__name__
  finally:report(state)

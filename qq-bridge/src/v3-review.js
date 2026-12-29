@@ -1,7 +1,9 @@
+import {wellAnswer,wellSource} from './v3-well.js';
+import {rerollAnswer,hammerSlots,hammerEligibility,hammerChanceAnswer,hammerReplacement,hammerPairFollowup,ammoPairAnswer,reloadAnswer,reloadFollowup,automaticReload,pickupPair,bothPickups,pickupReply,pickupContext,omittedTime,omittedPickup,runQuestion,videoFollowup,coachAnswer,compareBuilds,requestedBuild,buildChoice,comparisonContext,namedCoachSource} from './v310-coach.js';
 import {controllerAdvice} from './v3-input.js';
-import {archived,currentAnswer} from './v31-editions.js';
+import {archived,archivedGateName,gateVersionFollowup,currentAnswer} from './v31-editions.js';
 import {modernDuo} from './v31-duos.js';
-import {videoAnswer} from './v32-video.js';
+import {videoAnswer,videoAlternative,segmentReference} from './v32-video.js';
 import {present} from './v3-present.js';
 import {aspectQuestion} from './v3-aspect-compare.js';
 import {glossaryAnswer} from './v3-glossary.js';
@@ -35,7 +37,7 @@ function evaluateCandidate(question,answer,source,evidence,previous,reason){
   return {answer:a,source,safe,...v};
 }
 const retryRequest=/(?:重新|再|换个(?:角度|思路|说法)|换一种)(?:帮我)?(?:查|说|答|讲|解释|核对|回答)|^(?:你)?换个(?:思路|答案|说法)|能不能更具体|说具体点|详细一点/;
-const asksForSource=/数据来源|资料来源|出处呢|依据呢|从哪查|根据什么|来源是什么|有证据吗/;
+const asksForSource=/^(?:那|那么|请问|能说下|这条|这套|这两套|上条|刚才|你说的|这个|的|两套|分别)*(?:数据来源|资料来源|出处|依据|来源|从哪查|根据什么|有证据)(?:是什么|是什么呢|在哪|在哪里|的|呢|吗|啊|呀|[?。!])*$/;
 function followup(q,prev){
   if(!prev||q.length>70||unsafe.test(q))return q;
   const next=parseIntent(q);
@@ -56,9 +58,72 @@ function followup(q,prev){
   const lv=next.level===null&&prev.level!==null&&!/锤|解锁|面板/.test(q)?prev.level+(prev.game===2?'恐惧':'热'):'';
   return [prev.weapon,lv,q,/锤|镜子|配装|手法/.test(q)?'攻略':''].filter(Boolean).join(' ');
 }
-function describeSource(prior){
-  if(prior.kind==='video')return '来自 B 站 Mysterra 的教学演示和作者简介，属于玩家经验。'+prior.answer.split('\n').at(-1);
+function videoDecision(text,i,videoLookup){
+  if(!(automaticReload(text)&&/视频/.test(text))&&!/分段笔记|视频笔记|视频技巧|视频中|视频里|UP主|B站|Mysterra|教学视频/i.test(text)&&!videoAlternative(text))return null;
+  if(/截图|名人堂|群文件|战绩|视频剪辑|上传|下载|转发|播放量|账号/.test(text))return null;
+  const hit=videoLookup(text);
+  if(hit)return hit;
+  if(!i.related&&!i.weapon)return null;
+  const cross=scopeQuestion(text).cross;
+  const mixed=requestedBuild(text).ambiguous;
+  const gap=cross?'请先选一代或二代，我按同一代的视频找证据。':mixed?'请一次指定一把武器和一套打法，我才能对应到具体视频。':runQuestion(text)?'现有笔记无法确认作者这局是否拿到这项祝福或升级。替代打法只能作为练习建议。':'没有查到对应的视频笔记。可以补充游戏代数、武器形态和想看的打法。';
+  return {tag:'视频笔记',intent:'video',related:true,gap};
+}
+function videoReference(q,prior,now){
+  const latest=prior?.intent?.videoContext;
+  if(!latest)return {};
+  const text=q.replace(/\s/g,'');
+  const gapSource=prior.intent.videoGap&&asksForSource.test(text);
+  const original=gapSource?prior.intent.videoGap.original:/^(?:那|那么)?(?:原视频|原片|第一条视频)/.test(text);
+  const origin=prior.intent.videoOrigin||{...latest,at:prior.at};
+  const target=original?origin:latest;
+  const anchor=/^(?:那|那么)?(?:原视频|原片|第一条视频|刚才那条|上一条视频|这条视频)?(?:的)?(?:对应|这个|这段)?片段(?:起点|从哪开始|从哪里开始|从几分几秒开始|从第几分钟开始)(?:在哪|呢)?[?!。]*$/.test(text);
+  const source=/^(?:那|那么)?(?:原视频|原片|第一条视频|刚才那条|上一条视频|这条视频)(?:的)?(?:出处|来源|BV号?|链接)(?:在哪|是什么|呢|啊)?[?!。]*$/i.test(text);
+  if(original&&now-origin.at>=180000){
+    if(source||anchor||gapSource||runQuestion(text))return {source:'原视频的上下文已过期，请再说一次武器和打法。'};
+    return {};
+  }
+  const ref=segmentReference(target);
+  if(anchor)return {source:ref};
+  if(gapSource)return {source:'上条仅说明笔记无法确认当局选取，核对范围是 '+ref};
+  return {origin,target,ref,original,source:source?(original?'原视频':'刚才那条视频')+' · '+target.topic+'\n'+ref:null};
+}
+function describeSource(prior,proof){
+  const gate=prior.intent?.gateSource;
+  if(gate){
+    if(gate.old)return prior.source==='guides'
+      ?'来源是群文件中的二代旧版图鉴「'+gate.name+'」祝福前置条目，仅供抢先体验版查阅。'
+      :'二代旧版群文件里，「'+gate.name+'」没有可核对的同名前置记录。';
+    if(!prior.verified||prior.source!=='kb')return '二代现行资料里没有核实「'+gate.name+'」的前置，不能引用旧版条件。';
+    const latest=proof?.exact?.('哈2'+gate.name+'双重祝福前置是什么');
+    if(latest?.gateConflict||latest?.tag!==gate.name||latest.evidence?.intent!=='duo'||
+       latest.evidence?.game!==2||!latest.evidence?.grounded){
+      return '「'+gate.name+'」当前的前置资料需要重新核对，请先不要沿用上一条条件。';
+    }
+    const lines=latest.evidence.gateLines;
+    const location=Array.isArray(lines)&&lines.length===2&&lines.every(n=>Number.isInteger(n)&&n>0&&n<100000)&&lines[0]<=lines[1]
+      ?'，前置配置见 TraitData.lua 第 '+lines[0]+' 至 '+lines[1]+' 行':'，当前仅有卡片记录，未核对脚本行号';
+    const note=gate.legacy?'旧版「'+gate.legacy+'」与现行「'+gate.name+'」只按神祇组合对应，不能认定效果相同。':'';
+    return note+'本机二代现行双重祝福表「'+gate.name+'」'+location+'。';
+  }
+  if(prior.kind==='coach')return '参考作者公开教学、投稿说明和已有实战卡。过渡与替代建议不代表原视频实际选取。'+prior.answer.split('\n').at(-1);
+  if(prior.kind==='video'&&prior.verified)return '来自 B 站 Mysterra 的教学演示和作者简介，属于玩家经验。'+prior.answer.split('\n').at(-1);
   if(prior.kind==='verified'){
+    if(prior.intent?.wellItem&&wellSource(prior.intent.wellItem,prior.intent.wellMode))return wellSource(prior.intent.wellItem,prior.intent.wellMode);
+    if(['卡戎之井','净化池','商店'].includes(prior.intent?.rerollMenu))return '一代 StoreScripts.lua 第 266、396、724、863 行处理井重掷、货架、费用和购买移除，SellTraitScripts.lua 第 294、330、393 行处理净化池费用、出售和重选。Interactables.lua 第 1301 行起扣除共用骰子并按对象累计费用，基础费用见 MetaUpgradeData.lua 第 915 行。';
+    if(prior.intent?.rerollMenu)return '一代 MetaUpgradeData.lua 第 915 行起列出费用，UpgradeChoice.lua 第 487 至 524、589 至 598 行处理重掷并重建选项，第 111 至 117 行重新选定锁住的栏位。Interactables.lua 第 1301 行起按奖励记录次数。';
+    if(prior.intent?.hammerSlots==='商店')return '一代 StoreScripts.lua 第 147 至 154、396 至 416 行负责商品生成。购买后弹出的升级菜单由 UpgradeChoice.lua 第 111 至 117、290 至 295 行限制可选项。';
+    if(prior.intent?.hammerSlots)return '一代 TraitScripts.lua 第 1538 至 1545 行计算可选数，UpgradeChoice.lua 第 111 至 117、290 至 295 行随机锁定选项。MetaUpgradeData.lua 第 642 行起列出两级审批流程。';
+    if(prior.intent?.eligibility)return '一代 LootData.lua 第 20047 至 20052 行列出炮类锤池，TraitData.lua 定义形态和互斥条件。UpgradeChoice.lua 第 866 至 876 行过滤已有及不合格项，TraitScripts.lua 第 1669 至 1699 行从候选中抽取。';
+    if(prior.intent?.hammerSource){
+      const lines={burst:'30673 行起的三发点射排除列表',endless:'39659 至 39820 行的路西法锤子条件（破坏死光从第 39703 行开始）',both:'30673 和 39812 行起的形态限制'};
+      return '依据是一代 TraitData.lua 第 '+lines[prior.intent.hammerSource]+'。锤子池核对 LootData.lua 第 20047 至 20052 行。这些配置不能单独推算掉落概率。';
+    }
+    if(prior.intent?.reloadHammer){
+      const line={'三发点射':30673,'无尽弹匣':39812,'高效上膛':30171}[prior.intent.reloadHammer];
+      return '一代 TraitData.lua 第 '+line+' 行起是'+prior.intent.reloadHammer+'的定义。LootData.lua 第 20047 至 20052 行列出炮类锤子，Combat.lua 的 ManualReload 负责手动装填。';
+    }
+    if(prior.intent?.reload)return '一代 Combat.lua 第 146 至 183 行的 ManualReload 函数里，装填中会直接返回，赫斯提亚形态可以跳过满弹匣限制。手动装填会触发下一发强化。';
     if(/自信满满|深渊之血/.test(prior.answer))return '一代中文 HelpText.zh-CN.sjson 给出天赋名和说明。MetaUpgradeData.lua 给出每级数值，自信满满的生命值条件还核对了 Combat.lua 第 518 行。';
     if(/双重|每组至少拿一个/.test(prior.answer))return '前置按本机二代 TraitData.lua 和 TraitData_Duo.lua 核对。老攻略里的同神组合只能作对照。';
     const ref=/印记/.test(prior.answer)?'ConditionalItemData.lua 的工单价格':/判决书/.test(prior.answer)?'ConditionalItemData.lua 的契约工单':/冰雹风暴/.test(prior.answer)?'TraitData.lua 中的双重祝福前置和 TraitData_Duo.lua 的效果':/虚弱/.test(prior.answer)?'PlayerProjectiles.sjson 的伤害倍率和中文说明':'LootData.lua 的出神条件和 RunManager.lua 的房间记录';
@@ -104,7 +169,7 @@ function clarification(i,fault,issues){
   if(i.weapon)return '殿下，这套配置我还没查到足够依据。你想看具体的祝福、锤子、镜子，还是通关记录？';
   return '暂时没找到能直接回答这点的资料。请补一下游戏代数和具体卡住的地方。';
 }
-export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.now,ledger,logger=()=>{},schedule=true,canPromote,proof=null,judge=null}){
+export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=askKnowledge,clock=Date.now,ledger,logger=()=>{},schedule=true,canPromote,proof=null,judge=null}){
   const store=ledger||createLedger(root,group,{clock,schedule,warn:logger,canPromote,lookup});
   const feedback=createFeedback();
   const service=protectKnowledge(ask,{now:clock});
@@ -151,13 +216,109 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
     for(const [k,c] of recent)if(now-c.at>180000)recent.delete(k);
     const prior=recent.get(feedback.context(event,now));
     if(signal?.kind==='positive')return null;
-    const sourceReply=prior&&asksForSource.test(q);
+    const side=buildChoice(q,prior?.intent)||namedCoachSource(q,prior?.intent);
+    const pending=prior?.intent?.pickupPrompt;
+    const both=pending&&bothPickups(q);
+    const supplied=pending&&(both?pending.pair:pickupReply(q));
+    const timing=supplied?pending.timing:omittedTime(q);
+    const omitted=prior?.intent?.videoContext&&(timing||omittedPickup(q));
+    const part=supplied||(omitted&&prior.intent.videoPart);
+    const original=supplied?pending.original:omitted&&(
+      /原视频|原片|第一条视频/.test(q)||prior.intent.videoGap?.original&&!/刚才那条|上一条视频|这条视频/.test(q));
+    const pickupQuery=part?(original?'原视频':'刚才那条')+(timing==='timestamp'?'里几分几秒拿的'+part:timing?'里什么时候拿的'+part:'里拿到'+part+'了吗'):q;
+    const videoRef=videoReference(pickupQuery,prior,now);
+    const clarifyPickup=(omitted||both)&&!part&&videoRef.target;
+    const sourceReply=side?.source||videoRef.source||prior&&!side?.gap&&asksForSource.test(q.replace(/\s+/g,''));
+    if(!sourceReply&&/^(?:那|那么)?(?:第[一二12]套|前者|后者|另一套).*(?:安装|电脑|路由器|驱动|软件|课本|装修)/.test(q))return null;
     const revisit=prior&&retryRequest.test(q)&&q.length<=42&&!parseIntent(q).weapon;
-    const effective=sourceReply||revisit?prior.query:followup(q,prior?.intent);
+    const continuation=videoFollowup(pickupQuery,videoRef.target);
+    const swap=hammerReplacement(q,prior?.intent);
+    const reload=hammerPairFollowup(q,prior?.intent,swap)||reloadFollowup(q,prior?.intent);
+    const version=gateVersionFollowup(q,prior?.intent);
+    const effective=version?.query||side?.query||continuation||reload||(sourceReply||revisit?prior?.query||q:followup(q,prior?.intent));
     const i=parseIntent(effective);
-    const exact=sourceReply||archived(effective)?null:(modernDuo(effective,proof)||proof?.exact(effective)||videoAnswer(effective)||currentAnswer(effective)||glossaryAnswer(effective)||controllerAdvice(effective)||aspectQuestion(effective));
-    if(exact){
+    const archivedGate=archivedGateName(effective);
+    if(archivedGate){i.related=true;i.gateName=archivedGate;}
+    if(!sourceReply&&!i.related&&/视频剪辑|剪视频|上传视频|视频转码/.test(q))return null;
+    const prompt=both?'请说一下具体是哪两项，例如“慧冲和慧大”。':'你想确认的是哪个祝福或升级？请说一下名称，我再核对这局记录。';
+    const auditHold=!sourceReply&&!archived(effective)&&proof?.hold?.(effective);
+    let exact=auditHold|| (swap?.gap?{intent:'choice',tag:'锤子组合',gap:swap.gap}:clarifyPickup?{intent:'video',tag:'视频笔记',gap:prompt}:side?.gap?{intent:'choice',tag:'流派选择',gap:side.gap}:sourceReply||archived(effective)?null:(videoDecision(effective,i,videoLookup)||wellAnswer(q,prior?.intent)||rerollAnswer(q,prior?.intent)||hammerSlots(q,prior?.intent)||hammerEligibility(q,prior?.intent)||hammerChanceAnswer(q,prior?.intent)||ammoPairAnswer(effective)||reloadAnswer(effective)||modernDuo(effective,proof)||proof?.exact(effective)||compareBuilds(effective)||coachAnswer(side?.query||revisit?effective:q,prior?.intent?.coachTopic)||videoLookup(effective)||currentAnswer(effective)||glossaryAnswer(effective)||controllerAdvice(effective)||aspectQuestion(effective)));
+    if(exact?.gateConflict){
+      i.gateName=version?.name||exact.legacyName||exact.tag;
+    }else if(version&&!version.old){
+      i.gateName=version.name;
+      if(exact?.evidence?.game!==2||exact.evidence.intent!=='duo'||!exact.evidence.grounded){
+        exact={intent:'guide',gap:'本机二代现行资料里没有核实「'+version.name+'」的双重前置，无法直接沿用旧版条件。'};
+      }
+    }else if(!version&&exact?.evidence?.game===2&&exact.evidence.intent==='duo'&&exact.evidence.grounded){
+      i.gateName=exact.legacyName||exact.tag;
+    }
+    if(i.gateName)i.gateSource=archivedGate?{old:true,name:archivedGate}:
+      {name:exact?.gap?i.gateName:exact?.tag,legacy:exact?.legacyName};
+    if(swap?.gap){
+      i.hammerPair=prior.intent.hammerPair;
+      i.hammerTarget=swap.target;
+    }
+    if(exact?.wellItem){i.wellItem=exact.wellItem;i.wellMode=exact.wellMode;i.rerollMenu='卡戎之井';}
+    if(exact?.rerollMenu)i.rerollMenu=exact.rerollMenu;
+    if(exact?.hammerSlots)i.hammerSlots=exact.hammerSlots;
+    if(exact?.eligibility){
+      i.eligibility=exact.eligibility;
+      if(!exact.hammerPair){i.reloadHammer=exact.eligibility;if(/^炮[1-4]$/.test(exact.tag))i.reload=exact.tag;}
+    }
+    if(exact?.hammerSource){
+      i.hammerSource=exact.hammerSource;
+      i.hammerPair=exact.hammerPair;
+      // The generated lookup places the retained item first. Preserve the
+      // player's slot order across substitutions and aspect-only switches.
+      const oldOrder=prior?.intent?.hammerPair?.order;
+      if(reload&&oldOrder){
+        const next=exact.hammerPair.order;
+        const added=next.find(name=>!oldOrder.includes(name));
+        const order=oldOrder.map(name=>next.includes(name)?name:added);
+        i.hammerPair={...exact.hammerPair,order};
+        if(swap?.index>=0){
+          const label=swap.index===0?'第一把':'第二把';
+          const answer=exact.answer.replace('\n','\n'+label+'从'+swap.from+'换成'+swap.to+'。\n');
+          exact={...exact,answer,evidence:{...exact.evidence,chars:answer.length}};
+        }
+      }
+    }
+    if(exact?.evidence?.retrieval==='aspect-reload'){i.reload=exact.tag;i.reloadMode=exact.reloadMode;i.reloadHammer=exact.reloadHammer;}
+    if(exact?.videoContext){
+      i.videoContext=exact.videoContext;
+      if(continuation)i.videoOrigin=videoRef.origin;
+      if(continuation&&exact.videoContext.bv!==videoRef.target.bv){
+        const note=runQuestion(pickupQuery)?'这条记录来自另一条视频。':'这条建议来自另一条视频。';
+        const answer=exact.answer.replace('\n','\n'+note+'\n');
+        exact={...exact,answer,evidence:{...exact.evidence,chars:answer.length}};
+      }
+    }
+    if(exact?.gap)i.related=true;
+    if(clarifyPickup){
+      i.videoContext=prior.intent.videoContext;
+      i.videoOrigin=videoRef.origin;
+      i.pickupPrompt={original:both?pending.original:videoRef.original,pair:prior.intent.videoPair,timing:both?pending.timing:timing};
+    }
+    if(continuation&&exact?.gap){
+      i.videoContext=prior.intent.videoContext;
+      i.videoOrigin=videoRef.origin;
+      if(runQuestion(pickupQuery)){
+        i.videoGap={original:videoRef.original};
+        exact={...exact,gap:exact.gap+'\n核对范围：'+videoRef.ref};
+      }
+    }
+    if(i.videoContext){
+      i.videoPart=pickupContext(pickupQuery);
+      i.videoPair=pickupPair(pickupQuery);
+    }
+    if(side?.gap)i.coachPair=prior.intent.coachPair;
+    if(exact&&!exact.gap){
       i.related=true;
+      if(exact.intent==='coach'){
+        i.coachTopic=exact.topic;
+        i.coachPair=comparisonContext(exact,prior?.intent);
+      }
       i.entity=exact.tag?.split(/[ /]/)[0];i.kind=exact.intent;
       i.duration=/秒|窗口|多久|时间/.test(effective);
       if(!i.game&&exact.evidence?.game)i.game=exact.evidence.game;
@@ -174,11 +335,11 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
     }
     if(sourceReply){
       if(!allowed())return null;
-      const answer=describeSource(prior);
+      const answer=side?.source||videoRef.source||describeSource(prior,proof);
       let ok=false;
       try{ok=(await send(answer))?.ok===true}catch{}
       const verdict=evaluate({question:q,answer,source:'kb',evidence:{grounded:true}});
-      const entry={id:randomUUID(),at:clock(),key:'0.other.general.topic',source:prior.source,
+      const entry={id:randomUUID(),at:clock(),key:'0.other.general.topic',source:side?.source?'kb':prior.source,
         topic:'资料来源',status:ok?'sent':'failed',score:verdict.score,baseScore:verdict.score,
         dimensions:verdict.dimensions,issues:verdict.issues,candidates:[],version:0,improved:false,error:''};
       store.record(entry);return entry;
@@ -203,6 +364,8 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
     const candidates=[];
     function add(answer,source,evidence,reason){
       const text=String(answer||'').trim();
+      if(archivedGate&&(source!=='guides'||!text.includes('旧版本')||
+         text.split('\n')[1]?.trim()!==archivedGate+' 祝福前置'))return;
       if(!text||(!archived(effective)&&/旧版本，仅供参考/.test(text))||candidates.some(c=>c.answer===text))return;
       const result=evaluateCandidate(effective,text,source,evidence||evidenceFor(source,text),previous,reason);
       candidates.push(result);
@@ -215,12 +378,12 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
     const runOnly=statsRequest||i.intent==='run'||(i.level!==null&&/镜子|契约|誓约|圣镜/.test(effective))||/名人堂|通关截图|新图|自动收录|结算图/.test(q);
     const relation=/友情值|好感度|增加好感|提升好感|怎么触发|怎么获得|机制|能不能叠加/.test(q);
     const compatibility=/能出|不能出|能拿|不能拿|互斥|兼容|能选|可以出|同时选/.test(q);
-    const requiresFacts=!runOnly&&(i.intent==='mechanic'||compatibility||/几滴|升满|升级需要|满级消耗/.test(q))&&!/资料|攻略/.test(q);
+    const requiresFacts=!archivedGate&&!runOnly&&(i.intent==='mechanic'||compatibility||/几滴|升满|升级需要|满级消耗/.test(q))&&!/资料|攻略/.test(q);
     const exactLevel=i.level!==null;
     let error='',knowledgeRelated=!!exact;
     if(i.related&&!exact&&!conflicting&&!tooBroad){
       for(const route of ROUTES){
-        const query=statsRequest&&route==='runs'?(effective+' 通关样本'):i.queries[route];
+        const query=archivedGate&&route==='guides'?effective:statsRequest&&route==='runs'?(effective+' 通关样本'):i.queries[route];
         if(!query||(runOnly&&route!=='runs')||(requiresFacts&&route!=='guides'))continue;
         if(route==='runs'&&base?.source==='runs'&&(/名人堂|镜子|契约|誓约|自动收录|新图|seeded|以下|以上|到\d|至\d/i.test(q)||base.safe)&&!base.issues.some(mismatch))continue;
         try{
@@ -252,6 +415,9 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
       return valid[0];
     }
     let selected=choose();
+    if(!selected&&archivedGate&&!exact){
+      exact={intent:'guide',gap:'二代旧版群文件里没有找到「'+archivedGate+'」的同名前置记录。可以提供旧图鉴截图或当时的祝福名称，方便核对版本。'};
+    }
     if(!selected&&!runOnly&&!base?.fatal&&!exact&&!conflicting&&!tooBroad){
       const started=clock();
       for(const query of new Set([effective,i.queries.kb])){
@@ -273,7 +439,7 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
     const first=base||candidates[0]||evaluateCandidate(effective,'','none',{},previous,'no_evidence');
     const blocked=candidates.some(c=>c.fatal)&&!selected;
     const issues=[...new Set(candidates.flatMap(c=>c.issues))];
-    const fallback=selected?null:tooBroad?'殿下，二代要先看武器和形态。你用的是法杖、双刀、火炬、斧、头骨还是战衣？告诉我形态后我再按普攻、特技或法阵查配装。':conflicting?'殿下，游戏代数和武器或难度用词对不上。一代用热度，二代用恐惧，能确认一下你想查哪一代、哪把武器吗？':exact?.insufficient?'殿下，资料有这个条目，但没列出你问的细节，我就不猜了。':(candidates.find(c=>c.issues.includes('no_result')&&!c.fatal&&['runs','experience','guides'].includes(c.source))?.answer||clarification(i,error,issues));
+    const fallback=selected?null:tooBroad?'殿下，二代要先看武器和形态。你用的是法杖、双刀、火炬、斧、头骨还是战衣？告诉我形态后我再按普攻、特技或法阵查配装。':conflicting?'殿下，游戏代数和武器或难度用词对不上。一代用热度，二代用恐惧，能确认一下你想查哪一代、哪把武器吗？':exact?.gap?exact.gap:exact?.insufficient?'殿下，资料有这个条目，但没列出你问的细节，我就不猜了。':(candidates.find(c=>c.issues.includes('no_result')&&!c.fatal&&['runs','experience','guides'].includes(c.source))?.answer||clarification(i,error,issues));
     let answer=selected?.answer||fallback;
     if(selected){
       const composed=present({question:effective,intent:i,selected,sourceOnly:runOnly,
@@ -296,7 +462,10 @@ export function createReviewer({root,group,lookup,ask=askKnowledge,clock=Date.no
       try{receipt=await send(answer)}catch{receipt=null}
       entry.status=receipt?.ok===true?'sent':'failed';
       if(entry.status==='sent'){
-        feedback.remember({id,event,answer,replyIds:receipt.replyIds,now:clock()});
+        feedback.remember({id,event,answer,replyIds:receipt.replyIds,now:clock(),coachContinuation:
+          !!version||!!(i.rerollMenu&&(prior?.intent?.rerollMenu||prior?.intent?.hammerSlots))||
+          !!(i.hammerSlots&&(prior?.intent?.hammerSlots||prior?.intent?.eligibility||prior?.intent?.hammerSource))||
+          !!(i.eligibility&&prior?.intent?.eligibility)||!!swap||!!(i.hammerSource&&(prior?.intent?.reload||prior?.intent?.hammerSource))||!!reload||!!(i.reload&&prior?.intent?.reload)||!!clarifyPickup||!!continuation||!!((i.coachTopic||i.coachPair)&&(prior?.intent?.coachTopic||prior?.intent?.coachPair))});
         if(recent.size>=256)recent.delete(recent.keys().next().value);
         recent.set(id,{intent:i,answer,source:entry.source,verified:!!exact?.answer,kind:exact?.intent,query:effective,at:clock()});
       }

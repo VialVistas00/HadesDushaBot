@@ -85,7 +85,7 @@ export function createFeedback({ttlMs=600000,limit=256}={}) {
     const own=candidates.filter(t=>t.user===src.user && now-t.at<followMs && !t.continued);
     return own.length===1 && !own[0].ambiguous ? own[0] : null;
   }
-  function remember({id,event,answer,replyIds=[],now=Date.now()}={}) {
+  function remember({id,event,answer,replyIds=[],now=Date.now(),coachContinuation=false}={}) {
     const src=source(event);
     if (!src || !idOf(id) || typeof answer!=='string' || !answer.trim() || !Number.isFinite(now)) return;
     clean(now);
@@ -94,7 +94,7 @@ export function createFeedback({ttlMs=600000,limit=256}={}) {
     const same=[...turns.values()].filter(t=>t.group===src.group && t.bot===src.bot);
     if (src.mid && same.some(t=>t.mid===src.mid)) return;
     const request=parse(event);
-    const parent=request && assess(request.text)?.[0]==='clarify' && match(request,now,true);
+    const parent=request && (coachContinuation || assess(request.text)?.[0]==='clarify') && match(request,now,true);
     if (parent) parent.continued=true;
     const siblings=same.filter(t=>t.user===src.user && now-t.at<followMs && !t.continued);
     const replies=new Set((Array.isArray(replyIds)?replyIds:[]).slice(0,64).map(idOf).filter(Boolean));

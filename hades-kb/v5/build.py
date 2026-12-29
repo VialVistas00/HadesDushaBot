@@ -169,12 +169,25 @@ for g,bucket in json.loads(read(KB/'index/recipe_lib.json')).items():
         if len(s)<8 or len(s)>180: continue
         add(g,uid,[n],'unlock',s,refs,recipe=True)
 
+def evidence_marker(directory,ready):
+    marker=directory/'evidence-generation.json'
+    pending=marker.with_suffix('.tmp')
+    data={name:hashlib.sha256((directory/name).read_bytes()).hexdigest()
+          for name in ('cards.json','dynamic_audit.json')} if ready else {}
+    dump(pending,data)
+    pending.replace(marker)
+
 if __name__=='__main__':
     import sys,expand_kb
+    # Announce the first managed build before either input changes.
+    if not (OUT/'evidence-generation.json').exists():
+        evidence_marker(OUT,False)
     expand_kb.enhance(sys.modules[__name__])
     from dataset import export
     export(KB,OUT,records)
     dump(OUT/'cards.json',records)
     files=sorted({src.split(':')[0] for card in records for src in card['sources']})
     dump(OUT/'sources.json',{f:hashlib.sha256(read(KB/'raw'/f).encode('utf8')).hexdigest() for f in files})
+    # Commit the paired inputs last. Readers never combine files from two builds.
+    evidence_marker(OUT,True)
     print(len(records),collections.Counter((r['game'],r['intent']) for r in records),skipped)

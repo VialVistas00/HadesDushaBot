@@ -1,3 +1,4 @@
+import {startCommunity} from './v315-worker.js';
 import { enablePending } from './v312-pending.js';
 import { gateController } from './v3-gate.js';
 import { createStudy } from './v31-study.js';
@@ -104,6 +105,8 @@ function report(edges,key,items,condition,text,now) {
 
 export function brain(dir,group,topic,tips,hasWeapon,classifier) {
   const root=path.join(dir,'brain-v2');
+  let community;
+  try{community=startCommunity(root,group)}catch{console.warn('community memory unavailable')}
   const cards=loadExperience(root,group);
   const runs=loadRuns(root,group);
   const guides=loadGuides(root,group);
@@ -140,11 +143,18 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
     const conditionsFound=[...new Set((text.match(conditions)||[]).map(x=>x.replace('热度','热')))];
     const items=tips(text);
     if (at) {
+      const memory=community?.recall(text);
+      if(memory&&/最近|近期|新学|新讨论|这几天|近90天/.test(text))return memory;
       const screenshot=queryRuns(runs,text,named||(reply?ctx?.key:null),items);
       if (screenshot) return screenshot;
       const guide=guides(text,named,items);
       if(guide)return guide;
       const match=findExperience(cards,text,named||(reply?ctx?.key:null),items,conditionsFound[0]);
+      if(memory&&!match)return memory;
+      if(memory&&match){
+        const summary=memory.split('\n')[1];
+        return match.length+summary.length<640?match+'\n近期讨论：'+summary:match;
+      }
       if (match) {
         const live=key && (named||reply) ? report(graph.edges,key,items,conditionsFound[0],text,now) : null;
         return live && !live.includes('还没有') ? live+'\n'+match : match;
@@ -199,12 +209,21 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
         String(event.user_id)===String(event.self_id) || !Array.isArray(event.message) || depth>=64) return null;
     lastActive=Date.now();
     vision?.enqueue(event);
+    // A busy memory worker never holds up a foreground question.
+    if(community){
+      try{
+        community.enqueue(event);
+        // Keep the existing semantic learner for items outside the new
+        // vocabulary. Its independent store remains available for rollback.
+      }catch{ /* preserve the old handler if the worker is offline */ }
+    }
     depth++;
     const result=queue.then(()=>handle(event,now));
     queue=result.catch(()=>null).finally(()=>depth--);
     return result;
   };
   // Query-time lookups have no side effects: no voting or model training on bot text.
+  learner.community=community;
   learner.imageReply=event=>vision?.imageReply(event);
   learner.lookup=(route,query,i)=>{
     const key=i.weapon||topic(query),items=tips(query);
@@ -260,7 +279,7 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
       }).catch(()=>warn('initial_audit_failed'));
       const schedule=setInterval(()=>verify().catch(()=>warn('regression_guard_failed')),6*3600000);schedule.unref();
       const close=learner.review.close;
-      learner.review.close=()=>{clearInterval(schedule);learner.study?.close();close()};
+      learner.review.close=()=>{clearInterval(schedule);learner.study?.close();community?.close();close()};
     }catch{console.warn('Review unavailable. Using original Hades answers.')}
   }
   return learner;

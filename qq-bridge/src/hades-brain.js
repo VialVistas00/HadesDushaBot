@@ -1,3 +1,4 @@
+import { enablePending } from './v312-pending.js';
 import { gateController } from './v3-gate.js';
 import { createStudy } from './v31-study.js';
 import { loadEvidence } from './v3-evidence.js';
@@ -208,7 +209,13 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
   learner.lookup=(route,query,i)=>{
     const key=i.weapon||topic(query),items=tips(query);
     const condition=i.level==null?query.match(conditions)?.[0]:i.level+(i.game===2?'恐惧':'热');
-    if(route==='runs')return queryRuns(runs,query,key,items,condition);
+    if(route==='runs'){
+      if(!i.exclude?.length)return queryRuns(runs,query,key,items,condition);
+      const other=runs.filter(r=>r.weapon&&!i.exclude.includes(r.weapon));
+      const examples=queryRuns(other,query+' 其他形态',null,items);
+      if(!examples?.includes('匹配'))return examples;
+      return examples+'\n已排除你指定的形态。通关案例只能说明可以打过，不能单凭通关数量判断难易。';
+    }
     if(route==='guides')return guides(query,key,items);
     if(route==='experience')return findExperience(cards,query,key,items,condition);
     return null;
@@ -231,11 +238,18 @@ export function brain(dir,group,topic,tips,hasWeapon,classifier) {
         }catch{warn('study_baseline_unavailable')}
       }
       const gate=gateController({preview:learner.preview,lookup:learner.lookup,proof,warn});
-      learner.review=createReviewer({root:dir,group,lookup:learner.lookup,proof,logger:warn,
+      let pending,gateReady=false;
+      try{
+        pending=enablePending({root:dir,group,proof,cardDir:config.cardDir,model:vision,
+          gateReady:()=>gateReady,
+          busy:()=>depth>0||Date.now()-lastActive<12000||!!learner.review?.serviceStatus()?.running});
+      }catch{warn('pending_unavailable')}
+      learner.review=createReviewer({root:dir,group,lookup:learner.lookup,proof,logger:warn,pending,
         judge:config.judge===true?vision?.judge:null,
         canPromote:(key,route)=>config.adapt!==false&&gate.canPromote(key,route)});
       const verify=async()=>{
         const result=await gate.refresh(learner.review.store.folder);
+        gateReady=!!result&&result.cases>0&&result.passed===result.cases;
         if(result)learner.review.store.guardPolicies(result.approved);
         return result;
       };

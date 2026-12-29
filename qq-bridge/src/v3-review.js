@@ -1,3 +1,9 @@
+import {promised} from './v312-pending.js';
+import {focusedAnswer,additionalDomain,applyFilters,mechanismFirst} from './v313-routing.js';
+import {acceptsBoundHit} from './v314-binding.js';
+import {followTopic,expandFollowup} from './v314-followup.js';
+import {retryQuery,retryTurn,detailQuery,explicitCorrection} from './v314-query-path.js';
+import {playRequest,playAnswer,scopedWeapon} from './v311-play.js';
 import {wellAnswer,wellSource} from './v3-well.js';
 import {rerollAnswer,hammerSlots,hammerEligibility,hammerChanceAnswer,hammerReplacement,hammerPairFollowup,ammoPairAnswer,reloadAnswer,reloadFollowup,automaticReload,pickupPair,bothPickups,pickupReply,pickupContext,omittedTime,omittedPickup,runQuestion,videoFollowup,coachAnswer,compareBuilds,requestedBuild,buildChoice,comparisonContext,namedCoachSource} from './v310-coach.js';
 import {controllerAdvice} from './v3-input.js';
@@ -12,7 +18,7 @@ import { constrainAnswer,scopeQuestion } from './v3-evidence.js';
 import { randomUUID } from 'node:crypto';
 import { parseIntent } from './v3-intent.js';
 import { evaluate,containsContact } from './v3-quality.js';
-import { createFeedback } from './v3-feedback.js';
+import { createFeedback,isVoteEvent } from './v3-feedback.js';
 import { createLedger, policyKey, ROUTES } from './v3-ledger.js';
 
 const clean=s=>String(s||'').normalize('NFKC').trim();
@@ -36,7 +42,6 @@ function evaluateCandidate(question,answer,source,evidence,previous,reason){
   const safe=!(source==='kb'&&evidence?.grounded===false)&&!!a&&!hardFailure(v)&&v.score>=75&&!v.retry&&v.verdict!=='gap'&&!['unconfirmed','silent'].includes(evidence?.retrieval);
   return {answer:a,source,safe,...v};
 }
-const retryRequest=/(?:重新|再|换个(?:角度|思路|说法)|换一种)(?:帮我)?(?:查|说|答|讲|解释|核对|回答)|^(?:你)?换个(?:思路|答案|说法)|能不能更具体|说具体点|详细一点/;
 const asksForSource=/^(?:那|那么|请问|能说下|这条|这套|这两套|上条|刚才|你说的|这个|的|两套|分别)*(?:数据来源|资料来源|出处|依据|来源|从哪查|根据什么|有证据)(?:是什么|是什么呢|在哪|在哪里|的|呢|吗|啊|呀|[?。!])*$/;
 function followup(q,prev){
   if(!prev||q.length>70||unsafe.test(q))return q;
@@ -50,7 +55,7 @@ function followup(q,prev){
     return '哈'+game+prev.entity+qualifier;
   }
   if(prev.entity&&/^(?:那|这套|这个)?(?:有什么效果|效果呢|前置呢|怎么出|要什么前置|伤害是多少|持续多久|能反弹多久|几秒|几滴血)[?。!]*$/.test(q)){
-    const qualifier=/前置|怎么出/.test(q)?'前置是什么':/秒|多久/.test(q)?'反弹持续多久':/伤害/.test(q)?'各品质伤害':/滴血/.test(q)?'升满要几滴血':'有什么效果';
+    const qualifier=/前置|怎么出/.test(q)?'前置是什么':/秒|多久/.test(q)?(/神圣冲刺|反弹|慧冲/.test(prev.entity+q)?'反弹持续多久':'持续多久'):/伤害/.test(q)?'各品质伤害':/滴血/.test(q)?'升满要几滴血':'有什么效果';
     return (prev.game?'哈'+prev.game:'')+prev.entity+qualifier;
   }
   if(!prev.weapon||/一代|二代|哈[12一二]/.test(q))return q;
@@ -89,6 +94,11 @@ function videoReference(q,prior,now){
   return {origin,target,ref,original,source:source?(original?'原视频':'刚才那条视频')+' · '+target.topic+'\n'+ref:null};
 }
 function describeSource(prior,proof){
+  if(prior.intent?.researchSource&&prior.verified&&prior.source==='kb')return prior.intent.researchSource;
+  if(prior.intent?.playRefs&&prior.verified&&prior.source==='kb')
+    return prior.intent.weapon+' 机制依据：'+prior.intent.playRefs.join('、')+'。'+
+      (prior.intent.weapon==='杖3'?'祝福和锤子见二代 TraitText.zh-CN.sjson，横竖皆祸的适用条件见 TraitData_Staff.lua 第492行起。':'')+
+      '出手顺序和搭配是练习建议。';
   const gate=prior.intent?.gateSource;
   if(gate){
     if(gate.old)return prior.source==='guides'
@@ -145,18 +155,27 @@ function describeSource(prior,proof){
 }
 
 export async function askKnowledge(question,{request=fetch,timeout=125000}={}){
+  const scope=scopedWeapon(question);
   const response=await request('http://127.0.0.1:8090/v1/hades/ask',{
     method:'POST',headers:{'Content-Type':'application/json'},redirect:'error',
-    body:JSON.stringify({question:scopeQuestion(question).query}),signal:AbortSignal.timeout(timeout)
+    body:JSON.stringify({question:scope.query}),signal:AbortSignal.timeout(timeout)
   });
   if(!response.ok)throw Error('kb_http');
   const data=await response.json();
   if(typeof data.related!=='boolean'||typeof data.searched!=='boolean')throw Error('kb_shape');
   const chars=Math.max(0,Number(data.evidence_chars)||0);
   const retrieval=String(data.retrieval||'none');
-  const grounded=chars>0&&!['unconfirmed','silent','none'].includes(retrieval);
-  const answer=data.searched&&data.related&&(grounded||retrieval==='local-advice')?clean(data.answer):'';
-  return {related:data.related,answer:constrainAnswer(answer,scopeQuestion(question).game),evidence:{grounded,chars,retrieval}};
+  const text=clean(data.answer);
+  const supported=acceptsBoundHit({question,scope,data,text});
+  const answer=supported?text:'';
+  let stage;
+  if(!data.related)stage='unrelated';
+  else if(supported&&data.selected===true&&retrieval==='reviewed-query')stage='model_selected';
+  else if(supported)stage=['cards-v5','reviewed-query','source'].includes(retrieval)?'verified':'generated';
+  else if(['no_cards','scope','missing_field','generation_rejected','model_abstain'].includes(data.reason))stage=data.reason;
+  else if(['ambiguous','deferred','unconfirmed','silent'].includes(retrieval))stage=retrieval;
+  else stage=chars&&text?'binding_rejected':'no_cards';
+  return {related:data.related,answer:constrainAnswer(answer,scope.game),evidence:{grounded:supported,chars,retrieval,stage}};
 }
 function clarification(i,fault,issues){
   if(fault==='kb_busy')return '殿下，资料库现在有几条查询在排队，等一会儿再问我吧。';
@@ -169,7 +188,7 @@ function clarification(i,fault,issues){
   if(i.weapon)return '殿下，这套配置我还没查到足够依据。你想看具体的祝福、锤子、镜子，还是通关记录？';
   return '暂时没找到能直接回答这点的资料。请补一下游戏代数和具体卡住的地方。';
 }
-export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=askKnowledge,clock=Date.now,ledger,logger=()=>{},schedule=true,canPromote,proof=null,judge=null}){
+export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=askKnowledge,clock=Date.now,ledger,logger=()=>{},schedule=true,canPromote,proof=null,judge=null,pending=null}){
   const store=ledger||createLedger(root,group,{clock,schedule,warn:logger,canPromote,lookup});
   const feedback=createFeedback();
   const service=protectKnowledge(ask,{now:clock});
@@ -193,7 +212,15 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
   }
   const sweep=schedule&&!ledger?setInterval(expire,30000):null;
   sweep?.unref();
-  function close(){clearInterval(sweep);recent.clear();handled.clear();store.close?.()}
+  function close(){pending?.close();clearInterval(sweep);recent.clear();handled.clear();store.close?.()}
+  function noteDelivery({event,replyIds,kind}){
+    if(!valid(event)||!['image','supplement'].includes(kind))return;
+    const id=randomUUID(),at=clock(),topic=kind==='image'?'图片分析':'待办补答';
+    store.record({id,at,source:kind,topic,key:'0.other.general.'+kind,version:0,
+      status:'sent',score:0,baseScore:0,issues:[],candidates:[],dimensions:{}});
+    feedback.remember({id,event,replyIds,answer:topic,now:at,auxiliary:true});
+  }
+  pending?.onDelivery?.(noteDelivery);
   function observe(event){
     if(!valid(event))return null;
     const signal=feedback.observe(event,clock());
@@ -201,7 +228,7 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
     return signal;
   }
   async function reply({event,question,initial,signal,send,allowed=()=>true}){
-    if(!valid(event)||!event.message.some(p=>p.type==='at'&&String(p.data?.qq)===String(event.self_id))||
+    if(signal?.explicit||isVoteEvent(event)||!valid(event)||!event.message.some(p=>p.type==='at'&&String(p.data?.qq)===String(event.self_id))||
         event.message.some(p=>!['reply','text','at'].includes(p.type))||!allowed())return null;
     const q=clean(question);
     if(!q||q.length>300||unsafe.test(q)||containsContact(q))return null;
@@ -217,32 +244,63 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
     const prior=recent.get(feedback.context(event,now));
     if(signal?.kind==='positive')return null;
     const side=buildChoice(q,prior?.intent)||namedCoachSource(q,prior?.intent);
-    const pending=prior?.intent?.pickupPrompt;
-    const both=pending&&bothPickups(q);
-    const supplied=pending&&(both?pending.pair:pickupReply(q));
-    const timing=supplied?pending.timing:omittedTime(q);
+    const pendingPickup=prior?.intent?.pickupPrompt;
+    const both=pendingPickup&&bothPickups(q);
+    const supplied=pendingPickup&&(both?pendingPickup.pair:pickupReply(q));
+    const timing=supplied?pendingPickup.timing:omittedTime(q);
     const omitted=prior?.intent?.videoContext&&(timing||omittedPickup(q));
     const part=supplied||(omitted&&prior.intent.videoPart);
-    const original=supplied?pending.original:omitted&&(
+    const original=supplied?pendingPickup.original:omitted&&(
       /原视频|原片|第一条视频/.test(q)||prior.intent.videoGap?.original&&!/刚才那条|上一条视频|这条视频/.test(q));
     const pickupQuery=part?(original?'原视频':'刚才那条')+(timing==='timestamp'?'里几分几秒拿的'+part:timing?'里什么时候拿的'+part:'里拿到'+part+'了吗'):q;
     const videoRef=videoReference(pickupQuery,prior,now);
     const clarifyPickup=(omitted||both)&&!part&&videoRef.target;
     const sourceReply=side?.source||videoRef.source||prior&&!side?.gap&&asksForSource.test(q.replace(/\s+/g,''));
     if(!sourceReply&&/^(?:那|那么)?(?:第[一二12]套|前者|后者|另一套).*(?:安装|电脑|路由器|驱动|软件|课本|装修)/.test(q))return null;
-    const revisit=prior&&retryRequest.test(q)&&q.length<=42&&!parseIntent(q).weapon;
+    const revisit=prior&&retryTurn(q)&&q.length<=42&&!parseIntent(q).weapon;
     const continuation=videoFollowup(pickupQuery,videoRef.target);
     const swap=hammerReplacement(q,prior?.intent);
     const reload=hammerPairFollowup(q,prior?.intent,swap)||reloadFollowup(q,prior?.intent);
     const version=gateVersionFollowup(q,prior?.intent);
-    const effective=version?.query||side?.query||continuation||reload||(sourceReply||revisit?prior?.query||q:followup(q,prior?.intent));
+    const expand=detailQuery(q,prior);
+    const resolved=prior?.source==='kb'&&expandFollowup(q,prior.intent?.followTopic);
+    const correction=explicitCorrection(q);
+    const effective=correction||resolved||expand||version?.query||side?.query||continuation||reload||(sourceReply||revisit?prior?.query||q:followup(q,prior?.intent));
     const i=parseIntent(effective);
+    if(!i.related&&additionalDomain(effective)){
+      i.related=true;i.intent='mechanic';i.normalized='游戏机制待核对';
+    }
+    applyFilters(effective,i);
+    const play=!sourceReply&&!archived(effective)&&playRequest(effective);
+    if(play){
+      i.related=true;i.game=play.game;i.weapon=play.id;
+      i.queries.kb='哈'+play.game+' '+play.id+' 配装';
+    }
     const archivedGate=archivedGateName(effective);
     if(archivedGate){i.related=true;i.gateName=archivedGate;}
     if(!sourceReply&&!i.related&&/视频剪辑|剪视频|上传视频|视频转码/.test(q))return null;
     const prompt=both?'请说一下具体是哪两项，例如“慧冲和慧大”。':'你想确认的是哪个祝福或升级？请说一下名称，我再核对这局记录。';
     const auditHold=!sourceReply&&!archived(effective)&&proof?.hold?.(effective);
-    let exact=auditHold|| (swap?.gap?{intent:'choice',tag:'锤子组合',gap:swap.gap}:clarifyPickup?{intent:'video',tag:'视频笔记',gap:prompt}:side?.gap?{intent:'choice',tag:'流派选择',gap:side.gap}:sourceReply||archived(effective)?null:(videoDecision(effective,i,videoLookup)||wellAnswer(q,prior?.intent)||rerollAnswer(q,prior?.intent)||hammerSlots(q,prior?.intent)||hammerEligibility(q,prior?.intent)||hammerChanceAnswer(q,prior?.intent)||ammoPairAnswer(effective)||reloadAnswer(effective)||modernDuo(effective,proof)||proof?.exact(effective)||compareBuilds(effective)||coachAnswer(side?.query||revisit?effective:q,prior?.intent?.coachTopic)||videoLookup(effective)||currentAnswer(effective)||glossaryAnswer(effective)||controllerAdvice(effective)||aspectQuestion(effective)));
+    let exact=auditHold||(play?.full&&playAnswer(play))|| (swap?.gap?{intent:'choice',tag:'锤子组合',gap:swap.gap}:clarifyPickup?{intent:'video',tag:'视频笔记',gap:prompt}:side?.gap?{intent:'choice',tag:'流派选择',gap:side.gap}:sourceReply||archived(effective)?null:(videoDecision(effective,i,videoLookup)||focusedAnswer(effective,proof)||wellAnswer(q,prior?.intent)||rerollAnswer(q,prior?.intent)||hammerSlots(q,prior?.intent)||hammerEligibility(q,prior?.intent)||hammerChanceAnswer(q,prior?.intent)||ammoPairAnswer(effective)||reloadAnswer(effective)||modernDuo(effective,proof)||proof?.exact(effective)||compareBuilds(effective)||coachAnswer(correction||side?.query||revisit||expand?effective:q,prior?.intent?.coachTopic)||videoLookup(effective)||currentAnswer(effective)||glossaryAnswer(effective)||controllerAdvice(effective)||aspectQuestion(effective)));
+    const specific=!sourceReply&&!auditHold&&!archived(effective)&&!exact?.gap&&mechanismFirst(effective);
+    if(specific){
+      i.related=true;i.intent='mechanic';i.queries.kb='';
+      // Keep the reason and original entity. Never substitute an answer to
+      // the stripped query (e.g. "盾3 配装" for a lightning cooldown).
+      exact=null;
+    }
+    if(!exact&&pending&&!archived(effective)&&!sourceReply&&!version){
+      exact=pending.recall(effective);
+    }
+    if(exact?.sourceNote)i.researchSource=exact.sourceNote;
+    else if(exact?.evidence?.retrieval==='targeted'){
+      i.researchSource=exact.intent==='bond'?'一代 NPCData.lua 的结局后对话条件及 GiftData.lua 的赠礼进度。':
+        '一代 TraitData.lua 的阿瑞斯冲刺祝福和 PlayerProjectiles.sjson 的旋风弹体。升级按 TraitScripts.lua 的单级增量计算。';
+    }else if(exact?.evidence?.retrieval==='companion-gate'){
+      i.researchSource='一代 NPCData.lua 的授权对话规定赠礼和伴偶条件，RoomEvents.lua 在最终战检查对话记录，TraitData.lua 指定受限制的四只伴偶。';
+    }else if(exact?.evidence?.retrieval==='reviewed-plan'){
+      i.researchSource='这条补答依据本机已复核的游戏资料，核对文件有'+[...new Set(exact.evidence.sources.map(s=>s.split('/').at(-1).split(':')[0]))].slice(0,4).join('、')+'。';
+    }
     if(exact?.gateConflict){
       i.gateName=version?.name||exact.legacyName||exact.tag;
     }else if(version&&!version.old){
@@ -298,7 +356,7 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
     if(clarifyPickup){
       i.videoContext=prior.intent.videoContext;
       i.videoOrigin=videoRef.origin;
-      i.pickupPrompt={original:both?pending.original:videoRef.original,pair:prior.intent.videoPair,timing:both?pending.timing:timing};
+      i.pickupPrompt={original:both?pendingPickup.original:videoRef.original,pair:prior.intent.videoPair,timing:both?pendingPickup.timing:timing};
     }
     if(continuation&&exact?.gap){
       i.videoContext=prior.intent.videoContext;
@@ -336,13 +394,16 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
     if(sourceReply){
       if(!allowed())return null;
       const answer=side?.source||videoRef.source||describeSource(prior,proof);
-      let ok=false;
-      try{ok=(await send(answer))?.ok===true}catch{}
+      let receipt;
+      try{receipt=await send(answer)}catch{}
+      const ok=receipt?.ok===true;
       const verdict=evaluate({question:q,answer,source:'kb',evidence:{grounded:true}});
       const entry={id:randomUUID(),at:clock(),key:'0.other.general.topic',source:side?.source?'kb':prior.source,
         topic:'资料来源',status:ok?'sent':'failed',score:verdict.score,baseScore:verdict.score,
         dimensions:verdict.dimensions,issues:verdict.issues,candidates:[],version:0,improved:false,error:''};
-      store.record(entry);return entry;
+      store.record(entry);
+      if(ok)feedback.remember({id:entry.id,event,replyIds:receipt.replyIds,answer,now:clock(),auxiliary:true});
+      return entry;
     }
     if(!i.related&&!initial&&signal?.kind==='negative'){
       // A correction can flag the prior answer but cannot rewrite game facts.
@@ -361,6 +422,7 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
       i.game===2&&i.level!==null&&/热/.test(i.normalized)&&!/恐惧/.test(i.normalized)||i.game===1&&i.level!==null&&/恐惧/.test(i.normalized));
 
     const id=randomUUID(),key=policyKey(i),pref=store.preference(key,now);
+    const stages=[];
     const candidates=[];
     function add(answer,source,evidence,reason){
       const text=String(answer||'').trim();
@@ -370,7 +432,7 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
       const result=evaluateCandidate(effective,text,source,evidence||evidenceFor(source,text),previous,reason);
       candidates.push(result);
     }
-    if(conflicting||tooBroad)initial=null;
+    if(conflicting||tooBroad||i.exclude||specific)initial=null;
     if(!conflicting&&exact?.answer)add(exact.answer,'kb',exact.evidence);
     else if(initial&&effective===q&&!exact)add(initial,sourceOf(initial));
     const base=candidates[0];
@@ -381,7 +443,7 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
     const requiresFacts=!archivedGate&&!runOnly&&(i.intent==='mechanic'||compatibility||/几滴|升满|升级需要|满级消耗/.test(q))&&!/资料|攻略/.test(q);
     const exactLevel=i.level!==null;
     let error='',knowledgeRelated=!!exact;
-    if(i.related&&!exact&&!conflicting&&!tooBroad){
+    if(i.related&&!exact&&!conflicting&&!tooBroad&&!specific){
       for(const route of ROUTES){
         const query=archivedGate&&route==='guides'?effective:statsRequest&&route==='runs'?(effective+' 通关样本'):i.queries[route];
         if(!query||(runOnly&&route!=='runs')||(requiresFacts&&route!=='guides'))continue;
@@ -414,26 +476,54 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
       }
       return valid[0];
     }
-    let selected=choose();
+    // Before sending a non-exact hit, let the utility model veto bad
+    // matches. A time-limited advisory vote cannot bypass any hard gate.
+    let budget=1800;
+    async function screen(){
+      for(let c=choose();c;c=choose()){
+        if(!judge||!budget||exact||c.reviewed||!allowed()||!['kb','guides','experience','runs','live'].includes(c.source))return c;
+        const start=Date.now();
+        let timer,label;
+        try{
+          label=await Promise.race([Promise.resolve().then(()=>judge({question:effective,answer:c.answer})),
+            new Promise(resolve=>{timer=setTimeout(()=>resolve('skipped'),budget)})]);
+        }catch{label='skipped'}
+        finally{clearTimeout(timer);budget=Math.max(0,budget-(Date.now()-start))}
+        c.reviewed=label||'skipped';
+        if(!['off_topic','abstain','generic'].includes(label))return c;
+        c.safe=false;
+        c.score=Math.min(c.score,40);
+        c.issues=[...new Set([...c.issues,'review_'+label])];
+      }
+      return null;
+    }
+    let selected=await screen();
     if(!selected&&archivedGate&&!exact){
       exact={intent:'guide',gap:'二代旧版群文件里没有找到「'+archivedGate+'」的同名前置记录。可以提供旧图鉴截图或当时的祝福名称，方便核对版本。'};
     }
     if(!selected&&!runOnly&&!base?.fatal&&!exact&&!conflicting&&!tooBroad){
       const started=clock();
-      for(const query of new Set([effective,i.queries.kb])){
+      const alternative=retryQuery(effective);
+      for(const query of new Set([effective,alternative])){
         if(!query||!allowed())break;
         if(query!==effective&&(compatibility||relation||!i.related||clock()-started>20000||!i.weapon&&!i.normalized.includes(' ')))break;
         try{
           const hit=await service.execute(query,{timeout:query===effective?125000:18000});
+          stages.push(hit?.evidence?.stage||'other');
           if(hit.related){
             knowledgeRelated=true;
             if(hit.answer)add(hit.answer,'kb',hit.evidence);
             else if(!candidates.length)candidates.push(evaluateCandidate(effective,'','kb',hit.evidence,previous,'no_evidence'));
           }
         }catch(e){error=e?.name==='TimeoutError'?'kb_timeout':e?.name==='KnowledgeBusy'?'kb_busy':e?.name==='KnowledgeUnavailable'?'kb_offline':'kb_service';break}
-        selected=choose();
-        if(selected||query===i.queries.kb||!i.related||candidates.at(-1)?.fatal)break;
+        selected=await screen();
+        if(selected||query===alternative||!i.related||candidates.at(-1)?.fatal)break;
       }
+    }
+    if(!selected&&play&&!conflicting&&!candidates.some(c=>c.fatal||c.issues.includes("weak_evidence"))&&!exact&&!runOnly){
+      exact=playAnswer(play);
+      add(exact.answer,'kb',exact.evidence);
+      selected=choose();
     }
     if(!i.related&&!knowledgeRelated&&!base)return null;
     const first=base||candidates[0]||evaluateCandidate(effective,'','none',{},previous,'no_evidence');
@@ -449,21 +539,35 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
         if(checked.safe&&checked.score>=selected.score)answer=composed;
       }
     }
+    if(play&&selected?.answer===exact?.answer&&exact?.evidence?.sources)i.playRefs=play.row.refs;
     const sentEval=evaluateCandidate(effective,answer,selected?.source||'fallback',selected?{grounded:true}:{grounded:false},previous,selected?'':'gap');
-    const entry={id,at:clock(),key,topic:i.normalized||'未分类游戏问题',version:pref?.version||0,source:selected?.source||'fallback',
+    const entry={id,at:clock(),key,stages,topic:i.normalized||'未分类游戏问题',version:pref?.version||0,source:selected?.source||'fallback',
       score:selected?Math.min(sentEval.score,selected.score):Math.min(35,sentEval.score),baseScore:first.score,
       issues:selected?[...new Set([...selected.issues,...sentEval.issues])]:[...new Set([...issues,...sentEval.issues])],
       dimensions:sentEval.dimensions,error,improved:!!selected&&(!first.safe||selected.score>=first.score+10),
       candidates:candidates.map(({source,safe,score,issues})=>({source,safe,score,issues})),status:'pending'};
+    let ticket=null;
     if(blocked||sentEval.fatal)entry.status='blocked';
     else if(!allowed())entry.status='cancelled';
     else {
+      // A request for clarification is not a failed lookup. Never promise
+      // proactive contact on ambiguous, unsafe or non-game messages.
+      if(pending&&!selected&&i.related&&!conflicting&&!tooBroad&&!clarifyPickup&&!side?.gap&&
+         !i.gateSource?.old&&!archived(effective)&&!sourceReply&&i.intent!=='social'&&
+         !/^(?:这|那|哪个|什么意思|怎么办|啥|详细点|为什么|怎么弄|还有呢|没听懂)[呢吗啊?。!]*$/.test(effective)&&
+         !/请说一下|请先指定|请告诉我|你想确认的是|你指的(?:是|哪)|想问哪|哪一个|需要你补充/.test(exact?.gap||'')){
+        ticket=pending.prepare(event,effective);
+        if(ticket)answer=promised;
+      }
       let receipt;
-      try{receipt=await send(answer)}catch{receipt=null}
+      try{if(allowed())receipt=await send(answer)}catch{receipt=null}
+      if(ticket)pending.settle(ticket,receipt?.ok===true);
+      if(pending&&selected&&receipt?.ok===true)pending.resolved(event,effective);
       entry.status=receipt?.ok===true?'sent':'failed';
       if(entry.status==='sent'){
+        if(selected?.source==='kb')i.followTopic=followTopic(effective,answer);
         feedback.remember({id,event,answer,replyIds:receipt.replyIds,now:clock(),coachContinuation:
-          !!version||!!(i.rerollMenu&&(prior?.intent?.rerollMenu||prior?.intent?.hammerSlots))||
+          !!correction||!!resolved||!!expand||!!version||!!(i.rerollMenu&&(prior?.intent?.rerollMenu||prior?.intent?.hammerSlots))||
           !!(i.hammerSlots&&(prior?.intent?.hammerSlots||prior?.intent?.eligibility||prior?.intent?.hammerSource))||
           !!(i.eligibility&&prior?.intent?.eligibility)||!!swap||!!(i.hammerSource&&(prior?.intent?.reload||prior?.intent?.hammerSource))||!!reload||!!(i.reload&&prior?.intent?.reload)||!!clarifyPickup||!!continuation||!!((i.coachTopic||i.coachPair)&&(prior?.intent?.coachTopic||prior?.intent?.coachPair))});
         if(recent.size>=256)recent.delete(recent.keys().next().value);
@@ -471,10 +575,11 @@ export function createReviewer({root,group,lookup,videoLookup=videoAnswer,ask=as
       }
     }
     store.record(entry);
-    if(entry.status==='sent'&&i.related&&!blocked&&!error){
-      reviewDelivered(id,effective,answer);
+    if(entry.status==='sent'&&!ticket&&i.related&&!blocked&&!error){
+      if(selected?.reviewed&&answer===selected.answer)store.assess?.(id,selected.reviewed);
+      else reviewDelivered(id,effective,answer);
     }
     return entry;
   }
-  return {observe,reply,store,valid,close,serviceStatus:service.status,drain:()=>Promise.all([...pendingReviews])};
+  return {observe,reply,store,valid,close,pending,noteDelivery,serviceStatus:service.status,drain:()=>Promise.all([...pendingReviews])};
 }

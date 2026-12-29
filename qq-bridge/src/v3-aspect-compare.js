@@ -7,11 +7,11 @@ const aliases=new Map(aspects);
 for(const table of tables.slice(1)){
   for(const [id,row] of Object.entries(table)){
     const key=row.name.replace(/形态$/,'');
-    if(!['墨利诺厄','扎格列欧斯','哈迪斯'].includes(key)&&key.length>1)aliases.set(key+'形态',id);
+    if(!['墨利诺厄','扎格列欧斯','哈迪斯'].includes(key))aliases.set(key+'形态',id);
   }
 }
 const specific=new RegExp([...aliases.keys()].sort((a,b)=>b.length-a.length).join('|'),'gu');
-const shorthand=s=>normalizeDifficulty(s)
+export const shorthand=s=>normalizeDifficulty(s)
  .replace(/(女巫之杖|女巫杖|法杖|双刀|双刃|火把|火炬|月石斧|头骨|骷髅|黑甲|战衣|颅|甲|头)(?=\s*[1234一二三四])/gu,w=>({
    女巫之杖:'杖',女巫杖:'杖',法杖:'杖',双刀:'刀',双刃:'刀',火把:'炬',火炬:'炬',月石斧:'斧',头骨:'骷',骷髅:'骷',黑甲:'黑',战衣:'黑',颅:'骷',甲:'黑',头:'骷'
  })[w]).replace(specific,w=>aliases.get(w))
@@ -23,6 +23,39 @@ const families=new Map(Object.entries({
   暗影之炬:'炬',火炬:'炬',火把:'炬',月石斧:'斧',月石之斧:'斧',斧头:'斧',
   银白之颅:'骷',头骨:'骷',骷髅:'骷',漆黑战衣:'黑',战衣:'黑',黑甲:'黑'
 }));
+// Fold qualified names and numbered forms without introducing the weapon's
+// display name as a new search term (e.g. 暗影 in 暗影之炬 is also a material).
+const allForms={...aspects1,...aspects2};
+const named=new Map(aliases);
+const numbered=new Map([...families,...Object.keys(allForms).map(id=>[id[0],id[0]]),
+ ['颅','骷'],['甲','黑'],['头','骷']]);
+for(const [id,row] of Object.entries(allForms)){
+ if(!id.endsWith('1'))named.set(row.name,id);
+ for(const [w,family] of numbered){
+  if(family===id[0])named.set(w+row.name,id);
+ }
+}
+const namesByLength=map=>[...map.keys()].sort((a,b)=>b.length-a.length).join('|');
+const namedForm=new RegExp(namesByLength(named),'gu');
+const qualifier=new RegExp('('+namesByLength(numbered)+')[\\s·:的]+(?=[\\p{Script=Han}]{1,6}形态)','gu');
+const numberedForm=new RegExp('('+namesByLength(numbered)+')\\s*(?:第)?([1-4一二三四])(?:形态)?(?![0-9层次级秒点代阶局回下发十]|\\s*(?:热|恐惧|h\\b))','giu');
+export function splitAspect(query){
+ // Detect conflicts independently: 卡戎斧3 mentions the Charon aspect (2)
+ // and an explicit 3. Do not let the first replacement conceal the latter.
+ const text=normalizeDifficulty(query.replace(/([一二三四])(?=\d{1,2}(?:热|恐惧))/gu,'$1 ')).replace(qualifier,'$1');
+ const ids=new Set(),body=text.split('');
+ for(const m of [...text.matchAll(numberedForm),...text.matchAll(namedForm)]){
+  const [name,w,n]=m;
+  ids.add(w?numbered.get(w)+(Number(n)||'一二三四'.indexOf(n)+1):named.get(name));
+  body.fill(' ',m.index,m.index+name.length);
+ }
+ if(ids.size!==1)return null;
+ const [id]=ids;
+ const row=allForms[id],rest=body.join('');
+ const shared=rest.match(/扎格列欧斯形态|墨利诺厄形态/gu)||[];
+ if(shared.some(name=>name!==row.name))return null;
+ return {id,row,rest:rest.replaceAll(row.name,' ')};
+}
 function overview(q){
   const scope=scopeQuestion(q);
   if(scope.cross)return null;

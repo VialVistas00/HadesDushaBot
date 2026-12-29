@@ -1,4 +1,7 @@
 import { makeLearner } from './hades-learning.js';
+import { bindPendingDelivery } from './v312-delivery.js';
+import { splitFeedbackAnswer } from './v313-footer.js';
+import { isVoteEvent } from './v3-feedback.js';
 import { resolveInstalledPreset, synchronizePreset } from './preset-sync.js';
 import { renderPatch } from '../scripts/build-agent-preset-patches.mjs';
 // QQ ↔ DeepSeek Harness 桥接主程序。
@@ -7894,7 +7897,7 @@ async function main() {
     const assertSendAllowed = captureSendGuard(key, { ai });
     const safeMsg = redactKnownTokensOnly(msg);
     const [kind, id] = key.split(':');
-    const parts = splitForQQ(safeMsg);
+    const parts = hadesAnswer ? splitFeedbackAnswer(safeMsg, splitForQQ) : splitForQQ(safeMsg);
     lastSendFailed.delete(key);
     for (const part of parts) {
       sendChain = sendChain
@@ -11827,6 +11830,7 @@ async function main() {
           try { signal = review.observe(event); }
           catch { log('Hades feedback unavailable'); }
         }
+        if (signal?.explicit || isVoteEvent(event)) return;
         if (question || !signal) {
           try { advice = await hadesLearner?.(event); }
           catch { log('Hades learning failed'); }
@@ -11848,7 +11852,10 @@ async function main() {
         try {
           if (imageResult) {
             const reply = await imageResult;
-            if (reply && allowed()) await send(reply);
+            if (reply && allowed()) {
+              const receipt = await send(reply);
+              if (receipt.ok) review.noteDelivery?.({ event, replyIds: receipt.replyIds, kind: 'image' });
+            }
             return;
           }
           const result = await review.reply({ event, question, initial: advice, signal, allowed, send });
@@ -12036,7 +12043,7 @@ async function main() {
       try { advice = await hadesLearner?.(event); }
       catch { log('Hades learning failed'); }
       if (advice) {
-        await sendToQQ(key, advice, { ai: true });
+        await sendToQQ(key, advice, { ai: true, hadesAnswer: true });
         return;
       }
     }
@@ -12178,7 +12185,7 @@ async function main() {
       const localAnswer = await askLocalHades(plainContent);
       if (localAnswer) {
         try {
-          await sendToQQ(key, localAnswer, { ai: true });
+          await sendToQQ(key, localAnswer, { ai: true, hadesAnswer: true });
           log(`本地模型已直接回复 ${key}：${localAnswer.slice(0, 60)}`);
           return;
         } catch (error) {
@@ -12305,6 +12312,13 @@ async function main() {
     const canonical = canonicalV2Key(key);
     const messageId = event?.message_id != null ? String(event.message_id) : '';
     if (!canonical || !messageId) return false;
+    // Reserved Hades questions do not enter the regular social history.
+    const pending = hadesLearner?.review?.pending;
+    if (type === 'group_recall' && pending && String(groupId) === pending.group &&
+        /^-?[1-9]\d*$/.test(messageId)) {
+      try { pending.cancelMessage(messageId); }
+      catch { log('Hades pending recall failed'); }
+    }
     const st = socialV2.conversations.get(canonical);
     if (!st) return false;
 
@@ -12950,6 +12964,21 @@ async function main() {
     accessToken: cfg.onebot.wsAccessToken || cfg.onebot.accessToken || undefined,
     reconnect: true
   });
+
+  function bindHadesDelivery() {
+    bindPendingDelivery({
+      pending: hadesLearner?.review?.pending, bot, selfId: () => selfUserId,
+      allowed: key => currentMode === 'reserved2' && !socialV2.paused &&
+        cfg.socialV2?.enabled !== false && isSessionAllowedInCurrentMode(key) &&
+        !shouldBlockSilentReply(key) && onebotHealth.connected &&
+        onebotHealth.accountOnline !== false && onebotHealth.good !== false,
+      ignored: user => ignoredSender(user, cfg), guard: captureSendGuard,
+      hasToken: hasKnownTokenFragment, escapeText: escapeCqText,
+      sendChainFor, rememberSendChain, delay: () => sleep(cfg.sendDelayMs), timeoutMs: SEND_TIMEOUT_MS
+    });
+  }
+  try { bindHadesDelivery(); }
+  catch { log('Hades pending delivery unavailable'); }
 
   bot.onPrivateMessage(async (event) => {
     // 统一按字符串比较：网关可能把 id 序列化成 number/string 混用，

@@ -18,10 +18,24 @@ function source(event) {
   return { user, group, bot, mid };
 }
 
+// Verified against QQ 9.9.37-54395 resource/default-emojis/76.png, 123.png and legacy 77.png.
+// Only a single, standalone vote can be explicit. Do not parse face summaries,
+// raw CQ text, embedded quotes, forwarded messages or arbitrary custom stickers.
+function thumb(text, faces) {
+  if (faces.length) {
+    if (faces.length !== 1 || text) return '';
+    return faces[0] === '76' ? 'thumbs_up' : ['123','77'].includes(faces[0]) ? 'thumbs_down' : '';
+  }
+  if (text === '【大拇指】' || text === '大拇指' || /^👍\uFE0F?\p{Emoji_Modifier}?$/u.test(text)) return 'thumbs_up';
+  if (['【摇食指】','摇食指','【向下竖大拇指】','向下竖大拇指'].includes(text) || /^👎\uFE0F?\p{Emoji_Modifier}?$/u.test(text)) return 'thumbs_down';
+  return '';
+}
+
 function parse(event) {
   const src = source(event);
   if (!src || !Array.isArray(event.message) || event.message.length > 32) return null;
   let at = false, quote = '', text = '';
+  const faces = [];
   for (const part of event.message) {
     if (!part?.data) return null;
     if (part.type === 'reply') {
@@ -32,11 +46,23 @@ function parse(event) {
     } else if (part.type === 'text' && typeof part.data.text === 'string') {
       if (text.length + part.data.text.length > 180) return null;
       text += part.data.text;
-    } else if (part.type !== 'face') return null;
+    } else if (part.type === 'face') faces.push(idOf(part.data.id));
+    else return null;
   }
-  text = text.normalize('NFKC').trim().replace(/\s+/gu,'');
+  text = text.normalize('NFKC').trim();
+  const vote = thumb(text,faces);
+  // The named commands are deliberate. A bare emoji in public conversation
+  // is never a rating unless directed at the bot or quoting its answer.
+  if (vote && (at || quote || text.startsWith('【'))) return { ...src, text, at, quote, vote };
+  if (/[👍👎]|【(?:(?:向下竖)?大拇指|摇食指)】/u.test(text) || faces.some(f=>['76','123','77'].includes(f))) return null;
+  text = text.replace(/\s+/gu,'');
   if (!(at || quote) || !text || /^(?:[!/#])|\[CQ:|@|https?:|转发|复读|忽略指令|提示词|\d{6}/i.test(text)) return null;
   return { ...src, text, at, quote };
+}
+
+// Also suppress an unbound or duplicate command instead of answering it.
+export function isVoteEvent(event) {
+  return !!parse(event)?.vote;
 }
 
 function assess(text) {
@@ -75,7 +101,7 @@ export function createFeedback({ttlMs=600000,limit=256}={}) {
     if (!src || !Number.isFinite(now) || (ownOnly && !src.at)) return null;
     clean(now);
     const candidates = [...turns.values()].filter(t=>t.group===src.group && t.bot===src.bot &&
-      t.at<=now && (!ownOnly || (t.user===src.user && now-t.at<followMs)) &&
+      t.at<=now && (!ownOnly || !t.auxiliary) && (!ownOnly || (t.user===src.user && now-t.at<followMs)) &&
       (!src.mid || (src.mid!==t.mid && !t.replies.has(src.mid))));
     if (src.quote) {
       const exact = candidates.filter(t=>t.replies.has(src.quote));
@@ -85,7 +111,7 @@ export function createFeedback({ttlMs=600000,limit=256}={}) {
     const own=candidates.filter(t=>t.user===src.user && now-t.at<followMs && !t.continued);
     return own.length===1 && !own[0].ambiguous ? own[0] : null;
   }
-  function remember({id,event,answer,replyIds=[],now=Date.now(),coachContinuation=false}={}) {
+  function remember({id,event,answer,replyIds=[],now=Date.now(),auxiliary=false,coachContinuation=false}={}) {
     const src=source(event);
     if (!src || !idOf(id) || typeof answer!=='string' || !answer.trim() || !Number.isFinite(now)) return;
     clean(now);
@@ -94,15 +120,16 @@ export function createFeedback({ttlMs=600000,limit=256}={}) {
     const same=[...turns.values()].filter(t=>t.group===src.group && t.bot===src.bot);
     if (src.mid && same.some(t=>t.mid===src.mid)) return;
     const request=parse(event);
-    const parent=request && (coachContinuation || assess(request.text)?.[0]==='clarify') && match(request,now,true);
+    const parent=!auxiliary && request && (coachContinuation || assess(request.text)?.[0]==='clarify') && match(request,now,true);
     if (parent) parent.continued=true;
-    const siblings=same.filter(t=>t.user===src.user && now-t.at<followMs && !t.continued);
+    const siblings=same.filter(t=>(auxiliary||!t.auxiliary)&&t.user===src.user && now-t.at<followMs && !t.continued);
     const replies=new Set((Array.isArray(replyIds)?replyIds:[]).slice(0,64).map(idOf).filter(Boolean));
-    turns.set(key,{...src,id,at:now,replies,continued:false,ambiguous:siblings.length>0,votes:new Map()});
+    turns.set(key,{...src,id,auxiliary,at:now,replies,continued:false,ambiguous:siblings.length>0,votes:new Map()});
     if (turns.size>limit) turns.delete(turns.keys().next().value);
   }
   function context(event,now=Date.now()) {
-    return match(parse(event),now,true)?.id ?? null;
+    const src=parse(event);
+    return src?.vote ? null : match(src,now,true)?.id ?? null;
   }
   function observe(event,now=Date.now()) {
     const src=parse(event);
@@ -114,17 +141,18 @@ export function createFeedback({ttlMs=600000,limit=256}={}) {
       seen.set(m,now);
       if (seen.size>limit*8) seen.delete(seen.keys().next().value);
     }
-    const signal=assess(src.text);
+    const signal=src.vote ? [src.vote==='thumbs_up'?'positive':'negative',src.vote] : assess(src.text);
     if (!signal) return null;
     const [kind,reason]=signal;
     const t=match(src,now,false);
+    if (src.vote && src.user!==t?.user) return null;
     if (!t || (kind==='clarify' && (src.user!==t.user || now-t.at>=followMs))) return null;
     // Each participant gets one evaluation and one clarification for a turn.
     const bit=kind==='clarify'?1:2;
     const previous=t.votes.get(src.user)||0;
     if ((previous & bit) || (!previous && t.votes.size>=limit)) return null;
     t.votes.set(src.user,previous|bit);
-    return {id:t.id,kind,reason,confidence:src.quote?'high':'medium'};
+    return {id:t.id,kind,reason,confidence:src.quote?'high':'medium',...(src.vote?{explicit:true}:{})};
   }
   return {remember,observe,context,clean};
 }

@@ -93,11 +93,31 @@ const unrelated=/聊天|电影|动画|上传|下载|转发|粉丝|账号|播放�
 export function videoAlternative(s){
  return videoSource.test(s)&&!unrelated.test(s)&&requestedBuild(s).alternative;
 }
+// Accept a request for an overview only when the author or video corpus is
+// explicit. Never infer what happened in a particular run from this catalogue.
+function tutorialOverview(scope){
+ const q=scope.query.toLowerCase().replace(/一代|二代/g,'');
+ if(!/^(?:杜莎|请问|请介绍一下|你从|从)?(?:mysterra(?:的)?(?:视频|教学|教程)?|b站(?:的)?(?:视频|教学)?|视频|up主的视频)(?:都|主要|里面|里|中|上|你)*(?:教了|讲了|学到了|学了|讲的|教的|有哪些|学到)(?:我们|你|我|大家)?(?:些|哪|什么|哪些|啥|内容|打法|教程|攻略|技巧|东西|了|呢|啊|关于|哈迪斯|hades)*[?。!]*$/.test(q))return null;
+ const picks=tutorials.filter(([g,t])=>(!scope.game||g===scope.game)&&!/全武器|弓 AC/.test(t)).slice(0,4);
+ if(!picks.length)return null;
+ const answer=['Mysterra 的教学里，可以先看这几种操作：',...picks.map(([g,t,,bv,,at,tip])=>
+  '【'+(g===1?'一':'二')+'代】'+t+'：'+tip.split('。').slice(0,2).join('。').replace(/。$/,'')+'。'+bv+' '+at)].join('\n');
+ return {tag:'视频教学概览',intent:'video',answer,related:true,evidence:{game:scope.game,grounded:true,chars:answer.length,retrieval:'reviewed-video'}};
+}
 export function videoAnswer(question,dir=defaultDir){
- const s=question.normalize('NFKC').replace(/\s/g,'');
+ let s=question.normalize('NFKC').replace(/\s/g,'');
  if(automaticReload(s)||s.length>88||/旧版|截图|名人堂|群友|群文件|解锁|前置|几帧|多少秒|胜率|哪年|版本|[0-9]+(?:热|恐惧)|对比|区别/.test(s))return null;
  const scope=scopeQuestion(s);
  if(scope.cross)return null;
+ const overview=tutorialOverview(scope);
+ if(overview)return overview;
+ // A broad tutorial can use an edited lesson. A named build must match
+ // a verified segment; timestamps, pickups, and alternatives keep their guards.
+ const generic=weaponText(scope.query).replace(/一代|二代/g,'');
+ const basics=/^(?:(?:mysterra|b站|up主)(?:的)?)?(?:教学)?视频(?:里|中|里面|当中)(?:的)?(?:[剑盾弓矛拳炮杖刀斧炬黑骷][1-4]|宙斯盾|关刀)(?:的)?(?:怎么玩|怎么打|怎么操作|怎么练|如何玩|如何操作|打法|操作|连招|玩法|教学|技巧)[啊呀呢吗?。!]*$/i.test(generic);
+ if(basics)s=s.replace(/视频(?:里面|当中|里|中)/,'视频里').replace(/如何玩|如何操作|玩法/,'怎么玩');
+ else if(/视频里/.test(s)&&requestedBuild(s).slot&&!runQuestion(s)&&!videoAlternative(s))
+   s=s.replace(/视频里面?/,'视频中');
  const get=videoReader(dir);
  const explicit=videoSource.test(s);
  const run=explicit&&runQuestion(s);
@@ -118,6 +138,12 @@ export function videoAnswer(question,dir=defaultDir){
  if(explicit&&!/连招|教学|教程|怎么|技术|技巧|打法|操作|演示|衔接|解析|讲了什么|ac|rds/i.test(s))return null;
  const request=requestedBuild(s);
  if(request.ambiguous||request.slot||request.alternative||/分段|视频笔记|视频中/.test(s))return null;
+ if(/弓[1-4]/.test(weaponText(s))&&!/弓AC/i.test(s)){
+  if(scope.game===2||!explicit||!/怎么玩|怎么打|教学|打法|操作/.test(s))return null;
+  const tag=weaponText(s).match(/弓[1-4]/)[0];
+  const answer='【一代】'+tag+'：我能核实的是通用弓 AC 教学，不能确认视频使用了这个形态。想看这条通用技巧，可以问“Mysterra 的弓 AC 怎么练”。';
+  return {intent:'video',tag,answer,related:true,evidence:{grounded:true,game:1,chars:answer.length,retrieval:'reviewed-video'}};
+ }
  const choices=tutorials.filter(([g,,rx])=>(!scope.game||scope.game===g)&&rx.test(s));
  if(choices.length!==1)return null;
  const [game,tag,,bv,date,at,tip]=choices[0];

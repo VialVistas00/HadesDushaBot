@@ -2,9 +2,15 @@
 
 Hades / Hades II 知识库、QQ 桥接服务和部署运维脚本的进度快照。
 
-## 本地验证版 · 第 109 轮
+## V3.14 · 回复路径与模型复核
 
-在 V3.10 基础上更新实战追问、缺件方案、分版本来源核验、学习进度与视频断点恢复。此处为代码快照，线上状态需单独核实。运行记录、群聊、截图、模型及凭据不随本次更新发布。
+杜莎会先核对游戏代数、武器形态和祝福槽位，再检索机制与操作建议。支持短追问、纠正问法、视频教学总览，以及大拇指和摇食指评价。后台定向补答默认关闭。
+
+- [模型接口与回归测试](qq-bridge/docs/HADES_V314.md)
+- [回复与评价](qq-bridge/docs/HADES_V313.md)
+- [待办队列和隐私](qq-bridge/docs/HADES_V312.md)
+
+第 114 轮保留原质检提示词，修正封镜与剧情判定。第 115 轮的资料选择器只存放在 `experiments/selector`，尚未通过独立测试，不参与正式服务。仓库不包含私人问答日志、待办数据、模型权重或登录配置。
 
 在 qq-bridge 目录运行 `node --test src/*.test.js scripts/*.test.mjs` 和 `python -B -X utf8 video-learning/run_tests.py`。Python 测试使用临时目录，需安装 Pillow、NumPy、psutil，并可选安装 FFmpeg。学习器部署时按 [部署说明](qq-bridge/video-learning/README.md) 使用配套文件，保留原有运行目录和数据。
 

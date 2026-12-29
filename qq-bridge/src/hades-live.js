@@ -1,3 +1,4 @@
+import { planReply } from './v312-research.js';
 import { judgeUtility } from './v3-judge.js';
 import {iconReader,addIcons,describeImage,imageQuestion} from './v31-vision.js';
 import {aspects2} from './v3-aspects2.js';
@@ -95,8 +96,8 @@ export function secondPanel(a,b,c,icons,known){
 export function modelServer(config,notify){
   const port=Number(config.port||18765),base='http://127.0.0.1:'+port;
   let proc,key,ready,closed=false;
-  const request=async(route,data)=>{
-    const res=await fetch(base+route,{redirect:'error',method:data?'POST':'GET',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(data?180000:2000)});
+  const request=async(route,data,timeout=180000)=>{
+    const res=await fetch(base+route,{redirect:'error',method:data?'POST':'GET',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(data?timeout:2000)});
     if(!res.ok)throw Error('local model unavailable');
     return res.json();
   };
@@ -123,7 +124,10 @@ export function modelServer(config,notify){
   };
   function close(){closed=true;proc?.kill()}
   process.once('exit',close);
-  return {ensure,close,async judge(pair){await ensure();return judgeUtility(request,pair)},async analyze(bytes,known,readIcons){
+  return {ensure,close,async plan(payload){
+    await ensure();
+    return planReply((route,data)=>request(route,data,18000),payload);
+  },async judge(pair){await ensure();return judgeUtility(request,pair)},async analyze(bytes,known,readIcons){
     await ensure();
     const [full,right,action,zoom]=await views(bytes);
     const a=await infer(full,task1);
@@ -279,5 +283,11 @@ export function enableVision(root,group,runs,options={}){
     try{return await server.judge(pair)}catch{return 'unclear'}
     finally{judging=false}
   }
-  return {enqueue,imageReply,drain:()=>queue,stats,judge};
+  async function plan(payload){
+    if(judging||!server||stats.model!=='ready'||stats.pending)return null;
+    judging=true;
+    try{return await server.plan(payload)}catch{return null}
+    finally{judging=false}
+  }
+  return {enqueue,imageReply,drain:()=>queue,stats,judge,plan};
 }

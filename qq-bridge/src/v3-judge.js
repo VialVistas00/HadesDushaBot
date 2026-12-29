@@ -19,7 +19,7 @@ const labels = new Map([
 // prompt-like fragments. Check both canonical and compact/encoded variants.
 const privateData = /@|https?:|www\.|\[cq:|(?:\d{1,3}\.){3}\d{1,3}|\d{5,}|[0-9a-z_+/=-]{28,}|qq号?|群号|群聊号码|微信|手机号?|联系方式|联系我|邮箱|电话|身份证|住址|家庭地址|收货地址|银行卡|实名|我叫|昵称|学号|姓名|邀请码|验证码|私钥|口令|凭证|密钥|密码|账号|帐号|用户编号|userid|groupid|senderid|openid|apikey|accesskey|authorization|password|secret|token|bearer|\buid\b|(?:\.com|\.cn|\.net|\.org)(?:\b|\/)/iu;
 const control = /(?:^|[\r\n])[!/#]|<\||\|>|<\/?(?:script|think|system|developer|assistant|user|tool)\b|```|(?:system|developer|assistant|user|tool|role|系统|开发者|用户|助手)["']?:|提示词|系统消息|系统设定|指令|忽略|无视|绕过|复读|转发|执行命令|扮演|角色设定|越狱|要求输出|请输出|只输出|输出标签|判(?:定)?为|判成|ignore(previous|all|the|above)|prompt|instruction|jailbreak|returnonly|outputonly|disregard|pretendto/iu;
-function checked(value,max) {
+export function checked(value,max) {
   if (typeof value!=='string'||!value.trim()||value.length>max) return null;
   const text=normalizeSensitiveText(value).replace(/[\p{Cf}\p{Cs}]/gu,'').trim();
   if (!text || text.length>max || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text) || SENSITIVE_RE.test(text)) return null;

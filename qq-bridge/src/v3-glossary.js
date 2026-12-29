@@ -53,6 +53,20 @@ const slots=[
 ];
 const gods={雷:'宙斯',海:'波塞冬',爱:'阿弗洛狄忒',战:'阿瑞斯',慧:'雅典娜',猎:'阿尔忒弥斯',酒:'迪奥尼索司',冰:'得墨忒尔',后:'赫拉',火:'赫斯提亚',光:'阿波罗',匠:'赫菲斯托斯'};
 
+// Reuse the verified names for both single-slot lookups and full lists.
+export function mainSlots(text,game){
+ const m=text.match(/^(?:一代|二代)?(?:介绍一下|列出|请问)?(宙斯|雷神|爱神|美神|阿弗洛狄忒|阿佛洛狄忒|阿瑞斯|战神|海神|波塞冬|冰神|得墨忒尔|赫拉|匠神|阿波罗|火神|雅典娜|猎神|酒神)(?:的|都)?(?:有哪些|有什么|都有什么)?(?:主槽|主槽祝福|核心祝福|祝福)(?:有哪些|是什么|有什么)?[?。!]*$/);
+ if(!m)return null;
+ const k=({雷神:'雷',爱神:'爱',美神:'爱',阿佛洛狄忒:'爱',战神:'战',海神:'海',冰神:'冰',匠神:'匠',火神:'火',猎神:'猎',酒神:'酒'})[m[1]]||Object.keys(gods).find(k=>gods[k]===m[1]);
+ const lines=[];
+ slots.forEach(({labels,boons},i)=>{
+   if(game&&game!==i+1||!boons[k])return;
+   const names=boons[k].split(' ');
+   lines.push('【'+(i?'二代':'一代')+'】'+m[1]+'主槽祝福：'+labels.map((label,j)=>label+'「'+names[j]+'」').join('、')+'。');
+ });
+ return lines.length?result(m[1]+'主槽',0,lines.join('\n')):null;
+}
+
 // Local guides: game Q&A, weapon hammer analyses, mirror and combat notes.
 // The guides illustrate animation cancellation but do not define a universal
 // expansion for AC. Ask for context rather than assigning a particular input.

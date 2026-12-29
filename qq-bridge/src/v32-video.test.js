@@ -379,3 +379,21 @@ test('automatic reload questions cannot retrieve the manual cannon drill',t=>{
   assert.equal(videoAnswer(q,dir),null,q);
  }
 });
+
+test('V313 generic tutorial synonyms do not relax specific build, run or timing evidence',()=>{
+ for(const q of ['视频里盾3怎么玩','视频中盾3怎么玩','Mysterra的视频中盾3怎么玩','视频里面盾三如何玩','视频当中盾3怎么操作']){
+  const hit=videoAnswer(q);
+  assert.match(hit?.answer||'',/盾冲连击/,'missing '+q);
+  assert.match(hit.answer,/BV1PtKHzKE6R/);
+ }
+ for(const q of ['视频中盾三慧特几分几秒拿的慧冲','视频中盾3这局拿过酒特吗','视频中盾三和矛二怎么玩','视频中二代盾3怎么玩','视频里盾三雷特怎么玩']){
+  assert.doesNotMatch(videoAnswer(q)?.answer||'',/BV1PtKHzKE6R/);
+ }
+ assert.match(videoAnswer('mysterra怎么玩弓4').answer,/不能确认/);
+});
+test('V313 overview has sourced lessons and is not an answer for unmentioned or unrelated authors',()=>{
+ const a=videoAnswer('mysterra的视频教了我们什么');
+ assert.match(a.answer,/盾冲连击/);assert.match(a.answer,/BV1PtKHzKE6R/);
+ assert.match(a.answer,/黑4/);
+ for(const q of ['你知道什么','my几点直播','其他人的视频教了我们什么','Mysterra账号是多少'])assert.equal(videoAnswer(q),null,q);
+});

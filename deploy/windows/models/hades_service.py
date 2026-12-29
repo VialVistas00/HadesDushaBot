@@ -271,7 +271,7 @@ class HadesRequest(BaseModel):
     question: str
     check_only: bool = False
 
-import dusa_fallback
+import dusa_router
 
 @torch.inference_mode()
 def complete_local(system, query, limit):
@@ -285,16 +285,7 @@ def complete_local(system, query, limit):
 
 @app.post("/v1/hades/ask")
 def hades_ask(req: HadesRequest):
-    q = req.question.strip()
-    if not 0 < len(q) <= 300 or not related(q):
-        return {"related":False,"searched":False,"answer":""}
-    if req.check_only:
-        return {"related":True,"searched":False,"answer":""}
-    hit = dusa_kb.retrieve(q)
-    if hit and hit.get("answer"):
-        return {"related":True,"searched":True,"evidence_chars":len(hit["answer"]),
-                "retrieval":"cards-v5",**hit}
-    return dusa_fallback.resolve(q,complete_local,dig)
+    return dusa_router.ask(req.question, related, complete_local, dig, req.check_only)
 
 
 class ChatReq(BaseModel):
@@ -312,7 +303,7 @@ def models():
 
 @app.get("/health")
 def health():
-    return {"ok": True, "backend": DEVICE+"-bf16", "semantic": True, "local_fallback":True, "cards_v5": len(dusa_kb.CARDS), "mine": mine is not None}
+    return {"ok": True, "backend": DEVICE+"-bf16", "semantic": True, "local_fallback":True, "query_adapter":314, "cards_v5": len(dusa_kb.CARDS), "mine": mine is not None}
 
 
 def sse(cid, mdl, delta, finish=None):

@@ -92,6 +92,10 @@ export function queryRuns(runs,text,weapon,items=[]) {
   const counts=[1,2].map(g=>matches.filter(r=>r.game===g).length);
   const header=(/名人堂/.test(text)?'热度名人堂':'群内通关截图')+' · 匹配 '+matches.length+' 局'+(!game&&!/名人堂/.test(text)?'（一代 '+counts[0]+'，二代 '+counts[1]+'）':'')+(seed?' · '+seed:'')+'，仅列图中可见内容';
   const picks=!game&&counts.every(Boolean)?[1,2].map(g=>matches.find(r=>r.game===g)):matches.slice(0,wantMirror||wantPact||wantArcana?1:2);
+  if(/其他形态/.test(text)&&picks.length===2&&picks[0].weapon===picks[1].weapon){
+    const alternative=matches.find(m=>m.weapon&&m.weapon!==picks[0].weapon);
+    if(alternative)picks[1]=alternative;
+  }
   if(/统计|分布|各武器|多少局|几局/.test(text)){
     const counts=new Map();
     for(const r of matches){

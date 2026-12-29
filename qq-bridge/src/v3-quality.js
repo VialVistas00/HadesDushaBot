@@ -1,3 +1,4 @@
+import {missedTarget,excludedForms} from './v313-focus.js';
 import { normalizeDifficulty } from './v3-intent.js';
 import { SENSITIVE_RE, normalizeSensitiveText } from './sensitive.js';
 
@@ -16,9 +17,17 @@ const forms = new Map([
   ['关羽矛','矛4'], ['关刀','矛4'], ['罗摩弓','弓4'], ['路西法炮','炮4']
 ]);
 const digits = n => String('一二三四'.includes(n) ? '一二三四'.indexOf(n)+1 : +n);
+const runTotals = /匹配\s*(\d+)\s*局\s*\(一代\s*(\d+)\s*,二代\s*(\d+)\s*\)/;
 
 function facts(text, run = false, askBest = false) {
   const games = new Set(), weapons = new Set(), units = new Set(), levels = [];
+  // A zero-count edition in a valid run histogram isn't a matched edition.
+  // Leave mixed/invalid totals and every detail line available for checking.
+  if(run) text=text.replace(runTotals,(header,total,one,two)=>{
+    if(+total>0&&+total===+one&&+two===0)return '一代';
+    if(+total>0&&+total===+two&&+one===0)return '二代';
+    return header;
+  });
   // "杜莎BD2代" labels a revision of an original-game guide, not Hades II.
   const clean = normalizeDifficulty(text).replace(/(?:bd|配装图|攻略集)\s*第?[一二12]代/gi,' ')
     .replace(/([剑矛盾弓拳炮杖刀斧炬骷黑])\s+(?=\d{1,2}(?:热|恐惧))/gu,'$1·')
@@ -26,7 +35,7 @@ function facts(text, run = false, askBest = false) {
     (_, a, b) => {
       games.add(/^(II|2|二)$/i.test(a||b) ? 2 : 1);
       return ' ';
-    }).replace(/([剑矛盾弓拳炮杖刀斧炬])\s*([一二三四1-4])(?!\d(?:热|恐惧)|[层段次秒把级发阶号套点个场局轮])/gu,
+    }).replace(/([剑矛盾弓拳炮杖刀斧炬黑骷])\s*([一二三四1-4])(?!\d(?:热|恐惧)|[层段次秒把级发阶号套点个场局轮])/gu,
     (_, family, n) => {
       weapons.add(family + digits(n));
       return ' ';
@@ -85,6 +94,19 @@ export function evaluate({question,answer,source='none',evidence,previous,reason
   const want=facts(q), got=facts(a,source==='runs',/最佳|个人最高/.test(q)&&!/本次|本局|已使用/.test(q));
   const compare=/区别|对比|相比|比较|哪个|还是|改成|换成|转到|转玩|不如|比起|从.+到/.test(q);
   if(a&&!noHit&&!deflect) {
+    for(const w of excludedForms(q))want.weapons.delete(w);
+    if(source!=='fallback'&&missedTarget(q,a,source))
+      mark('focus_mismatch',{accuracy:25,relevance:10,utility:15});
+    const id=single(want.weapons);
+    const edition=id?(/^[杖刀斧炬骷黑]/.test(id)?2:1):single(want.games);
+    const advice=source==='kb'&&(meta.retrieval==='local-advice'||/【实战建议】/.test(a));
+    if(advice&&(!meta.grounded||!(Number(meta.chars)>0)||id&&(meta.retrieval==='local-advice'||!got.weapons.has(id))))
+      mark('focus_mismatch',{accuracy:25,relevance:10});
+    if(!compare&&edition&&(
+      (edition===2&&/血石装填|地狱圣镜/.test(a))||
+      (edition===1&&/摩墨斯形态|Ω攻击|Ω法阵|Ω特技|祖荫汇流/.test(a))||
+      (id&&([...got.games].some(g=>g!==edition)||meta.game&&Number(meta.game)!==edition))))
+      mark('game_mismatch',{accuracy:15,relevance:15});
     if(disagrees(want.games,got.games,[1,2].includes(+meta.game)?+meta.game:null))
       mark('game_mismatch',{accuracy:15,relevance:20});
     const metadataWeapon=single(facts(normalize(meta.weapon)).weapons);
@@ -109,7 +131,7 @@ export function evaluate({question,answer,source='none',evidence,previous,reason
         if(!matches)mark('level_mismatch',{accuracy:20,relevance:35});
       }
 
-      const totals=a.match(/匹配\s*(\d+)\s*局\s*\(一代\s*(\d+)\s*,二代\s*(\d+)\s*\)/);
+      const totals=a.match(runTotals);
       if(totals&&+totals[1]!== +totals[2]+ +totals[3])mark('numeric_mismatch',{accuracy:20});
       if(/镜子|夜之圣镜/.test(q)&&!/镜子|圣镜|封镜/.test(a))mark('missing_mirror',{completeness:42,utility:50});
       if(/契约|誓约|热度配置/.test(q)&&!/契约|誓约|难度配置/.test(a))mark('missing_pact',{completeness:42,utility:50});
@@ -125,7 +147,7 @@ export function evaluate({question,answer,source='none',evidence,previous,reason
     if(/解锁|唤醒|怎么开隐藏/.test(q)&&source!=='kb'&&!/条件|解锁|唤醒|开锁|解开|打开|前置/.test(a))
       mark('missing_unlock',{completeness:25,utility:35});
     if(/镜子怎么|怎么点镜子|圣镜加点|镜子加点/.test(q)&&source!=='runs'&&
-        !/加点|圣镜选择|镜子选|百折不挠|死里逃生|冥河之魂|地狱之魂|掌上明珠|尚方宝剑/.test(a))
+        !/封镜|加点|圣镜选择|镜子选|百折不挠|死里逃生|冥河之魂|地狱之魂|掌上明珠|尚方宝剑/.test(a))
       mark('missing_mirror',{completeness:32,utility:38});
   }
   if(a&&!noHit&&!deflect&&source!=='fallback'){
@@ -133,7 +155,7 @@ export function evaluate({question,answer,source='none',evidence,previous,reason
       [/改键|键位设置|按键配置/,/按键|键位|改键|控制设置/],
       [/手柄还是键鼠|键鼠还是手柄|推荐手柄|手柄设置|调整死区|手柄漂移|摇杆漂移/,/手柄|摇杆|死区|键鼠|准星/],
       [/友情值|好感度|增加好感|提升好感|送礼|送仙酒|赠送蜜露/,/好感|友情|羁绊|蜜露|仙酒|蜜酒|爱心|颗心|心锁|送礼|赠送|回礼|信任|伴偶|装饰/],
-      [/剧情|结局条件|真结局/,/剧情|结局|对话|通关|故事|事件|任务|夜晚|解锁|击败/],
+      [/剧情|结局条件|真结局/,/剧情|结局|对话|通关|故事|事件|任务|夜晚|解锁|击败|施展.{0,5}魔物解离|时间消逝/],
       [/钓鱼|钓竿|鱼竿/,/鱼|钓|竿|起杆/],
       [/如何触发|怎么触发|前置(?:条件)?是什么/,/触发|前置|满足|至少|需要|命中|之后|时|使用|攻击|叠|选择|拿|对话|获得|击败|进入/],
       [/(?:持续|冷却|反弹).{0,5}(?:几秒|多久|多少秒)/,/\d+(?:\.\d+)?\s*(?:秒|帧)|瞬间|无冷却|不固定|永久/],

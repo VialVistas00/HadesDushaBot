@@ -17,15 +17,17 @@ function atomic(file,object){
 }
 export const policyKey=i=>[i.game||0,i.intent,i.level!=null?'level':'general',
  /镜子|圣镜/.test(i.normalized)?'mirror':/锤/.test(i.normalized)?'hammer':/面板/.test(i.normalized)?'panel':/契约|誓约/.test(i.normalized)?'pact':i.weapon?'weapon':'topic'].join('.');
-const sourceNames=[...ROUTES,'kb','none','live','fallback'];
+const sourceNames=[...ROUTES,'kb','none','live','fallback','image','supplement'];
 const pickScore=value=>Number.isFinite(value)?Math.max(0,Math.min(100,Math.round(value))):0;
 const issueCodes=a=>Array.isArray(a)?a.filter(s=>typeof s==='string'&&/^[a-z_]{2,36}$/.test(s)).slice(0,24):[];
 const dims=['accuracy','relevance','completeness','utility','context','style'];
+const stageNames=new Set(['unrelated','verified','generated','model_selected','model_abstain','no_cards','scope','missing_field','generation_rejected','ambiguous','deferred','unconfirmed','silent','binding_rejected','other']);
+const safeStages=t=>Array.isArray(t.stages)?t.stages.filter(x=>stageNames.has(x)).slice(0,2):[];
 function sanitize(t){
   // Only parseIntent's fixed vocabulary is passed as topic by the caller.
   const topic=typeof t.topic==='string'&&t.topic.length<=100&&!/[@<>\[\]\r\n]|\d{5}|QQ|微信|账号|电话|密码|https?:/i.test(t.topic)?t.topic:'未分类游戏问题';
   return {
-    id:t.id,at:t.at,key:t.key,topic,version:Number.isSafeInteger(t.version)?t.version:0,
+    id:t.id,at:t.at,key:t.key,topic,...(safeStages(t).length?{stages:safeStages(t)}:{}),version:Number.isSafeInteger(t.version)?t.version:0,
     status:['sent','cancelled','failed','blocked','suppressed'].includes(t.status)?t.status:'failed',
     source:sourceNames.includes(t.source)?t.source:'none',score:pickScore(t.score),baseScore:pickScore(t.baseScore),
     dimensions:Object.fromEntries(dims.map(k=>[k,pickScore(t.dimensions?.[k])])),
@@ -37,11 +39,14 @@ function sanitize(t){
 }
 const classifications=new Set(['specific','generic','abstain','off_topic','unclear','skipped']);
 const flagged=t=>['off_topic','generic','abstain'].includes(t.assessment);
-const eligible=e=>e.status==='sent'&&e.source!=='fallback'&&!e.error;
+const eligible=e=>e.status==='sent'&&!['image','supplement','fallback'].includes(e.source)&&!e.error;
 const summary=(turns,now,ms)=>{
   const active=turns.filter(t=>t.at>=now-ms), delivered=active.filter(t=>t.status==='sent');
-  const tally={},problems=new Map(),sources={};
+  const scored=delivered.filter(t=>!['image','supplement'].includes(t.source));
+  // Count actual service calls; no raw rewrites, question text or user IDs.
+  const tally={},problems=new Map(),sources={},modelPath={};
   for(const t of active){
+    for(const stage of safeStages(t))modelPath[stage]=(modelPath[stage]||0)+1;
     tally[t.status]=(tally[t.status]||0)+1;
     sources[t.source]=(sources[t.source]||0)+1;
     const issues=new Set([...t.issues,...(flagged(t)&&t.source!=='fallback'?['review_'+t.assessment]:[]),...(t.negative?['negative_feedback']:[]),...(t.error?[t.error]:[]),...(t.status==='failed'?['send_failed']:[])]);
@@ -51,14 +56,16 @@ const summary=(turns,now,ms)=>{
       item.last=Math.max(item.last,t.at);item.count++;problems.set(id,item);
     }
   }
-  return {total:active.length,delivery:tally,sources,
-    meanScore:delivered.length?Math.round(delivered.reduce((a,t)=>a+t.score,0)/delivered.length):null,
+  return {total:active.length,delivery:tally,sources,modelPath,
+    meanScore:scored.length?Math.round(scored.reduce((a,t)=>a+t.score,0)/scored.length):null,
     assessed:delivered.filter(t=>t.assessment&&t.assessment!=='skipped').length,
     modelFlags:delivered.filter(t=>flagged(t)&&t.source!=='fallback').length,
-    low:delivered.filter(t=>t.score<75).length,
+    low:scored.filter(t=>t.score<75).length,
     improved:delivered.filter(t=>t.improved).length,
     negative:delivered.filter(t=>t.negative).length,
     positive:delivered.filter(t=>t.positive).length,
+    thumbsUp:delivered.filter(t=>t.vote==='thumbs_up').length,
+    thumbsDown:delivered.filter(t=>t.vote==='thumbs_down').length,
     clarified:delivered.filter(t=>t.clarify).length,
     problems:[...problems.values()].sort((a,b)=>b.count-a.count||b.last-a.last).slice(0,40)};
 };
@@ -171,9 +178,13 @@ export function createLedger(root,group,{clock=Date.now,schedule=true,warn=()=>{
     if(state.turns.length>3000)trim(clock());
     check(turn.key,clock());changed();
   }
-  function feedback({id,kind,reason,confidence}){
+  function feedback({id,kind,reason,confidence,explicit}){
     const t=state.turns.findLast(t=>t.id===id);
     if(!t||t.status!=='sent'||!['positive','negative','clarify'].includes(kind))return;
+    if(explicit){
+      if(t.vote||!['positive','negative'].includes(kind)||reason!==(kind==='positive'?'thumbs_up':'thumbs_down'))return;
+      t.vote=reason;
+    }
     t[kind]=true;
     if((kind==='negative'&&!(t.confidence==='high'&&t.feedbackReason&&!['rephrase','follow_up','clarify'].includes(t.feedbackReason)))||(kind==='clarify'&&!t.negative)){
       t.feedbackReason=issueCodes([reason])[0]||kind;
